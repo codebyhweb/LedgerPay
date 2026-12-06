@@ -33,7 +33,7 @@ class SitemapPagesTest extends TestCase
             '/careers',
             '/partnerships',
             '/blog',
-            '/blog/introducing-paytrel-everyday-money-calm',
+            '/blog/introducing-ledgerpay-everyday-money-calm',
             '/download',
             '/referral',
         ];

@@ -18,7 +18,7 @@ class Beneficiary extends Model
         'bank_name',
         'bank_code',
         'type',
-        'paytrel_tag',
+        'ledgerpay_tag',
     ];
 
     public function user()

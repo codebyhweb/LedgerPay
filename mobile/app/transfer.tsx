@@ -22,8 +22,8 @@ import {
   getBeneficiaries,
   resolveBankAccount,
   executeBankTransfer,
-  resolvePaytrelAccount,
-  executePaytrelTransfer,
+  resolveLedgerPayAccount,
+  executeLedgerPayTransfer,
 } from '@/services/api';
 
 interface BeneficiaryItem {
@@ -50,10 +50,10 @@ export default function TransferScreen() {
   const params = useLocalSearchParams();
   const { user, token, showToast, refreshUser } = useAuth();
 
-  const [transferType, setTransferType] = useState<'bank' | 'paytrel'>('bank');
-  const [paytrelRecipient, setPaytrelRecipient] = useState('');
-  const [resolvingPaytrel, setResolvingPaytrel] = useState(false);
-  const [resolvedPaytrelName, setResolvedPaytrelName] = useState('');
+  const [transferType, setTransferType] = useState<'bank' | 'ledgerpay'>('bank');
+  const [ledgerpayRecipient, setLedgerPayRecipient] = useState('');
+  const [resolvingLedgerPay, setResolvingLedgerPay] = useState(false);
+  const [resolvedLedgerPayName, setResolvedLedgerPayName] = useState('');
 
   const [beneficiaries, setBeneficiaries] = useState<BeneficiaryItem[]>([]);
 
@@ -132,45 +132,45 @@ export default function TransferScreen() {
     }
   };
 
-  const handlePaytrelRecipientChange = async (val: string) => {
-    setPaytrelRecipient(val);
+  const handleLedgerPayRecipientChange = async (val: string) => {
+    setLedgerPayRecipient(val);
     const clean = val.trim();
     if (clean.length >= 3) {
-      setResolvingPaytrel(true);
+      setResolvingLedgerPay(true);
       try {
-        const res = await resolvePaytrelAccount(clean, token);
+        const res = await resolveLedgerPayAccount(clean, token);
         if (res?.success && res.data?.name) {
-          setResolvedPaytrelName(res.data.name);
+          setResolvedLedgerPayName(res.data.name);
         } else {
-          setResolvedPaytrelName('');
+          setResolvedLedgerPayName('');
         }
       } catch (e) {
-        setResolvedPaytrelName('');
+        setResolvedLedgerPayName('');
       } finally {
-        setResolvingPaytrel(false);
+        setResolvingLedgerPay(false);
       }
     } else {
-      setResolvedPaytrelName('');
+      setResolvedLedgerPayName('');
     }
   };
 
-  const isPaytrel = transferType === 'paytrel';
+  const isLedgerPay = transferType === 'ledgerpay';
   const numericAmount = parseFloat(amount.replace(/[^0-9.]/g, '')) || 0;
-  const fee = isPaytrel ? 0 : 10;
+  const fee = isLedgerPay ? 0 : 10;
   const totalAmount = numericAmount + fee;
 
   const handleReview = () => {
-    if (isNaN(numericAmount) || numericAmount < (isPaytrel ? 50 : 100)) {
-      showToast?.(`Minimum transfer amount is ₦${isPaytrel ? '50.00' : '100.00'}`);
+    if (isNaN(numericAmount) || numericAmount < (isLedgerPay ? 50 : 100)) {
+      showToast?.(`Minimum transfer amount is ₦${isLedgerPay ? '50.00' : '100.00'}`);
       return;
     }
-    if (isPaytrel) {
-      if (!paytrelRecipient.trim()) {
-        showToast?.('Please enter a Paytrel tag, phone, or email');
+    if (isLedgerPay) {
+      if (!ledgerpayRecipient.trim()) {
+        showToast?.('Please enter a LedgerPay tag, phone, or email');
         return;
       }
-      if (!resolvedPaytrelName) {
-        showToast?.('Please verify the Paytrel recipient');
+      if (!resolvedLedgerPayName) {
+        showToast?.('Please verify the LedgerPay recipient');
         return;
       }
     } else {
@@ -201,13 +201,13 @@ export default function TransferScreen() {
 
     try {
       let res;
-      if (isPaytrel) {
-        res = await executePaytrelTransfer(
+      if (isLedgerPay) {
+        res = await executeLedgerPayTransfer(
           {
-            recipient: paytrelRecipient.trim(),
+            recipient: ledgerpayRecipient.trim(),
             amount: numericAmount,
             pin,
-            narration: note || 'Paytrel transfer',
+            narration: note || 'LedgerPay transfer',
           },
           token
         );
@@ -219,7 +219,7 @@ export default function TransferScreen() {
             account_name: resolvedName,
             amount: numericAmount,
             pin,
-            narration: note || 'Transfer from Paytrel',
+            narration: note || 'Transfer from LedgerPay',
           },
           token
         );
@@ -243,7 +243,7 @@ export default function TransferScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
-      <Header title={isPaytrel ? 'Paytrel Transfer' : 'Send to bank'} />
+      <Header title={isLedgerPay ? 'LedgerPay Transfer' : 'Send to bank'} />
 
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -257,28 +257,28 @@ export default function TransferScreen() {
           {/* Transfer Type Segment */}
           <View style={styles.segTrack}>
             <TouchableOpacity
-              style={[styles.segBtn, !isPaytrel && styles.segBtnActive]}
+              style={[styles.segBtn, !isLedgerPay && styles.segBtnActive]}
               onPress={() => setTransferType('bank')}
               activeOpacity={0.8}
             >
-              <Text style={[styles.segBtnText, !isPaytrel && styles.segBtnTextActive]}>
+              <Text style={[styles.segBtnText, !isLedgerPay && styles.segBtnTextActive]}>
                 To Bank Account
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[styles.segBtn, isPaytrel && styles.segBtnActive]}
-              onPress={() => setTransferType('paytrel')}
+              style={[styles.segBtn, isLedgerPay && styles.segBtnActive]}
+              onPress={() => setTransferType('ledgerpay')}
               activeOpacity={0.8}
             >
-              <Text style={[styles.segBtnText, isPaytrel && styles.segBtnTextActive]}>
-                To Paytrel User (Free)
+              <Text style={[styles.segBtnText, isLedgerPay && styles.segBtnTextActive]}>
+                To LedgerPay User (Free)
               </Text>
             </TouchableOpacity>
           </View>
 
           {/* Beneficiaries Horizontal Carousel (Brand DC Line 191) */}
-          {!isPaytrel && beneficiaries.length > 0 && (
+          {!isLedgerPay && beneficiaries.length > 0 && (
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -313,31 +313,31 @@ export default function TransferScreen() {
 
           {/* Form Fields (Brand DC Line 192-195) */}
           <View style={styles.formContainer}>
-            {isPaytrel ? (
-              /* Paytrel P2P Recipient Field */
+            {isLedgerPay ? (
+              /* LedgerPay P2P Recipient Field */
               <View style={styles.fieldWrap}>
-                <Text style={styles.fieldLabel}>Paytrel Tag, Phone, or Email</Text>
+                <Text style={styles.fieldLabel}>LedgerPay Tag, Phone, or Email</Text>
                 <TextInput
                   style={styles.textInput}
-                  value={paytrelRecipient}
-                  onChangeText={handlePaytrelRecipientChange}
+                  value={ledgerpayRecipient}
+                  onChangeText={handleLedgerPayRecipientChange}
                   placeholder="@username, 080... or email"
                   placeholderTextColor={BrandColors.steel}
                   autoCapitalize="none"
                 />
-                {resolvingPaytrel ? (
+                {resolvingLedgerPay ? (
                   <View style={styles.resolvingRow}>
                     <ActivityIndicator size="small" color={BrandColors.evergreen} />
-                    <Text style={styles.resolvingText}>Resolving Paytrel account...</Text>
+                    <Text style={styles.resolvingText}>Resolving LedgerPay account...</Text>
                   </View>
-                ) : resolvedPaytrelName ? (
+                ) : resolvedLedgerPayName ? (
                   <View style={styles.resolvedBadge}>
                     <SymbolView
                       name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' } as any}
                       size={16}
                       tintColor={BrandColors.evergreen}
                     />
-                    <Text style={styles.resolvedBadgeText}>{resolvedPaytrelName.toUpperCase()}</Text>
+                    <Text style={styles.resolvedBadgeText}>{resolvedLedgerPayName.toUpperCase()}</Text>
                   </View>
                 ) : null}
               </View>
@@ -472,11 +472,11 @@ export default function TransferScreen() {
         amount={'₦' + numericAmount.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
         total={'₦' + totalAmount.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
         rows={
-          isPaytrel
+          isLedgerPay
             ? [
-                { k: 'To', v: resolvedPaytrelName || paytrelRecipient },
-                { k: 'Recipient tag', v: paytrelRecipient.startsWith('@') ? paytrelRecipient : `@${paytrelRecipient}` },
-                { k: 'Method', v: 'Paytrel Instant P2P' },
+                { k: 'To', v: resolvedLedgerPayName || ledgerpayRecipient },
+                { k: 'Recipient tag', v: ledgerpayRecipient.startsWith('@') ? ledgerpayRecipient : `@${ledgerpayRecipient}` },
+                { k: 'Method', v: 'LedgerPay Instant P2P' },
                 { k: 'Fee', v: '₦0.00 (Free)' },
               ]
             : [
@@ -505,8 +505,8 @@ export default function TransferScreen() {
         status="Transfer sent"
         amount={'₦' + numericAmount.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
         line={
-          isPaytrel
-            ? `To ${resolvedPaytrelName || paytrelRecipient} on Paytrel. Instant and zero fee.`
+          isLedgerPay
+            ? `To ${resolvedLedgerPayName || ledgerpayRecipient} on LedgerPay. Instant and zero fee.`
             : `To ${resolvedName}, ${bank}. Most transfers arrive within seconds — we'll notify you.`
         }
         reference={refCode}
@@ -519,12 +519,12 @@ export default function TransferScreen() {
             pathname: '/receipt' as any,
             params: {
               reference: refCode,
-              title: isPaytrel ? (resolvedPaytrelName || paytrelRecipient) : resolvedName,
+              title: isLedgerPay ? (resolvedLedgerPayName || ledgerpayRecipient) : resolvedName,
               amount: String(numericAmount),
               status: 'successful',
-              recipient_name: isPaytrel ? (resolvedPaytrelName || paytrelRecipient) : resolvedName,
-              recipient_bank: isPaytrel ? 'Paytrel Instant' : bank,
-              recipient_account: isPaytrel ? paytrelRecipient : accountNumber,
+              recipient_name: isLedgerPay ? (resolvedLedgerPayName || ledgerpayRecipient) : resolvedName,
+              recipient_bank: isLedgerPay ? 'LedgerPay Instant' : bank,
+              recipient_account: isLedgerPay ? ledgerpayRecipient : accountNumber,
             },
           });
         }}

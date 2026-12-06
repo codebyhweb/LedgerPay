@@ -114,7 +114,7 @@ class WalletController extends Controller
                     'account_number' => $b->account_number,
                     'bank_name' => $b->bank_name,
                     'type' => $b->type,
-                    'paytrel_tag' => $b->paytrel_tag,
+                    'ledgerpay_tag' => $b->ledgerpay_tag,
                 ];
             }),
         ]);
@@ -129,7 +129,7 @@ class WalletController extends Controller
             'name' => 'required|string',
             'account_number' => 'required|string',
             'bank_name' => 'required|string',
-            'type' => 'nullable|in:bank,paytrel',
+            'type' => 'nullable|in:bank,ledgerpay',
         ]);
 
         $user = $request->user();
@@ -139,7 +139,7 @@ class WalletController extends Controller
             'account_number' => $request->account_number,
             'bank_name' => $request->bank_name,
             'type' => $request->type ?? 'bank',
-            'paytrel_tag' => $request->type === 'paytrel' ? ltrim($request->account_number, '@') : null,
+            'ledgerpay_tag' => $request->type === 'ledgerpay' ? ltrim($request->account_number, '@') : null,
         ]);
 
         return response()->json([
@@ -249,7 +249,7 @@ class WalletController extends Controller
             'recipient_account' => $request->account_number,
             'recipient_bank' => $request->bank_name,
             'sender_name' => $user->name,
-            'narration' => $request->narration ?: 'Bank transfer from Paytrel',
+            'narration' => $request->narration ?: 'Bank transfer from LedgerPay',
             'channel' => 'transfer',
         ]);
 
@@ -278,9 +278,9 @@ class WalletController extends Controller
     }
 
     /**
-     * Resolve Paytrel User Account (by Tag, Email, or Phone)
+     * Resolve LedgerPay User Account (by Tag, Email, or Phone)
      */
-    public function resolvePaytrelAccount(Request $request)
+    public function resolveLedgerPayAccount(Request $request)
     {
         $request->validate(['identifier' => 'required|string']);
         $id = trim($request->identifier);
@@ -324,9 +324,9 @@ class WalletController extends Controller
     }
 
     /**
-     * Execute Paytrel-to-Paytrel Transfer (Instant P2P with Zero Fee)
+     * Execute LedgerPay-to-LedgerPay Transfer (Instant P2P with Zero Fee)
      */
-    public function transferPaytrel(Request $request)
+    public function transferLedgerPay(Request $request)
     {
         $request->validate([
             'recipient' => 'required|string',
@@ -337,7 +337,7 @@ class WalletController extends Controller
 
         $user = $request->user() ?: User::first();
         $amount = (float) $request->amount;
-        $fee = 0.00; // Zero fees for Paytrel-to-Paytrel!
+        $fee = 0.00; // Zero fees for LedgerPay-to-LedgerPay!
 
         // Check PIN
         if ($user->transaction_pin) {
@@ -366,7 +366,7 @@ class WalletController extends Controller
             UserNotification::create([
                 'user_id' => $recipientUser->id,
                 'title' => 'Money Received!',
-                'message' => "You received ₦" . number_format($amount, 2) . " from {$user->name} via Paytrel P2P.",
+                'message' => "You received ₦" . number_format($amount, 2) . " from {$user->name} via LedgerPay P2P.",
                 'category' => 'transfers',
             ]);
         }
@@ -376,18 +376,18 @@ class WalletController extends Controller
         Transaction::create([
             'user_id' => $user->id,
             'reference' => $ref,
-            'title' => "Paytrel Transfer to {$request->recipient}",
-            'category' => 'Paytrel Transfer',
+            'title' => "LedgerPay Transfer to {$request->recipient}",
+            'category' => 'LedgerPay Transfer',
             'amount' => $amount,
             'fee' => 0.00,
             'type' => 'debit',
             'status' => 'successful',
             'recipient_name' => strtoupper($request->recipient),
             'recipient_account' => $request->recipient,
-            'recipient_bank' => 'Paytrel Instant',
+            'recipient_bank' => 'LedgerPay Instant',
             'sender_name' => $user->name,
-            'narration' => $request->narration ?: 'Paytrel peer-to-peer transfer',
-            'channel' => 'paytrel_p2p',
+            'narration' => $request->narration ?: 'LedgerPay peer-to-peer transfer',
+            'channel' => 'ledgerpay_p2p',
         ]);
 
         UserNotification::create([
@@ -400,14 +400,14 @@ class WalletController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Paytrel transfer successful!',
+            'message' => 'LedgerPay transfer successful!',
             'data' => [
                 'reference' => $ref,
                 'amount' => $amount,
                 'fee' => 0.00,
                 'total' => $amount,
                 'recipient_name' => $request->recipient,
-                'recipient_bank' => 'Paytrel Instant',
+                'recipient_bank' => 'LedgerPay Instant',
                 'date' => now()->toIso8601String(),
                 'new_balance' => (float) $user->fresh()->wallet_balance,
             ],
@@ -449,7 +449,7 @@ class WalletController extends Controller
         UserNotification::create([
             'user_id' => $user->id,
             'title' => 'Wallet Funded Successfully',
-            'message' => "₦" . number_format($amount, 2) . " credited to your Paytrel wallet.",
+            'message' => "₦" . number_format($amount, 2) . " credited to your LedgerPay wallet.",
             'category' => 'wallet',
             'action_url' => '/app/wallet/statement',
         ]);
@@ -626,7 +626,7 @@ class WalletController extends Controller
             'success' => true,
             'data' => [
                 'referral_code' => $code,
-                'referral_link' => "https://paytrel.com/join/{$code}",
+                'referral_link' => "https://ledgerpay.example/join/{$code}",
                 'total_referred' => 4,
                 'total_earned' => 8500.00,
                 'cashback_balance' => 1250.00,
@@ -719,13 +719,13 @@ class WalletController extends Controller
                     'category' => 'Bills & Services',
                     'items' => [
                         ['q' => 'Where do I find my electricity token?', 'a' => 'Tokens are displayed immediately upon payment and are permanently saved in your transaction receipts.'],
-                        ['q' => 'What happens if a bill payment fails?', 'a' => 'If a biller service fails to process your payment, the funds are instantly refunded to your Paytrel wallet balance.'],
+                        ['q' => 'What happens if a bill payment fails?', 'a' => 'If a biller service fails to process your payment, the funds are instantly refunded to your LedgerPay wallet balance.'],
                     ],
                 ],
                 [
                     'category' => 'Virtual Cards & Numbers',
                     'items' => [
-                        ['q' => 'Can I use virtual cards for international payments?', 'a' => 'Yes, Paytrel USD virtual cards are accepted worldwide for Netflix, Apple, Spotify, Amazon, Google, and online shopping.'],
+                        ['q' => 'Can I use virtual cards for international payments?', 'a' => 'Yes, LedgerPay USD virtual cards are accepted worldwide for Netflix, Apple, Spotify, Amazon, Google, and online shopping.'],
                         ['q' => 'How long are virtual numbers active?', 'a' => 'Temporary virtual phone numbers are active for 20 minutes to receive your SMS OTP verification codes.'],
                     ],
                 ],

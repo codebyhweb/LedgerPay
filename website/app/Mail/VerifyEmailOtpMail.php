@@ -30,7 +30,7 @@ class VerifyEmailOtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Paytrel Verification Code: ' . $this->code,
+            subject: 'Your LedgerPay Verification Code: ' . $this->code,
         );
     }
 

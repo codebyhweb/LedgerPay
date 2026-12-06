@@ -25,7 +25,7 @@ export default function WelcomeScreen() {
             <View style={[styles.logoBand, { width: 34, backgroundColor: '#FFFFFF' }]} />
             <View style={[styles.logoBand, { width: 22, backgroundColor: BrandColors.mint }]} />
           </View>
-          <Text style={styles.logoText}>paytrel</Text>
+          <Text style={styles.logoText}>ledgerpay</Text>
         </View>
 
         <Text style={styles.heroTagline}>Pay it. Plan it. Keep it.</Text>

@@ -88,10 +88,10 @@ class DashboardAndWalletTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Transfer to Bank Account');
 
-        // Page 24: Paytrel-to-Paytrel Transfer
-        $response = $this->get(route('app.banking.paytrel-transfer'));
+        // Page 24: LedgerPay-to-LedgerPay Transfer
+        $response = $this->get(route('app.banking.ledgerpay-transfer'));
         $response->assertStatus(200);
-        $response->assertSee('Paytrel @Tag Transfer');
+        $response->assertSee('LedgerPay @Tag Transfer');
 
         // Page 25: Beneficiaries
         $response = $this->get(route('app.banking.beneficiaries'));
@@ -125,13 +125,13 @@ class DashboardAndWalletTest extends TestCase
         $response->assertSee('Transaction Limits');
     }
 
-    public function test_paytrel_to_paytrel_transfer_and_resolve_api(): void
+    public function test_ledgerpay_to_ledgerpay_transfer_and_resolve_api(): void
     {
         $sender = User::first();
         $sender->update(['wallet_balance' => 50000.00, 'transaction_pin' => bcrypt('1234')]);
 
         // 1. Resolve recipient
-        $resolveRes = $this->postJson('/api/v1/transfers/resolve-paytrel', [
+        $resolveRes = $this->postJson('/api/v1/transfers/resolve-ledgerpay', [
             'identifier' => '@chinedu',
         ]);
         $resolveRes->assertStatus(200);
@@ -139,7 +139,7 @@ class DashboardAndWalletTest extends TestCase
         $this->assertNotEmpty($resolveRes->json('data.name'));
 
         // 2. Execute P2P Transfer with Zero Fee
-        $transferRes = $this->actingAs($sender)->postJson('/api/v1/transfers/paytrel', [
+        $transferRes = $this->actingAs($sender)->postJson('/api/v1/transfers/ledgerpay', [
             'recipient' => '@chinedu',
             'amount' => 5000,
             'pin' => '1234',

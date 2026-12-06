@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Paytrel",
-    "slug": "paytrel",
+    "name": "LedgerPay",
+    "slug": "ledgerpay",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "paytrel",
+    "scheme": "ledgerpay",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true

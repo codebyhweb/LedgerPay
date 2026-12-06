@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-paytrel-mist">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-ledgerpay-mist">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Account Access') — Paytrel Web App</title>
+    <title>@yield('title', 'Account Access') — LedgerPay Web App</title>
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('brand/favicon/favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CDN with Paytrel Brand Tokens -->
+    <!-- Tailwind CDN with LedgerPay Brand Tokens -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        paytrel: {
+                        ledgerpay: {
                             navy: '#101D32',
                             navy700: '#1E2D47',
                             navy800: '#15243B',
@@ -53,30 +53,30 @@
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
     <style>
         [x-cloak] { display: none !important; }
-        @keyframes paytrel-shimmer {
+        @keyframes ledgerpay-shimmer {
             0% { background-position: -200% 0; }
             100% { background-position: 200% 0; }
         }
         .skeleton-shimmer {
             background: linear-gradient(90deg, #E6EBF0 25%, #F4F7F6 50%, #E6EBF0 75%);
             background-size: 200% 100%;
-            animation: paytrel-shimmer 1.5s infinite ease-in-out;
+            animation: ledgerpay-shimmer 1.5s infinite ease-in-out;
         }
         .skeleton-shimmer-dark {
             background: linear-gradient(90deg, #1E2D47 25%, #2A3C5C 50%, #1E2D47 75%);
             background-size: 200% 100%;
-            animation: paytrel-shimmer 1.5s infinite ease-in-out;
+            animation: ledgerpay-shimmer 1.5s infinite ease-in-out;
         }
     </style>
 </head>
-<body class="h-full font-sans antialiased text-paytrel-ink bg-paytrel-mist selection:bg-paytrel-mint selection:text-paytrel-navy relative">
+<body class="h-full font-sans antialiased text-ledgerpay-ink bg-ledgerpay-mist selection:bg-ledgerpay-mint selection:text-ledgerpay-navy relative">
 
     <div class="min-h-full grid grid-cols-1 lg:grid-cols-12">
         <!-- Brand Left Side Panel (Desktop) -->
-        <div class="hidden lg:flex lg:col-span-5 xl:col-span-6 bg-paytrel-navy text-white p-12 xl:p-16 flex-col justify-between relative overflow-hidden">
+        <div class="hidden lg:flex lg:col-span-5 xl:col-span-6 bg-ledgerpay-navy text-white p-12 xl:p-16 flex-col justify-between relative overflow-hidden">
             <!-- Subtle Ambient Glow -->
-            <div class="absolute -top-32 -left-32 w-96 h-96 bg-paytrel-mint/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-paytrel-navy700/60 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -top-32 -left-32 w-96 h-96 bg-ledgerpay-mint/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-ledgerpay-navy700/60 rounded-full blur-3xl pointer-events-none"></div>
 
             <!-- Top Logo -->
             <div class="relative z-10">
@@ -86,35 +86,35 @@
                         <path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path>
                         <path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path>
                     </svg>
-                    <span class="font-bold text-2xl tracking-tight text-white font-sora">paytrel</span>
+                    <span class="font-bold text-2xl tracking-tight text-white font-sora">ledgerpay</span>
                 </a>
             </div>
 
-            <!-- Middle Identity Stripes (Paytrel Hero Bands: Pay it. Plan it. Keep it.) -->
+            <!-- Middle Identity Stripes (LedgerPay Hero Bands: Pay it. Plan it. Keep it.) -->
             <div class="relative z-10 my-auto py-8">
                 <div class="flex flex-col gap-3.5 -ml-12 xl:-ml-16 w-[calc(100%+3rem)] xl:w-[calc(100%+4rem)]">
-                    <div class="h-14 xl:h-[60px] w-[72%] bg-white text-paytrel-navy rounded-r-[30px] flex items-center pl-12 xl:pl-16 font-bold text-lg font-sora shadow-md shadow-black/10 transition-transform">
+                    <div class="h-14 xl:h-[60px] w-[72%] bg-white text-ledgerpay-navy rounded-r-[30px] flex items-center pl-12 xl:pl-16 font-bold text-lg font-sora shadow-md shadow-black/10 transition-transform">
                         Pay it.
                     </div>
-                    <div class="h-14 xl:h-[60px] w-[86%] bg-paytrel-navy700 text-white rounded-r-[30px] flex items-center pl-12 xl:pl-16 font-bold text-lg font-sora shadow-md shadow-black/10 transition-transform">
+                    <div class="h-14 xl:h-[60px] w-[86%] bg-ledgerpay-navy700 text-white rounded-r-[30px] flex items-center pl-12 xl:pl-16 font-bold text-lg font-sora shadow-md shadow-black/10 transition-transform">
                         Plan it.
                     </div>
-                    <div class="h-14 xl:h-[60px] w-[58%] bg-paytrel-mint text-paytrel-navy rounded-r-[30px] flex items-center pl-12 xl:pl-16 font-bold text-lg font-sora shadow-md shadow-black/10 transition-transform">
+                    <div class="h-14 xl:h-[60px] w-[58%] bg-ledgerpay-mint text-ledgerpay-navy rounded-r-[30px] flex items-center pl-12 xl:pl-16 font-bold text-lg font-sora shadow-md shadow-black/10 transition-transform">
                         Keep it.
                     </div>
                 </div>
-                <p class="text-sm text-paytrel-fog leading-relaxed pt-6 max-w-sm">
+                <p class="text-sm text-ledgerpay-fog leading-relaxed pt-6 max-w-sm">
                     The modern web banking platform engineered for total calm, verifiable receipts, and zero hidden deductions.
                 </p>
             </div>
 
             <!-- Bottom Security Trust Notice -->
-            <div class="relative z-10 flex items-start gap-3.5 text-xs text-paytrel-fog max-w-md pt-8 border-t border-paytrel-navy700">
-                <div class="w-8 h-8 rounded-xl bg-paytrel-navy700 text-paytrel-mint flex items-center justify-center shrink-0">
+            <div class="relative z-10 flex items-start gap-3.5 text-xs text-ledgerpay-fog max-w-md pt-8 border-t border-ledgerpay-navy700">
+                <div class="w-8 h-8 rounded-xl bg-ledgerpay-navy700 text-ledgerpay-mint flex items-center justify-center shrink-0">
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                 </div>
                 <p class="leading-relaxed">
-                    <strong>Security Notice:</strong> Paytrel will never call, SMS or email you to ask for your password, PIN or one-time verification code.
+                    <strong>Security Notice:</strong> LedgerPay will never call, SMS or email you to ask for your password, PIN or one-time verification code.
                 </p>
             </div>
         </div>
@@ -123,16 +123,16 @@
         <div class="lg:col-span-7 xl:col-span-6 flex flex-col justify-center min-h-screen p-6 sm:p-10 lg:p-12 xl:p-16">
             <div class="w-full max-w-full mx-auto flex flex-col">
                 <!-- Mobile Brand Header -->
-                <div class="flex items-center justify-between pb-5 mb-6 lg:hidden border-b border-paytrel-cloud w-full">
+                <div class="flex items-center justify-between pb-5 mb-6 lg:hidden border-b border-ledgerpay-cloud w-full">
                     <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                         <svg viewBox="22 13 56 74" class="h-7 w-auto">
                             <path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#101D32"></path>
                             <path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#101D32"></path>
                             <path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#0E7A5A"></path>
                         </svg>
-                        <span class="font-bold text-xl text-paytrel-navy font-sora">paytrel</span>
+                        <span class="font-bold text-xl text-ledgerpay-navy font-sora">ledgerpay</span>
                     </a>
-                    <a href="{{ route('home') }}" class="text-xs font-semibold text-paytrel-evergreen flex items-center gap-1">
+                    <a href="{{ route('home') }}" class="text-xs font-semibold text-ledgerpay-evergreen flex items-center gap-1">
                         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                         <span>Back to site</span>
                     </a>
@@ -144,19 +144,19 @@
                 </div>
 
                 <!-- Bottom Legal Footer -->
-                <div class="mt-8 pt-5 border-t border-paytrel-cloud flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-paytrel-steel w-full">
-                    <div>&copy; {{ date('Y') }} Paytrel Technologies Ltd.</div>
+                <div class="mt-8 pt-5 border-t border-ledgerpay-cloud flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ledgerpay-steel w-full">
+                    <div>&copy; {{ date('Y') }} LedgerPay Technologies Ltd.</div>
                     <div class="flex items-center gap-4">
-                        <a href="{{ route('terms') }}" class="hover:text-paytrel-navy transition">Terms</a>
-                        <a href="{{ route('privacy') }}" class="hover:text-paytrel-navy transition">Privacy</a>
-                        <a href="{{ route('security') }}" class="hover:text-paytrel-navy transition">Security</a>
+                        <a href="{{ route('terms') }}" class="hover:text-ledgerpay-navy transition">Terms</a>
+                        <a href="{{ route('privacy') }}" class="hover:text-ledgerpay-navy transition">Privacy</a>
+                        <a href="{{ route('security') }}" class="hover:text-ledgerpay-navy transition">Security</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Brand Flash Alert (Toast - matches Paytrel Web App DC) -->
+    <!-- Brand Flash Alert (Toast - matches LedgerPay Web App DC) -->
     @if(session('success') || session('status') || session('error') || $errors->any())
         <div x-data="{ show: true }"
              x-show="show"
@@ -167,7 +167,7 @@
              x-transition:leave="transition ease-in duration-200"
              x-transition:leave-start="opacity-100 translate-y-0 scale-100"
              x-transition:leave-end="opacity-0 -translate-y-6 scale-95"
-             class="fixed left-1/2 top-6 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-full bg-paytrel-navy text-white text-sm font-medium shadow-2xl border border-paytrel-navy700 pointer-events-auto">
+             class="fixed left-1/2 top-6 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-full bg-ledgerpay-navy text-white text-sm font-medium shadow-2xl border border-ledgerpay-navy700 pointer-events-auto">
             @if(session('error'))
                 <span class="text-red-400 flex items-center justify-center shrink-0">
                     <i data-lucide="alert-circle" class="w-4 h-4"></i>
@@ -179,17 +179,17 @@
                 </span>
                 <span>{{ $errors->first() }}</span>
             @elseif(session('status'))
-                <span class="text-paytrel-mint flex items-center justify-center shrink-0">
+                <span class="text-ledgerpay-mint flex items-center justify-center shrink-0">
                     <i data-lucide="info" class="w-4 h-4"></i>
                 </span>
                 <span>{{ session('status') }}</span>
             @else
-                <span class="text-paytrel-mint flex items-center justify-center shrink-0">
+                <span class="text-ledgerpay-mint flex items-center justify-center shrink-0">
                     <i data-lucide="check" class="w-4 h-4"></i>
                 </span>
                 <span>{{ session('success') }}</span>
             @endif
-            <button @click="show = false" class="ml-2 text-paytrel-fog hover:text-white p-0.5 rounded-full" aria-label="Close notification">
+            <button @click="show = false" class="ml-2 text-ledgerpay-fog hover:text-white p-0.5 rounded-full" aria-label="Close notification">
                 <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
         </div>

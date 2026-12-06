@@ -56,7 +56,7 @@ export default function ReceiptScreen() {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Paytrel Transaction Receipt\n${title}\nAmount: ${amount}\nStatus: ${status}\nDate: ${date}\nRef: ${reference}`,
+        message: `LedgerPay Transaction Receipt\n${title}\nAmount: ${amount}\nStatus: ${status}\nDate: ${date}\nRef: ${reference}`,
       });
     } catch (e) {
       showToast?.('Receipt ready to share');
@@ -163,7 +163,7 @@ export default function ReceiptScreen() {
             ))}
           </View>
 
-          {/* Bottom Paytrel Decorative Brand Bands (Brand DC Line 254) */}
+          {/* Bottom LedgerPay Decorative Brand Bands (Brand DC Line 254) */}
           <View style={styles.decorativeBands}>
             <View style={[styles.band, { width: '40%', backgroundColor: BrandColors.navy }]} />
             <View style={[styles.band, { width: '24%', backgroundColor: BrandColors.navy }]} />

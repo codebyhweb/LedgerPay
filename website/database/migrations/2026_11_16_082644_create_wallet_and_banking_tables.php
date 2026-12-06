@@ -43,8 +43,8 @@ return new class extends Migration
             $table->string('account_number');
             $table->string('bank_name');
             $table->string('bank_code')->nullable();
-            $table->string('type')->default('bank'); // bank or paytrel
-            $table->string('paytrel_tag')->nullable();
+            $table->string('type')->default('bank'); // bank or ledgerpay
+            $table->string('ledgerpay_tag')->nullable();
             $table->timestamps();
 
             $table->index(['user_id', 'created_at']);

@@ -92,13 +92,13 @@ export default function LoginScreen() {
                 <View style={[styles.brandBar, { width: 34, backgroundColor: BrandColors.navy }]} />
                 <View style={[styles.brandBar, { width: 22, backgroundColor: BrandColors.evergreen }]} />
               </View>
-              <Text style={styles.brandText}>paytrel</Text>
+              <Text style={styles.brandText}>ledgerpay</Text>
             </View>
 
             {/* Heading */}
             <View style={styles.titleWrap}>
               <Text style={styles.title}>Welcome back</Text>
-              <Text style={styles.subtitle}>Log in to manage your Paytrel account and wallet.</Text>
+              <Text style={styles.subtitle}>Log in to manage your LedgerPay account and wallet.</Text>
             </View>
 
             {/* Form */}
@@ -212,7 +212,7 @@ export default function LoginScreen() {
                 activeOpacity={0.7}
                 hitSlop={{ top: 16, bottom: 16, left: 24, right: 24 }}
               >
-                <Text style={styles.switchPrompt}>New to Paytrel? </Text>
+                <Text style={styles.switchPrompt}>New to LedgerPay? </Text>
                 <Text style={styles.switchLink}>Create an account</Text>
               </TouchableOpacity>
             </View>

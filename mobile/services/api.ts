@@ -3,13 +3,13 @@ import Constants from 'expo-constants';
 
 const getBaseUrl = () => {
   if (!__DEV__) {
-    return 'https://paytrel.hwebtechnologies.com/api/v1';
+    return 'https://ledgerpay.example.com/api/v1';
   }
 
   // 1. In browser / React Native Web, use current hostname
   if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location?.hostname) {
     const hostname = window.location.hostname;
-    if (hostname.includes('hwebtechnologies.com') || hostname.includes('paytrel.com')) {
+    if (hostname.includes('example.com') || hostname.includes('ledgerpay.example')) {
       return `https://${hostname}/api/v1`;
     }
     return `http://${hostname}:8000/api/v1`;
@@ -33,7 +33,7 @@ const getBaseUrl = () => {
     return 'http://10.0.2.2:8000/api/v1';
   }
 
-  return 'https://paytrel.hwebtechnologies.com/api/v1';
+  return 'https://ledgerpay.example.com/api/v1';
 };
 
 export const API_BASE_URL = getBaseUrl();
@@ -428,7 +428,7 @@ export async function bookBus(data: {
 }
 
 // 11. SEARCH & STATEMENT
-export async function searchPaytrel(q: string, token?: string | null) {
+export async function searchLedgerPay(q: string, token?: string | null) {
   return request(`/search?q=${encodeURIComponent(q)}`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
@@ -473,21 +473,21 @@ export async function getFaqs() {
 }
 
 // 13. P2P PAYTREL TRANSFERS, PROFILE & CARD LIMITS
-export async function resolvePaytrelAccount(identifier: string, token?: string | null) {
-  return request('/transfers/resolve-paytrel', {
+export async function resolveLedgerPayAccount(identifier: string, token?: string | null) {
+  return request('/transfers/resolve-ledgerpay', {
     method: 'POST',
     body: JSON.stringify({ identifier }),
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
 }
 
-export async function executePaytrelTransfer(data: {
+export async function executeLedgerPayTransfer(data: {
   recipient: string;
   amount: number;
   pin: string;
   narration?: string;
 }, token?: string | null) {
-  return request('/transfers/paytrel', {
+  return request('/transfers/ledgerpay', {
     method: 'POST',
     body: JSON.stringify(data),
     headers: token ? { Authorization: `Bearer ${token}` } : {},

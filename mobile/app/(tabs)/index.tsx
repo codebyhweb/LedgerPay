@@ -321,7 +321,7 @@ export default function HomeScreen() {
           </View>
           <View style={styles.tierTextWrap}>
             <Text style={[styles.tierTitle, { color: BrandColors.white }]}>Refer & Earn ₦2,000</Text>
-            <Text style={[styles.tierSub, { color: BrandColors.mint }]}>Invite friends to Paytrel & claim bonuses.</Text>
+            <Text style={[styles.tierSub, { color: BrandColors.mint }]}>Invite friends to LedgerPay & claim bonuses.</Text>
           </View>
           <SymbolView
             name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' } as any}

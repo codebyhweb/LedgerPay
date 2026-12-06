@@ -1,4 +1,4 @@
-# Paytrel brand assets
+# LedgerPay brand assets
 
 - logo/ — symbol, horizontal and stacked lockups (light, dark, navy, white, black), monogram
 - app-icon/ — 1024px master (OS applies its own corner mask)

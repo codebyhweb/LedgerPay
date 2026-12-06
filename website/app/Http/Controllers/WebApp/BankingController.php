@@ -113,17 +113,17 @@ class BankingController extends Controller
     }
 
     /**
-     * Page 24: Paytrel-to-Paytrel Transfer
-     * Send money to another Paytrel user, if enabled.
+     * Page 24: LedgerPay-to-LedgerPay Transfer
+     * Send money to another LedgerPay user, if enabled.
      */
-    public function paytrelTransfer()
+    public function ledgerpayTransfer()
     {
         $user = Auth::user();
-        $paytrelBens = Beneficiary::where('user_id', $user->id)->where('type', 'paytrel')->take(6)->get();
+        $ledgerpayBens = Beneficiary::where('user_id', $user->id)->where('type', 'ledgerpay')->take(6)->get();
 
-        return view('webapp.banking.paytrel-transfer', [
+        return view('webapp.banking.ledgerpay-transfer', [
             'user' => $user,
-            'paytrelBens' => $paytrelBens,
+            'ledgerpayBens' => $ledgerpayBens,
         ]);
     }
 
@@ -205,7 +205,7 @@ class BankingController extends Controller
             'recipient_account' => $request->account_number,
             'recipient_bank' => $request->bank_name,
             'sender_name' => $user->name,
-            'narration' => $request->narration ?: 'Bank transfer from Paytrel',
+            'narration' => $request->narration ?: 'Bank transfer from LedgerPay',
             'channel' => 'transfer',
         ]);
 
@@ -221,12 +221,12 @@ class BankingController extends Controller
     }
 
     /**
-     * Execute Paytrel-to-Paytrel Transfer
+     * Execute LedgerPay-to-LedgerPay Transfer
      */
-    public function executePaytrelTransfer(Request $request)
+    public function executeLedgerPayTransfer(Request $request)
     {
         $request->validate([
-            'paytrel_tag' => 'required|string',
+            'ledgerpay_tag' => 'required|string',
             'amount' => 'required|numeric|min:50',
             'narration' => 'nullable|string|max:100',
             'pin' => 'required|string|size:4',
@@ -234,7 +234,7 @@ class BankingController extends Controller
 
         $user = Auth::user();
         $amount = (float) $request->amount;
-        $fee = 0.00; // Zero fee for Paytrel-to-Paytrel transfers
+        $fee = 0.00; // Zero fee for LedgerPay-to-LedgerPay transfers
         $totalDebit = $amount + $fee;
 
         // Check PIN
@@ -253,7 +253,7 @@ class BankingController extends Controller
         // Deduct sender balance
         $user->decrement('wallet_balance', $totalDebit);
 
-        $tag = ltrim($request->paytrel_tag, '@');
+        $tag = ltrim($request->ledgerpay_tag, '@');
         $recipientUser = User::where('email', 'like', "%{$tag}%")
             ->orWhere('phone', 'like', "%{$tag}%")
             ->orWhere('first_name', 'like', "%{$tag}%")
@@ -271,28 +271,28 @@ class BankingController extends Controller
             'user_id' => $user->id,
             'reference' => $ref,
             'title' => $recipientName,
-            'category' => 'Paytrel Transfer',
+            'category' => 'LedgerPay Transfer',
             'amount' => $amount,
             'fee' => $fee,
             'type' => 'debit',
             'status' => 'successful',
             'recipient_name' => $recipientName,
             'recipient_account' => '@' . $tag,
-            'recipient_bank' => 'Paytrel Internal',
+            'recipient_bank' => 'LedgerPay Internal',
             'sender_name' => $user->name,
-            'narration' => $request->narration ?: 'Paytrel instant transfer',
+            'narration' => $request->narration ?: 'LedgerPay instant transfer',
             'channel' => 'internal',
         ]);
 
         UserNotification::create([
             'user_id' => $user->id,
-            'title' => 'Paytrel Transfer Sent',
+            'title' => 'LedgerPay Transfer Sent',
             'message' => "₦" . number_format($amount, 2) . " sent to {$recipientName} instantly at zero fee.",
             'category' => 'transfers',
             'action_url' => route('app.banking.receipt', $ref),
         ]);
 
-        return redirect()->route('app.banking.receipt', $ref)->with('flash_success', 'Paytrel transfer completed instantly!');
+        return redirect()->route('app.banking.receipt', $ref)->with('flash_success', 'LedgerPay transfer completed instantly!');
     }
 
     /**
@@ -331,7 +331,7 @@ class BankingController extends Controller
             'name' => 'required|string|max:100',
             'account_number' => 'required|string|max:20',
             'bank_name' => 'required|string',
-            'type' => 'required|in:bank,paytrel',
+            'type' => 'required|in:bank,ledgerpay',
         ]);
 
         $user = Auth::user();
@@ -341,7 +341,7 @@ class BankingController extends Controller
             'account_number' => $request->account_number,
             'bank_name' => $request->bank_name,
             'type' => $request->type,
-            'paytrel_tag' => $request->type === 'paytrel' ? ltrim($request->account_number, '@') : null,
+            'ledgerpay_tag' => $request->type === 'ledgerpay' ? ltrim($request->account_number, '@') : null,
         ]);
 
         return back()->with('flash_success', 'Beneficiary saved successfully.');

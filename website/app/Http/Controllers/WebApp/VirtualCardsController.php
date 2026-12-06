@@ -175,9 +175,9 @@ class VirtualCardsController extends Controller
                 'virtual_card_id' => $card->id,
                 'user_id' => $user->id,
                 'reference' => 'VCT-' . strtoupper(Str::random(10)),
-                'merchant_name' => 'Paytrel Wallet Initial Top-Up',
+                'merchant_name' => 'LedgerPay Wallet Initial Top-Up',
                 'merchant_category' => 'Card Funding',
-                'merchant_city' => 'Paytrel Systems',
+                'merchant_city' => 'LedgerPay Systems',
                 'amount' => $initialAmount,
                 'currency' => $currency,
                 'billing_amount' => $initialAmount,
@@ -278,7 +278,7 @@ class VirtualCardsController extends Controller
 
     /**
      * Page 62: Fund Virtual Card
-     * Add funds from an eligible Paytrel balance.
+     * Add funds from an eligible LedgerPay balance.
      */
     public function fund($id)
     {
@@ -350,7 +350,7 @@ class VirtualCardsController extends Controller
             'virtual_card_id' => $card->id,
             'user_id' => $user->id,
             'reference' => 'VCT-FND-' . strtoupper(Str::random(10)),
-            'merchant_name' => 'Paytrel Wallet Funding',
+            'merchant_name' => 'LedgerPay Wallet Funding',
             'merchant_category' => 'Wallet Top-Up',
             'merchant_city' => 'Lagos',
             'amount' => $fundingAmount,
@@ -429,7 +429,7 @@ class VirtualCardsController extends Controller
             'virtual_card_id' => $card->id,
             'user_id' => $user->id,
             'reference' => 'VCT-WTH-' . strtoupper(Str::random(10)),
-            'merchant_name' => 'Paytrel Wallet Sweep',
+            'merchant_name' => 'LedgerPay Wallet Sweep',
             'merchant_category' => 'Card Withdrawal',
             'merchant_city' => 'Lagos',
             'amount' => -$withdrawAmount,
@@ -439,7 +439,7 @@ class VirtualCardsController extends Controller
             'status' => 'successful',
         ]);
 
-        return redirect()->route('app.cards.details', $card->id)->with('success', "Successfully swept " . ($card->currency === 'USD' ? "\${$withdrawAmount}" : "₦{$withdrawAmount}") . " to your main Paytrel wallet (credited ₦" . number_format($payoutNgn, 2) . ")!");
+        return redirect()->route('app.cards.details', $card->id)->with('success', "Successfully swept " . ($card->currency === 'USD' ? "\${$withdrawAmount}" : "₦{$withdrawAmount}") . " to your main LedgerPay wallet (credited ₦" . number_format($payoutNgn, 2) . ")!");
     }
 
     /**

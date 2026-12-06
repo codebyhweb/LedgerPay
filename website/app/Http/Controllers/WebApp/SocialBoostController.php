@@ -298,7 +298,7 @@ class SocialBoostController extends Controller
             return redirect()->route('app.social.create-order', [
                 'platform' => $validated['platform'],
                 'service' => $validated['service'],
-            ])->with('error', 'Insufficient wallet balance. Please fund your Paytrel wallet.');
+            ])->with('error', 'Insufficient wallet balance. Please fund your LedgerPay wallet.');
         }
 
         $orderRef = 'BOOST-' . strtoupper(Str::random(10));

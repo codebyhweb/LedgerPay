@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Verify Security Code — Paytrel')
+@section('title', 'Verify Security Code — LedgerPay')
 
 @section('content')
     <div class="space-y-6" x-data="{
@@ -129,17 +129,17 @@
     }">
         <!-- Step Progress Indicator -->
         <div class="flex gap-2">
-            <span class="flex-1 h-1.5 bg-paytrel-navy rounded-full"></span>
-            <span class="flex-1 h-1.5 bg-paytrel-navy rounded-full"></span>
-            <span class="flex-1 h-1.5 bg-paytrel-cloud rounded-full"></span>
+            <span class="flex-1 h-1.5 bg-ledgerpay-navy rounded-full"></span>
+            <span class="flex-1 h-1.5 bg-ledgerpay-navy rounded-full"></span>
+            <span class="flex-1 h-1.5 bg-ledgerpay-cloud rounded-full"></span>
         </div>
 
         <div>
-            <h1 class="text-2xl sm:text-3xl font-bold font-sora text-paytrel-navy tracking-tight">
+            <h1 class="text-2xl sm:text-3xl font-bold font-sora text-ledgerpay-navy tracking-tight">
                 Enter the 6-digit code
             </h1>
-            <p class="text-sm text-paytrel-slate mt-1.5">
-                Sent to <strong class="text-paytrel-navy">{{ $destination ?? session('pending_otp_email', 'your email address') }}</strong>.
+            <p class="text-sm text-ledgerpay-slate mt-1.5">
+                Sent to <strong class="text-ledgerpay-navy">{{ $destination ?? session('pending_otp_email', 'your email address') }}</strong>.
             </p>
         </div>
 
@@ -151,7 +151,7 @@
 
             <!-- One-by-one 6 Box OTP Inputs -->
             <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-paytrel-navy mb-3 text-center">
+                <label class="block text-xs font-bold uppercase tracking-wider text-ledgerpay-navy mb-3 text-center">
                     6-Digit Verification Code
                 </label>
 
@@ -169,8 +169,8 @@
                             @input="handleInput($event, i)"
                             @keydown="handleKeydown($event, i)"
                             @paste="handlePaste($event)"
-                            class="w-12 h-14 sm:w-14 sm:h-16 text-center font-mono text-2xl sm:text-3xl font-bold bg-white text-paytrel-navy border-2 rounded-2xl shadow-sm transition-all outline-none"
-                            :class="digits[i] ? 'border-paytrel-navy bg-paytrel-mist/30' : 'border-paytrel-cloud hover:border-paytrel-fog focus:border-paytrel-evergreen focus:ring-4 focus:ring-paytrel-mint/30'"
+                            class="w-12 h-14 sm:w-14 sm:h-16 text-center font-mono text-2xl sm:text-3xl font-bold bg-white text-ledgerpay-navy border-2 rounded-2xl shadow-sm transition-all outline-none"
+                            :class="digits[i] ? 'border-ledgerpay-navy bg-ledgerpay-mist/30' : 'border-ledgerpay-cloud hover:border-ledgerpay-fog focus:border-ledgerpay-evergreen focus:ring-4 focus:ring-ledgerpay-mint/30'"
                         >
                     </template>
                 </div>
@@ -180,20 +180,20 @@
                     <button
                         type="button"
                         @click="fillCode('492817')"
-                        class="inline-flex items-center gap-1.5 text-xs text-paytrel-steel hover:text-paytrel-navy transition bg-paytrel-mist hover:bg-paytrel-cloud/80 px-3 py-1.5 rounded-full border border-paytrel-cloud"
+                        class="inline-flex items-center gap-1.5 text-xs text-ledgerpay-steel hover:text-ledgerpay-navy transition bg-ledgerpay-mist hover:bg-ledgerpay-cloud/80 px-3 py-1.5 rounded-full border border-ledgerpay-cloud"
                     >
                         <span>Demo test code:</span>
-                        <code class="font-bold text-paytrel-evergreen font-mono">492817</code>
-                        <span class="text-[11px] text-paytrel-steel">(click to auto-fill & verify)</span>
+                        <code class="font-bold text-ledgerpay-evergreen font-mono">492817</code>
+                        <span class="text-[11px] text-ledgerpay-steel">(click to auto-fill & verify)</span>
                     </button>
                 </div>
             </div>
 
             <!-- Resend Timer -->
-            <div class="text-center text-xs text-paytrel-slate">
-                <span x-show="!canResend">Didn't get the code? Resend in <strong class="text-paytrel-navy font-mono" x-text="'0:' + (timer < 10 ? '0' : '') + timer"></strong></span>
+            <div class="text-center text-xs text-ledgerpay-slate">
+                <span x-show="!canResend">Didn't get the code? Resend in <strong class="text-ledgerpay-navy font-mono" x-text="'0:' + (timer < 10 ? '0' : '') + timer"></strong></span>
                 <span x-show="canResend" x-cloak>
-                    <a href="{{ route('app.otp.resend') }}" class="font-bold text-paytrel-evergreen hover:underline">
+                    <a href="{{ route('app.otp.resend') }}" class="font-bold text-ledgerpay-evergreen hover:underline">
                         Resend code now &rarr;
                     </a>
                 </span>
@@ -203,16 +203,16 @@
                 x-ref="submitButton"
                 type="submit"
                 :disabled="code.length !== 6 || isSubmitting"
-                class="w-full py-3.5 bg-paytrel-navy text-white rounded-full font-bold text-sm hover:bg-paytrel-navy700 transition font-sora shadow-md flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="w-full py-3.5 bg-ledgerpay-navy text-white rounded-full font-bold text-sm hover:bg-ledgerpay-navy700 transition font-sora shadow-md flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <i data-lucide="check-circle" class="w-4 h-4"></i>
                 <span x-text="isSubmitting ? 'Verifying...' : 'Verify & Continue'"></span>
             </button>
         </form>
 
-        <div class="text-center text-xs text-paytrel-slate pt-2">
+        <div class="text-center text-xs text-ledgerpay-slate pt-2">
             Need to change your email?
-            <a href="{{ route('app.register') }}" class="font-semibold text-paytrel-evergreen hover:underline ml-1">Go back</a>
+            <a href="{{ route('app.register') }}" class="font-semibold text-ledgerpay-evergreen hover:underline ml-1">Go back</a>
         </div>
     </div>
 @endsection

@@ -1,18 +1,18 @@
-Now we're designing the actual **Paytrel financial services platform**, not just an airtime and wallet application.
+Now we're designing the actual **LedgerPay financial services platform**, not just an airtime and wallet application.
 
-With products such as Social Boost, Virtual Cards, Virtual Phone Numbers and future digital services, I recommend building Paytrel as a **multi-product fintech super-app**.
+With products such as Social Boost, Virtual Cards, Virtual Phone Numbers and future digital services, I recommend building LedgerPay as a **multi-product fintech super-app**.
 
-The most important architectural decision is that Paytrel should have a central dashboard and a modular product ecosystem. Every new product we introduce should fit into the existing application without requiring us to redesign the entire platform.
+The most important architectural decision is that LedgerPay should have a central dashboard and a modular product ecosystem. Every new product we introduce should fit into the existing application without requiring us to redesign the entire platform.
 
 I would create three separate products:
 
-1. **Paytrel Public Website** – marketing, company information and customer acquisition.
-2. **Paytrel Web App** – complete browser-based customer platform.
-3. **Paytrel Mobile App** – Android and iOS customer application.
+1. **LedgerPay Public Website** – marketing, company information and customer acquisition.
+2. **LedgerPay Web App** – complete browser-based customer platform.
+3. **LedgerPay Mobile App** – Android and iOS customer application.
 
 Below is the full page and screen structure for the Web App and Mobile App.
 
-# 1. Paytrel Web App
+# 1. LedgerPay Web App
 
 The web app will be the complete customer platform, accessible through a browser.
 
@@ -57,7 +57,7 @@ The web app will be the complete customer platform, accessible through a browser
 | 21  | Withdraw Money              | Withdrawal amount and destination account.                             |
 | 22  | Bank Account Management     | Add, verify, edit and remove beneficiary accounts.                     |
 | 23  | Transfer Money              | Transfer funds to another bank account.                                |
-| 24  | Paytrel-to-Paytrel Transfer | Send money to another Paytrel user, if enabled.                        |
+| 24  | LedgerPay-to-LedgerPay Transfer | Send money to another LedgerPay user, if enabled.                        |
 | 25  | Beneficiaries               | Saved transfer recipients.                                             |
 | 26  | Transaction Confirmation    | Review transaction details before authorization.                       |
 | 27  | Transaction Receipt         | Successful, failed and pending transaction receipts.                   |
@@ -123,7 +123,7 @@ Important: Build this around legitimate promotional services and platform-compli
 | 59  | Card Details            | Cardholder information and issuance details.                 |
 | 60  | Card Management         | Active, frozen, blocked and expired cards.                   |
 | 61  | View Card Details       | Securely reveal card number, expiry and CVV where permitted. |
-| 62  | Fund Virtual Card       | Add funds from an eligible Paytrel balance.                  |
+| 62  | Fund Virtual Card       | Add funds from an eligible LedgerPay balance.                  |
 | 63  | Withdraw Card Balance   | Supported card-to-wallet withdrawals, if permitted.          |
 | 64  | Freeze / Unfreeze Card  | Temporarily disable and reactivate a card.                   |
 | 65  | Card Transactions       | View card spending and merchant information.                 |
@@ -158,10 +158,10 @@ Rather than building a new section for every product, create a reusable product 
 
 | No. | Page                          | What it contains                                                      |
 | --- | ----------------------------- | --------------------------------------------------------------------- |
-| 79  | Explore Products              | Central catalogue of all Paytrel products.                            |
+| 79  | Explore Products              | Central catalogue of all LedgerPay products.                            |
 | 80  | Product Categories            | Group products by financial services, digital services and lifestyle. |
 | 81  | Product Details               | Reusable details page for individual products.                        |
-| 82  | Coming Soon                   | Upcoming Paytrel services and availability notifications.             |
+| 82  | Coming Soon                   | Upcoming LedgerPay services and availability notifications.             |
 | 83  | Product Purchase Confirmation | Standardized checkout and confirmation.                               |
 | 84  | Product Order History         | Unified history of non-wallet product purchases.                      |
 
@@ -169,7 +169,7 @@ This is important for future products such as gift cards, subscriptions, digital
 
 ## J. Transaction management
 
-Every Paytrel product should have a unified transaction system.
+Every LedgerPay product should have a unified transaction system.
 
 | No. | Page                  | What it contains                                      |
 | --- | --------------------- | ----------------------------------------------------- |
@@ -232,7 +232,7 @@ A comprehensive functional sitemap, including future product modules. Some pages
 
 ---
 
-# 2. Paytrel Mobile App
+# 2. LedgerPay Mobile App
 
 The mobile app should provide almost all the same customer capabilities as the web app, but the navigation and experience should be designed specifically for phones.
 
@@ -250,14 +250,14 @@ Profile
 
 ---
 
-Proposed Paytrel mobile bottom navigation
+Proposed LedgerPay mobile bottom navigation
 
 ## A. Authentication and onboarding
 
 | No. | Screen                 | What it contains                           |
 | --- | ---------------------- | ------------------------------------------ |
-| 1   | Splash Screen          | Paytrel logo and loading animation.        |
-| 2   | Onboarding             | Introduction to Paytrel's capabilities.    |
+| 1   | Splash Screen          | LedgerPay logo and loading animation.        |
+| 2   | Onboarding             | Introduction to LedgerPay's capabilities.    |
 | 3   | Welcome                | Sign up and login.                         |
 | 4   | Registration           | Create a new account.                      |
 | 5   | Login                  | Account access.                            |
@@ -276,7 +276,7 @@ Proposed Paytrel mobile bottom navigation
 | --- | ------------------- | ------------------------------------------------------------- |
 | 14  | Home Dashboard      | Balance, shortcuts, products, promotions and recent activity. |
 | 15  | Wallet Overview     | Balance and wallet actions.                                   |
-| 16  | Product Marketplace | Browse all Paytrel services.                                  |
+| 16  | Product Marketplace | Browse all LedgerPay services.                                  |
 | 17  | Product Categories  | Browse service categories.                                    |
 | 18  | Global Search       | Find products and transactions.                               |
 | 19  | Notifications       | All notifications.                                            |
@@ -367,7 +367,7 @@ Proposed Paytrel mobile bottom navigation
 
 | No. | Screen                | What it contains                      |
 | --- | --------------------- | ------------------------------------- |
-| 77  | Explore Products      | Complete Paytrel product marketplace. |
+| 77  | Explore Products      | Complete LedgerPay product marketplace. |
 | 78  | Product Details       | Individual product information.       |
 | 79  | Product Checkout      | Review and pay for purchases.         |
 | 80  | Purchase Result       | Successful, failed or pending result. |
@@ -423,7 +423,7 @@ Proposed Paytrel mobile bottom navigation
 | 115 | Security Report          | Report suspicious activity.          |
 | 116 | Service Status           | Product availability.                |
 | 117 | Account Deactivation     | Account closure request.             |
-| 118 | About Paytrel            | Company information and app version. |
+| 118 | About LedgerPay            | Company information and app version. |
 
 ## Mobile App total
 
@@ -433,7 +433,7 @@ Includes current and future product modules. Several screens will be reusable co
 
 # 3. Additional systems that both apps need
 
-Beyond the customer-facing pages, Paytrel needs some common application-wide functionality.
+Beyond the customer-facing pages, LedgerPay needs some common application-wide functionality.
 
 | Feature                  | Web App               | Mobile App                |
 | ------------------------ | --------------------- | ------------------------- |
@@ -450,9 +450,9 @@ Beyond the customer-facing pages, Paytrel needs some common application-wide fun
 
 ## 4. Recommended product architecture
 
-I strongly recommend organizing Paytrel around these modules:
+I strongly recommend organizing LedgerPay around these modules:
 
-# paytrel
+# ledgerpay
 
 One platform. Multiple services.
 
@@ -476,7 +476,7 @@ Virtual Cards · Phone Numbers
 
 Gift Cards · Subscriptions
 
-**Shared Paytrel Backend**
+**Shared LedgerPay Backend**
 
 Accounts · Wallet Ledger · Orders · Payments · Notifications · Provider Integrations
 
@@ -495,7 +495,7 @@ For example:
 - One payment and checkout engine.
 - Separate product-specific order records.
 
-This means a customer can buy data, order a social boost, purchase a virtual phone number and eventually create a virtual card using the same Paytrel account.
+This means a customer can buy data, order a social boost, purchase a virtual phone number and eventually create a virtual card using the same LedgerPay account.
 
 Do not create separate customer accounts for each product.
 
@@ -515,7 +515,7 @@ My recommended rollout:
 
 The underlying architecture should support all five phases from the beginning, even when some products are not yet available.
 
-# 6. One more thing: Paytrel Admin Panel
+# 6. One more thing: LedgerPay Admin Panel
 
 We should build a separate internal administration application. It is not part of the 119 customer web pages.
 
@@ -547,7 +547,7 @@ It will need its own modules for:
 24. Audit logs.
 25. System configuration.
 
-For Paytrel, the **API provider management and profit-margin management modules are particularly important**. You should be able to change a bill provider, configure customer selling prices and see the gross profit per service without changing application code.
+For LedgerPay, the **API provider management and profit-margin management modules are particularly important**. You should be able to change a bill provider, configure customer selling prices and see the gross profit per service without changing application code.
 
 ---
 
@@ -555,7 +555,7 @@ For Paytrel, the **API provider management and profit-margin management modules 
 
 (Recommended direction)
 
-Build Paytrel as one multi-product fintech ecosystem with:
+Build LedgerPay as one multi-product fintech ecosystem with:
 
 - A responsive web application.
 - A dedicated Android and iOS application.
@@ -563,10 +563,10 @@ Build Paytrel as one multi-product fintech ecosystem with:
 - A shared backend and database.
 - A modular product and provider integration architecture.
 
-Don't make the mistake of designing each product as an independent application. Paytrel should feel like one ecosystem with multiple services.
+Don't make the mistake of designing each product as an independent application. LedgerPay should feel like one ecosystem with multiple services.
 
 The next useful deliverable is a complete screen-by-screen PRD covering the customer web app, mobile app, admin panel, navigation, interactions, permissions and empty/loading/error states.
 
 I can prepare that as the master implementation specification for Claude Code, keeping all five product phases in scope.
 
-Prepare Paytrel master app PRD
+Prepare LedgerPay master app PRD

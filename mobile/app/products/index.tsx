@@ -351,7 +351,7 @@ export default function DigitalProductsScreen() {
                     placeholderTextColor={BrandColors.steel}
                   />
                   <Text style={styles.helperText}>
-                    PINs are also saved immediately to your Paytrel digital receipts.
+                    PINs are also saved immediately to your LedgerPay digital receipts.
                   </Text>
                 </View>
 

@@ -22,7 +22,7 @@ class ServicesAndSocialBoostTest extends TestCase
         parent::setUp();
 
         $this->user = User::factory()->create([
-            'email' => 'testuser@paytrel.com',
+            'email' => 'testuser@ledgerpay.example',
             'wallet_balance' => 150000.00,
             'email_verified_at' => now(),
         ]);
@@ -271,7 +271,7 @@ class ServicesAndSocialBoostTest extends TestCase
         $response = $this->actingAs($this->user)->post('/app/social-boost/confirm', [
             'platform' => 'Instagram',
             'service' => 'profile_discovery',
-            'target_url' => 'https://instagram.com/paytrel',
+            'target_url' => 'https://instagram.com/ledgerpay',
             'quantity' => 1000,
             'notes' => 'Test campaign notes',
         ]);
@@ -285,7 +285,7 @@ class ServicesAndSocialBoostTest extends TestCase
         $response = $this->actingAs($this->user)->post('/app/social-boost/process', [
             'platform' => 'Instagram',
             'service' => 'profile_discovery',
-            'target_url' => 'https://instagram.com/paytrel',
+            'target_url' => 'https://instagram.com/ledgerpay',
             'quantity' => 1000,
             'amount' => 4500.00,
             'notes' => 'Test launch',

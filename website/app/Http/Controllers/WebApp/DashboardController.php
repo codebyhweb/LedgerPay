@@ -166,7 +166,7 @@ class DashboardController extends Controller
         // Available platform products and quick actions
         $services = [
             ['name' => 'Bank Transfer', 'description' => 'Send funds to any Nigerian commercial bank', 'url' => route('app.banking.transfer'), 'icon' => 'send', 'category' => 'Banking'],
-            ['name' => 'Paytrel Tag Transfer', 'description' => 'Instant zero-fee transfer to other Paytrel users', 'url' => route('app.banking.paytrel-transfer'), 'icon' => 'at-sign', 'category' => 'Banking'],
+            ['name' => 'LedgerPay Tag Transfer', 'description' => 'Instant zero-fee transfer to other LedgerPay users', 'url' => route('app.banking.ledgerpay-transfer'), 'icon' => 'at-sign', 'category' => 'Banking'],
             ['name' => 'Add Money (Virtual Account)', 'description' => 'Instant funding via Providus bank account', 'url' => route('app.wallet.bank-transfer'), 'icon' => 'plus-circle', 'category' => 'Funding'],
             ['name' => 'Buy Airtime', 'description' => 'MTN, Airtel, Glo, 9mobile instant recharge', 'url' => route('app.services.airtime'), 'icon' => 'phone', 'category' => 'Bills'],
             ['name' => 'Buy Data Bundles', 'description' => 'Fast mobile internet packages with instant crediting', 'url' => route('app.services.data'), 'icon' => 'wifi', 'category' => 'Bills'],
@@ -208,7 +208,7 @@ class DashboardController extends Controller
         $query = Transaction::where('user_id', $user->id);
 
         if ($filter === 'transfers') {
-            $query->whereIn('category', ['Bank Transfer', 'Paytrel Transfer']);
+            $query->whereIn('category', ['Bank Transfer', 'LedgerPay Transfer']);
         } elseif ($filter === 'bills') {
             $query->whereIn('category', ['Airtime & Data', 'Electricity', 'Cable TV']);
         } elseif ($filter === 'inflow') {

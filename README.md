@@ -1,4 +1,4 @@
-# Paytrel
+# LedgerPay
 
 > Multi-product fintech super-app: wallet, virtual cards, virtual numbers.
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-Paytrel is built as a modular super-app. A public marketing site acquires users, a central web app hosts
+LedgerPay is built as a modular super-app. A public marketing site acquires users, a central web app hosts
 a wallet and account settings, and every product — virtual cards, virtual numbers, social boost — plugs
 into that shell without touching the core.
 
@@ -28,7 +28,7 @@ into that shell without touching the core.
 ## Project Structure
 
 ```
-paytrel/
+ledgerpay/
 ├── `website/` — marketing site and API
 ├── `mobile/` — Expo app
 ├── `brand/` — identity assets
@@ -38,7 +38,7 @@ paytrel/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/paytrel
+git clone https://github.com/codebyhweb/ledgerpay
 ```
 
 ```

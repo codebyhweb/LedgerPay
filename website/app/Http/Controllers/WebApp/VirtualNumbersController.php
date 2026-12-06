@@ -275,7 +275,7 @@ class VirtualNumbersController extends Controller
         VirtualNumberMessage::create([
             'virtual_number_id' => $virtualNumber->id,
             'user_id' => $user->id,
-            'sender' => 'Paytrel Systems',
+            'sender' => 'LedgerPay Systems',
             'code' => null,
             'message_body' => "Welcome! Your {$country['name']} virtual number {$phoneNumber} is now activated and ready to receive incoming SMS messages for {$service['name']}.",
             'received_at' => now(),

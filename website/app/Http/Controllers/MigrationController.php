@@ -62,7 +62,7 @@ class MigrationController extends Controller
                     $port = $dbConfig['port'] ?? 3306;
                     $user = $dbConfig['username'] ?? 'root';
                     $pass = $dbConfig['password'] ?? '';
-                    $dbname = $dbConfig['database'] ?? 'paytrel';
+                    $dbname = $dbConfig['database'] ?? 'ledgerpay';
                     $charset = $dbConfig['charset'] ?? 'utf8mb4';
                     $collation = $dbConfig['collation'] ?? 'utf8mb4_unicode_ci';
 
@@ -198,7 +198,7 @@ class MigrationController extends Controller
         $dbConnection = Config::get('database.default', 'mysql');
         $dbConfig = Config::get("database.connections.{$dbConnection}", []);
         $host = ($dbConfig['host'] ?? '127.0.0.1') . ':' . ($dbConfig['port'] ?? '3306');
-        $database = $dbConfig['database'] ?? 'paytrel';
+        $database = $dbConfig['database'] ?? 'ledgerpay';
         $user = $dbConfig['username'] ?? 'root';
         $statusBadgeBg = $success ? '#00A86B' : '#E53E3E';
         $statusText = $success ? 'SUCCESS' : 'FAILED / ERROR';
@@ -212,7 +212,7 @@ class MigrationController extends Controller
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paytrel Database Migration Center</title>
+    <title>LedgerPay Database Migration Center</title>
     <link rel="icon" href="/favicon.ico">
     <style>
         :root {
@@ -490,7 +490,7 @@ class MigrationController extends Controller
         </div>
 
         <div class="footer">
-            Paytrel Nigeria Technologies Ltd · Web migration endpoint is live at <code>/migrate</code>.
+            LedgerPay Nigeria Technologies Ltd · Web migration endpoint is live at <code>/migrate</code>.
         </div>
     </div>
 </body>

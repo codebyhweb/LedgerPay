@@ -127,7 +127,7 @@ class NumbersController extends Controller
             'status' => 'successful',
             'recipient_name' => "Virtual Number {$fullNumber}",
             'recipient_account' => $fullNumber,
-            'recipient_bank' => 'Paytrel Numbers',
+            'recipient_bank' => 'LedgerPay Numbers',
             'sender_name' => $user->name,
             'narration' => "20-minute SMS verification lease for {$request->service}",
             'channel' => 'virtual_number',

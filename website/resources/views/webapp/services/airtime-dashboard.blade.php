@@ -1,32 +1,32 @@
 @extends('layouts.webapp')
 
-@section('title', 'Airtime Top-up — Paytrel')
+@section('title', 'Airtime Top-up — LedgerPay')
 
 @section('content')
 <div class="space-y-7">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-paytrel-steel uppercase tracking-wider mb-1">
-                <a href="{{ route('app.dashboard') }}" class="hover:text-paytrel-navy">Dashboard</a>
+            <div class="flex items-center gap-2 text-xs font-semibold text-ledgerpay-steel uppercase tracking-wider mb-1">
+                <a href="{{ route('app.dashboard') }}" class="hover:text-ledgerpay-navy">Dashboard</a>
                 <span>/</span>
-                <span class="text-paytrel-evergreen">Airtime</span>
+                <span class="text-ledgerpay-evergreen">Airtime</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold font-sora text-paytrel-navy tracking-tight">
+            <h1 class="text-2xl sm:text-3xl font-bold font-sora text-ledgerpay-navy tracking-tight">
                 Airtime Dashboard
             </h1>
-            <p class="text-xs text-paytrel-steel mt-0.5">
+            <p class="text-xs text-ledgerpay-steel mt-0.5">
                 Instant network recharge for all Nigerian carriers with zero convenience fees.
             </p>
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('app.services.data') }}" class="px-4 py-2.5 rounded-full bg-white border border-paytrel-fog text-paytrel-navy font-bold text-xs hover:bg-paytrel-mist transition flex items-center gap-1.5 shadow-sm">
-                <i data-lucide="wifi" class="w-4 h-4 text-paytrel-evergreen"></i>
+            <a href="{{ route('app.services.data') }}" class="px-4 py-2.5 rounded-full bg-white border border-ledgerpay-fog text-ledgerpay-navy font-bold text-xs hover:bg-ledgerpay-mist transition flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="wifi" class="w-4 h-4 text-ledgerpay-evergreen"></i>
                 <span>Switch to Data</span>
             </a>
-            <a href="{{ route('app.services.saved-phones') }}" class="px-4 py-2.5 rounded-full bg-paytrel-navy text-white font-bold text-xs hover:bg-paytrel-navy700 transition flex items-center gap-1.5 shadow-sm">
-                <i data-lucide="bookmark" class="w-4 h-4 text-paytrel-mint"></i>
+            <a href="{{ route('app.services.saved-phones') }}" class="px-4 py-2.5 rounded-full bg-ledgerpay-navy text-white font-bold text-xs hover:bg-ledgerpay-navy700 transition flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="bookmark" class="w-4 h-4 text-ledgerpay-mint"></i>
                 <span>Saved Numbers</span>
             </a>
         </div>
@@ -35,14 +35,14 @@
     <!-- Quick Recharge Networks & Action Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Main Recharge Form (8 cols) -->
-        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-paytrel-fog shadow-sm space-y-6">
-            <div class="flex items-center justify-between border-b border-paytrel-fog pb-4">
+        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-ledgerpay-fog shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b border-ledgerpay-fog pb-4">
                 <div>
-                    <h2 class="font-sora font-bold text-lg text-paytrel-navy">Instant Airtime Purchase</h2>
-                    <p class="text-xs text-paytrel-steel">Recharge directly using your Paytrel wallet balance.</p>
+                    <h2 class="font-sora font-bold text-lg text-ledgerpay-navy">Instant Airtime Purchase</h2>
+                    <p class="text-xs text-ledgerpay-steel">Recharge directly using your LedgerPay wallet balance.</p>
                 </div>
-                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-paytrel-evergreen border border-emerald-100">
-                    <span class="w-1.5 h-1.5 rounded-full bg-paytrel-evergreen animate-pulse"></span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-ledgerpay-evergreen border border-emerald-100">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ledgerpay-evergreen animate-pulse"></span>
                     2% Cashback
                 </span>
             </div>
@@ -52,7 +52,7 @@
 
                 <!-- Network Selection Cards -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-paytrel-navy mb-3">1. Select Network Carrier</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-ledgerpay-navy mb-3">1. Select Network Carrier</label>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         @foreach($networks as $net)
                             @php
@@ -62,15 +62,15 @@
                                     'Glo' => ['bg' => 'bg-emerald-600', 'text' => 'text-white', 'border' => 'border-emerald-500'],
                                     '9mobile' => ['bg' => 'bg-lime-700', 'text' => 'text-white', 'border' => 'border-lime-600'],
                                 ];
-                                $c = $colors[$net] ?? ['bg' => 'bg-paytrel-navy', 'text' => 'text-white', 'border' => 'border-paytrel-navy'];
+                                $c = $colors[$net] ?? ['bg' => 'bg-ledgerpay-navy', 'text' => 'text-white', 'border' => 'border-ledgerpay-navy'];
                             @endphp
-                            <label class="cursor-pointer relative flex flex-col items-center p-4 rounded-2xl border-2 border-paytrel-fog hover:border-paytrel-mint transition has-[:checked]:border-paytrel-evergreen has-[:checked]:bg-emerald-50/50">
+                            <label class="cursor-pointer relative flex flex-col items-center p-4 rounded-2xl border-2 border-ledgerpay-fog hover:border-ledgerpay-mint transition has-[:checked]:border-ledgerpay-evergreen has-[:checked]:bg-emerald-50/50">
                                 <input type="radio" name="network" value="{{ $net }}" class="sr-only" {{ $loop->first ? 'checked' : '' }}>
                                 <div class="w-11 h-11 rounded-full {{ $c['bg'] }} {{ $c['text'] }} flex items-center justify-center font-bold font-sora text-xs shadow-sm mb-2">
                                     {{ $net }}
                                 </div>
-                                <span class="font-bold text-xs text-paytrel-navy">{{ $net }}</span>
-                                <span class="text-[10px] text-paytrel-steel">Instant Top-up</span>
+                                <span class="font-bold text-xs text-ledgerpay-navy">{{ $net }}</span>
+                                <span class="text-[10px] text-ledgerpay-steel">Instant Top-up</span>
                             </label>
                         @endforeach
                     </div>
@@ -79,26 +79,26 @@
                 <!-- Phone Number -->
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <label class="text-xs font-bold uppercase tracking-wider text-paytrel-navy">2. Phone Number</label>
+                        <label class="text-xs font-bold uppercase tracking-wider text-ledgerpay-navy">2. Phone Number</label>
                         @if($savedPhones->count() > 0)
-                            <span class="text-[11px] text-paytrel-evergreen font-semibold">Or pick from saved below</span>
+                            <span class="text-[11px] text-ledgerpay-evergreen font-semibold">Or pick from saved below</span>
                         @endif
                     </div>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-paytrel-steel">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ledgerpay-steel">
                             <i data-lucide="phone" class="w-4 h-4"></i>
                         </div>
                         <input type="tel" name="phone" id="phone_input" placeholder="e.g. 08012345678" required
-                               class="w-full pl-10 pr-4 py-3 rounded-2xl border border-paytrel-fog bg-paytrel-mist/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-paytrel-mint text-sm font-semibold text-paytrel-navy placeholder:text-paytrel-steel/50">
+                               class="w-full pl-10 pr-4 py-3 rounded-2xl border border-ledgerpay-fog bg-ledgerpay-mist/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ledgerpay-mint text-sm font-semibold text-ledgerpay-navy placeholder:text-ledgerpay-steel/50">
                     </div>
 
                     <!-- Saved Quick Chips -->
                     @if($savedPhones->count() > 0)
                         <div class="flex flex-wrap gap-2 mt-2.5">
                             @foreach($savedPhones as $sp)
-                                <button type="button" onclick="document.getElementById('phone_input').value='{{ $sp->phone }}'" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paytrel-mist border border-paytrel-fog text-[11px] font-semibold text-paytrel-navy hover:bg-paytrel-mint/30 transition">
+                                <button type="button" onclick="document.getElementById('phone_input').value='{{ $sp->phone }}'" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ledgerpay-mist border border-ledgerpay-fog text-[11px] font-semibold text-ledgerpay-navy hover:bg-ledgerpay-mint/30 transition">
                                     <span>{{ $sp->label ?: $sp->network }}</span>
-                                    <span class="text-paytrel-steel font-mono">{{ $sp->phone }}</span>
+                                    <span class="text-ledgerpay-steel font-mono">{{ $sp->phone }}</span>
                                 </button>
                             @endforeach
                         </div>
@@ -107,20 +107,20 @@
 
                 <!-- Amount Selection -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-paytrel-navy mb-2">3. Amount (NGN)</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-ledgerpay-navy mb-2">3. Amount (NGN)</label>
                     <div class="relative mb-3">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-paytrel-navy font-bold font-mono text-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ledgerpay-navy font-bold font-mono text-sm">
                             ₦
                         </div>
                         <input type="number" name="amount" id="amount_input" min="50" max="50000" step="50" placeholder="1000" required
-                               class="w-full pl-10 pr-4 py-3 rounded-2xl border border-paytrel-fog bg-paytrel-mist/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-paytrel-mint text-base font-bold font-mono text-paytrel-navy placeholder:text-paytrel-steel/50">
+                               class="w-full pl-10 pr-4 py-3 rounded-2xl border border-ledgerpay-fog bg-ledgerpay-mist/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ledgerpay-mint text-base font-bold font-mono text-ledgerpay-navy placeholder:text-ledgerpay-steel/50">
                     </div>
 
                     <!-- Amount Quick Pills -->
                     <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
                         @foreach([100, 200, 500, 1000, 2000, 5000] as $preset)
                             <button type="button" onclick="document.getElementById('amount_input').value='{{ $preset }}'"
-                                    class="py-2 px-3 rounded-xl border border-paytrel-fog bg-white hover:bg-paytrel-mint/30 hover:border-paytrel-mint text-xs font-bold font-mono text-paytrel-navy transition text-center">
+                                    class="py-2 px-3 rounded-xl border border-ledgerpay-fog bg-white hover:bg-ledgerpay-mint/30 hover:border-ledgerpay-mint text-xs font-bold font-mono text-ledgerpay-navy transition text-center">
                                 ₦{{ number_format($preset) }}
                             </button>
                         @endforeach
@@ -129,15 +129,15 @@
 
                 <!-- Save beneficiary checkbox -->
                 <div class="flex items-center gap-2.5 pt-2">
-                    <input type="checkbox" name="save_phone" id="save_phone" value="1" class="rounded border-paytrel-fog text-paytrel-evergreen focus:ring-paytrel-mint w-4 h-4">
-                    <label for="save_phone" class="text-xs text-paytrel-steel select-none">
+                    <input type="checkbox" name="save_phone" id="save_phone" value="1" class="rounded border-ledgerpay-fog text-ledgerpay-evergreen focus:ring-ledgerpay-mint w-4 h-4">
+                    <label for="save_phone" class="text-xs text-ledgerpay-steel select-none">
                         Save this phone number to beneficiaries for rapid 1-click recharges
                     </label>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 rounded-full bg-paytrel-navy hover:bg-paytrel-navy700 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-md">
+                <button type="submit" class="w-full py-3.5 rounded-full bg-ledgerpay-navy hover:bg-ledgerpay-navy700 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-md">
                     <span>Continue to Confirmation</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-paytrel-mint"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-ledgerpay-mint"></i>
                 </button>
             </form>
         </div>
@@ -145,50 +145,50 @@
         <!-- Sidebar / Info & Recent (4 cols) -->
         <div class="lg:col-span-4 space-y-6">
             <!-- Wallet Balance Tile -->
-            <div class="bg-paytrel-navy text-white p-6 rounded-3xl border border-paytrel-navy700 shadow-sm relative overflow-hidden">
+            <div class="bg-ledgerpay-navy text-white p-6 rounded-3xl border border-ledgerpay-navy700 shadow-sm relative overflow-hidden">
                 <div class="space-y-1 relative z-10">
-                    <span class="text-xs text-paytrel-fog uppercase tracking-wider font-semibold">Available Wallet</span>
-                    <div class="text-3xl font-bold font-sora font-mono text-paytrel-mint">
+                    <span class="text-xs text-ledgerpay-fog uppercase tracking-wider font-semibold">Available Wallet</span>
+                    <div class="text-3xl font-bold font-sora font-mono text-ledgerpay-mint">
                         ₦{{ number_format($user->wallet_balance ?? 0, 2) }}
                     </div>
-                    <p class="text-[11px] text-paytrel-fog pt-1">Deducted seamlessly upon confirmation.</p>
+                    <p class="text-[11px] text-ledgerpay-fog pt-1">Deducted seamlessly upon confirmation.</p>
                 </div>
-                <div class="mt-4 pt-4 border-t border-paytrel-navy700 flex justify-between items-center text-xs relative z-10">
-                    <a href="{{ route('app.wallet.bank-transfer') }}" class="text-paytrel-mint hover:underline font-semibold flex items-center gap-1">
+                <div class="mt-4 pt-4 border-t border-ledgerpay-navy700 flex justify-between items-center text-xs relative z-10">
+                    <a href="{{ route('app.wallet.bank-transfer') }}" class="text-ledgerpay-mint hover:underline font-semibold flex items-center gap-1">
                         <span>Top up wallet</span>
                         <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
                     </a>
-                    <span class="text-paytrel-fog">Zero Fees</span>
+                    <span class="text-ledgerpay-fog">Zero Fees</span>
                 </div>
             </div>
 
             <!-- Recent Airtime Purchases -->
-            <div class="bg-white rounded-3xl p-6 border border-paytrel-fog shadow-sm space-y-4">
+            <div class="bg-white rounded-3xl p-6 border border-ledgerpay-fog shadow-sm space-y-4">
                 <div class="flex items-center justify-between">
-                    <h3 class="font-sora font-bold text-sm text-paytrel-navy">Recent Recharges</h3>
-                    <a href="{{ route('app.activity') }}" class="text-[11px] text-paytrel-evergreen font-bold hover:underline">All History</a>
+                    <h3 class="font-sora font-bold text-sm text-ledgerpay-navy">Recent Recharges</h3>
+                    <a href="{{ route('app.activity') }}" class="text-[11px] text-ledgerpay-evergreen font-bold hover:underline">All History</a>
                 </div>
 
                 @if($recentAirtime->isEmpty())
                     <div class="py-6 text-center space-y-2">
-                        <i data-lucide="smartphone" class="w-8 h-8 text-paytrel-steel/40 mx-auto"></i>
-                        <p class="text-xs text-paytrel-steel">No recent airtime purchases recorded yet.</p>
+                        <i data-lucide="smartphone" class="w-8 h-8 text-ledgerpay-steel/40 mx-auto"></i>
+                        <p class="text-xs text-ledgerpay-steel">No recent airtime purchases recorded yet.</p>
                     </div>
                 @else
-                    <div class="divide-y divide-paytrel-fog">
+                    <div class="divide-y divide-ledgerpay-fog">
                         @foreach($recentAirtime as $tx)
                             <div class="py-3 flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <div class="w-8 h-8 rounded-full bg-emerald-50 text-paytrel-evergreen flex items-center justify-center shrink-0">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-50 text-ledgerpay-evergreen flex items-center justify-center shrink-0">
                                         <i data-lucide="phone-call" class="w-4 h-4"></i>
                                     </div>
                                     <div class="min-w-0">
-                                        <div class="text-xs font-bold text-paytrel-navy truncate">{{ $tx->title }}</div>
-                                        <div class="text-[10px] text-paytrel-steel">{{ $tx->created_at->format('M d, H:i') }}</div>
+                                        <div class="text-xs font-bold text-ledgerpay-navy truncate">{{ $tx->title }}</div>
+                                        <div class="text-[10px] text-ledgerpay-steel">{{ $tx->created_at->format('M d, H:i') }}</div>
                                     </div>
                                 </div>
                                 <div class="text-right shrink-0">
-                                    <div class="text-xs font-bold font-mono text-paytrel-navy">₦{{ number_format($tx->amount, 2) }}</div>
+                                    <div class="text-xs font-bold font-mono text-ledgerpay-navy">₦{{ number_format($tx->amount, 2) }}</div>
                                     <span class="text-[9px] font-bold uppercase text-emerald-600">Delivered</span>
                                 </div>
                             </div>
@@ -198,12 +198,12 @@
             </div>
 
             <!-- Guarantee Card -->
-            <div class="p-5 rounded-3xl bg-paytrel-mist border border-paytrel-fog space-y-2">
-                <div class="flex items-center gap-2 text-paytrel-navy font-bold text-xs">
-                    <i data-lucide="shield-check" class="w-4 h-4 text-paytrel-evergreen"></i>
-                    <span>Paytrel Instant Guarantee</span>
+            <div class="p-5 rounded-3xl bg-ledgerpay-mist border border-ledgerpay-fog space-y-2">
+                <div class="flex items-center gap-2 text-ledgerpay-navy font-bold text-xs">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-ledgerpay-evergreen"></i>
+                    <span>LedgerPay Instant Guarantee</span>
                 </div>
-                <p class="text-[11px] text-paytrel-steel leading-relaxed">
+                <p class="text-[11px] text-ledgerpay-steel leading-relaxed">
                     Airtime is delivered directly through direct Telco SS7 links in under 3 seconds. Unfulfilled attempts are auto-refunded to your wallet immediately.
                 </p>
             </div>

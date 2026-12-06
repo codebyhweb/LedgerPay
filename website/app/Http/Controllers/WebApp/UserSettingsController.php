@@ -135,7 +135,7 @@ class UserSettingsController extends Controller
         UserNotification::create([
             'user_id' => $user->id,
             'title' => 'Password Changed',
-            'message' => 'Your Paytrel account password was successfully updated.',
+            'message' => 'Your LedgerPay account password was successfully updated.',
             'category' => 'security',
         ]);
 
@@ -170,7 +170,7 @@ class UserSettingsController extends Controller
         UserNotification::create([
             'user_id' => $user->id,
             'title' => 'Transaction PIN Set',
-            'message' => 'Your 4-digit Paytrel transfer & authorization PIN has been updated.',
+            'message' => 'Your 4-digit LedgerPay transfer & authorization PIN has been updated.',
             'category' => 'security',
         ]);
 
@@ -273,9 +273,9 @@ class UserSettingsController extends Controller
         $user = auth()->user();
 
         if ($action === 'freeze') {
-            return back()->with('info', 'Your Paytrel account has been temporarily placed on protective freeze. Outbound debits are paused until you re-authenticate with 2FA.');
+            return back()->with('info', 'Your LedgerPay account has been temporarily placed on protective freeze. Outbound debits are paused until you re-authenticate with 2FA.');
         }
 
-        return back()->with('info', 'Account closure request submitted to Paytrel Compliance. An agent will contact you within 48 hours regarding balance clearance.');
+        return back()->with('info', 'Account closure request submitted to LedgerPay Compliance. An agent will contact you within 48 hours regarding balance clearance.');
     }
 }

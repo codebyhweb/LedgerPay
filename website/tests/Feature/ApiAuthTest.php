@@ -13,7 +13,7 @@ class ApiAuthTest extends TestCase
     public function test_api_registration_requires_only_email_and_password(): void
     {
         $response = $this->postJson('/api/v1/auth/register', [
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'password' => 'SecurePass123',
         ]);
 
@@ -21,14 +21,14 @@ class ApiAuthTest extends TestCase
             ->assertJson([
                 'success' => true,
                 'data' => [
-                    'email' => 'adaeze@paytrel.com',
+                    'email' => 'adaeze@ledgerpay.example',
                 ],
             ]);
 
         $this->assertEquals(6, strlen((string) $response->json('data.demo_otp')));
 
         $this->assertDatabaseHas('users', [
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'first_name' => null,
             'last_name' => null,
             'phone' => null,
@@ -38,12 +38,12 @@ class ApiAuthTest extends TestCase
     public function test_api_verify_otp_issues_sanctum_token(): void
     {
         $this->postJson('/api/v1/auth/register', [
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'password' => 'SecurePass123',
         ]);
 
         $response = $this->postJson('/api/v1/auth/verify-otp', [
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'code' => '492817',
         ]);
 
@@ -61,7 +61,7 @@ class ApiAuthTest extends TestCase
     public function test_api_onboarding_updates_separate_name_columns_and_phone(): void
     {
         $user = User::factory()->create([
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'first_name' => null,
             'middle_name' => null,
             'last_name' => null,
@@ -90,7 +90,7 @@ class ApiAuthTest extends TestCase
             ]);
 
         $this->assertDatabaseHas('users', [
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'first_name' => 'Adaeze',
             'middle_name' => 'Ngozi',
             'last_name' => 'Okafor',
@@ -101,7 +101,7 @@ class ApiAuthTest extends TestCase
     public function test_api_setup_and_verify_transaction_pin(): void
     {
         $user = User::factory()->create([
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
         ]);
 
         $token = $user->createToken('test')->plainTextToken;
@@ -135,14 +135,14 @@ class ApiAuthTest extends TestCase
     public function test_api_login_with_email_and_phone(): void
     {
         $user = User::factory()->create([
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'phone' => '08035550142',
             'password' => bcrypt('SecurePass123'),
         ]);
 
         // Login via email
         $emailLogin = $this->postJson('/api/v1/auth/login', [
-            'login' => 'adaeze@paytrel.com',
+            'login' => 'adaeze@ledgerpay.example',
             'password' => 'SecurePass123',
         ]);
         $emailLogin->assertStatus(200)->assertJsonStructure(['token', 'user']);
@@ -158,7 +158,7 @@ class ApiAuthTest extends TestCase
     public function test_api_me_and_logout(): void
     {
         $user = User::factory()->create([
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'first_name' => 'Adaeze',
             'last_name' => 'Okafor',
         ]);
@@ -172,7 +172,7 @@ class ApiAuthTest extends TestCase
             ->assertJson([
                 'success' => true,
                 'user' => [
-                    'email' => 'adaeze@paytrel.com',
+                    'email' => 'adaeze@ledgerpay.example',
                     'first_name' => 'Adaeze',
                     'last_name' => 'Okafor',
                 ],

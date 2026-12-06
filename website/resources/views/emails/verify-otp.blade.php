@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paytrel Verification Code</title>
+    <title>LedgerPay Verification Code</title>
     <style>
         body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
         table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
@@ -26,7 +26,7 @@
                             </svg>
                         </td>
                         <td style="vertical-align: middle;">
-                            <span style="font-size: 24px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.5px;">paytrel</span>
+                            <span style="font-size: 24px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.5px;">ledgerpay</span>
                         </td>
                     </tr>
                 </table>
@@ -46,7 +46,7 @@
                     Hello,
                 </p>
                 <p style="font-size: 15px; color: #3A4A63; line-height: 1.6; margin: 0 0 24px 0;">
-                    Thank you for signing up with <strong>Paytrel</strong>. To complete your account verification, enter the 6-digit one-time code below on the verification screen:
+                    Thank you for signing up with <strong>LedgerPay</strong>. To complete your account verification, enter the 6-digit one-time code below on the verification screen:
                 </p>
 
                 <!-- OTP Box -->
@@ -67,7 +67,7 @@
                 </table>
 
                 <p style="font-size: 14px; color: #6B7A90; line-height: 1.5; margin: 0 0 24px 0;">
-                    If you did not request this verification code or didn't attempt to register on Paytrel, please safely disregard this email or contact support immediately.
+                    If you did not request this verification code or didn't attempt to register on LedgerPay, please safely disregard this email or contact support immediately.
                 </p>
 
                 <!-- Security Box -->
@@ -75,7 +75,7 @@
                     <tr>
                         <td style="padding: 14px 16px;">
                             <p style="font-size: 12px; color: #78350F; line-height: 1.5; margin: 0;">
-                                <strong>Security Notice:</strong> Paytrel staff will never call, SMS, or email you to ask for your verification code, password, or 4-digit transaction PIN. Never share this code with anyone.
+                                <strong>Security Notice:</strong> LedgerPay staff will never call, SMS, or email you to ask for your verification code, password, or 4-digit transaction PIN. Never share this code with anyone.
                             </p>
                         </td>
                     </tr>
@@ -87,13 +87,13 @@
         <tr>
             <td style="background-color: #F4F7F6; padding: 24px 36px; border-top: 1px solid #E6EBF0; text-align: center;">
                 <p style="font-size: 12px; color: #6B7A90; margin: 0 0 6px 0;">
-                    &copy; {{ date('Y') }} Paytrel Technologies Ltd. All rights reserved.
+                    &copy; {{ date('Y') }} LedgerPay Technologies Ltd. All rights reserved.
                 </p>
                 <p style="font-size: 12px; color: #6B7A90; margin: 0;">
                     Transfers &middot; Wallets &middot; Everyday Bills
                 </p>
                 <p style="font-size: 11px; color: #94A3B8; margin: 12px 0 0 0;">
-                    Questions? Reach us at <a href="mailto:support@paytrel.com" style="color: #0E7A5A; text-decoration: none; font-weight: 600;">support@paytrel.com</a>
+                    Questions? Reach us at <a href="mailto:support@ledgerpay.example" style="color: #0E7A5A; text-decoration: none; font-weight: 600;">support@ledgerpay.example</a>
                 </p>
             </td>
         </tr>

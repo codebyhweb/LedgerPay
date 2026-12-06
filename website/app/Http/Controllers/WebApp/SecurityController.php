@@ -95,7 +95,7 @@ class SecurityController extends Controller
                     'ip_address' => '102.89.44.15',
                     'is_current' => false,
                     'last_active' => 'Today at 8:14 AM',
-                    'browser' => 'Paytrel Mobile App (iOS 17.4)',
+                    'browser' => 'LedgerPay Mobile App (iOS 17.4)',
                     'platform' => 'iPhone 15 Pro',
                 ],
             ];

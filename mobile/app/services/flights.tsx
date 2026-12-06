@@ -245,7 +245,7 @@ export default function FlightsScreen() {
           rows={[
             { k: 'Flight', v: `${selectedFlight.air} · ${selectedFlight.dep} → ${selectedFlight.arr}` },
             { k: 'Date', v: 'Fri, 21 Nov 2026' },
-            { k: 'Passenger', v: user?.name || 'Paytrel Customer' },
+            { k: 'Passenger', v: user?.name || 'LedgerPay Customer' },
             { k: 'Cabin', v: cabinClass },
             { k: 'Service fee', v: '₦500.00' },
           ]}

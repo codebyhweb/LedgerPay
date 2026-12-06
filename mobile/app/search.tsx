@@ -14,7 +14,7 @@ import { useRouter } from 'expo-router';
 import { BrandColors, FontFamily, Radius } from '@/constants/theme';
 import { SymbolView } from 'expo-symbols';
 import { useAuth } from '@/context/AuthContext';
-import { searchPaytrel } from '@/services/api';
+import { searchLedgerPay } from '@/services/api';
 
 export default function SearchScreen() {
   const router = useRouter();
@@ -50,7 +50,7 @@ export default function SearchScreen() {
 
     setLoading(true);
     try {
-      const res = await searchPaytrel(q.trim(), token);
+      const res = await searchLedgerPay(q.trim(), token);
       if (res?.success && res.data) {
         setServices(res.data.services || []);
         setTransactions(res.data.transactions || []);
@@ -141,7 +141,7 @@ export default function SearchScreen() {
         {loading && (
           <View style={styles.loadingWrap}>
             <ActivityIndicator size="small" color={BrandColors.navy} />
-            <Text style={styles.loadingText}>Searching Paytrel...</Text>
+            <Text style={styles.loadingText}>Searching LedgerPay...</Text>
           </View>
         )}
 

@@ -66,7 +66,7 @@ class User extends Authenticatable
         if (!empty($parts)) {
             return implode(' ', $parts);
         }
-        return $value ?? 'Paytrel User';
+        return $value ?? 'LedgerPay User';
     }
 
     public function getInitialsAttribute(): string

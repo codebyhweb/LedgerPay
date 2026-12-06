@@ -27,7 +27,7 @@ class CardsNumbersAndProductsTest extends TestCase
         $this->seed(DigitalProductsSeeder::class);
 
         $this->user = User::factory()->create([
-            'email' => 'testuser@paytrel.com',
+            'email' => 'testuser@ledgerpay.example',
             'wallet_balance' => 250000.00,
             'email_verified_at' => now(),
             'transaction_pin' => Hash::make('1234'),
@@ -505,12 +505,12 @@ class CardsNumbersAndProductsTest extends TestCase
         $viewResponse->assertSee('Upcoming Digital Products');
 
         $waitlistResponse = $this->actingAs($this->user)->post('/app/products-hub/waitlist/playstation-network-card', [
-            'email' => 'waitlist@paytrel.com',
+            'email' => 'waitlist@ledgerpay.example',
         ]);
         $waitlistResponse->assertStatus(302);
         $this->assertDatabaseHas('product_waitlists', [
             'product_slug' => 'playstation-network-card',
-            'email' => 'waitlist@paytrel.com',
+            'email' => 'waitlist@ledgerpay.example',
         ]);
     }
 
@@ -523,7 +523,7 @@ class CardsNumbersAndProductsTest extends TestCase
         $processResponse = $this->actingAs($this->user)->post('/app/products-hub/item/waec-result-checker-pin/process', [
             'denomination' => 3800,
             'quantity' => 1,
-            'recipient_email' => 'candidate@paytrel.com',
+            'recipient_email' => 'candidate@ledgerpay.example',
             'transaction_pin' => '1234',
         ]);
 
@@ -550,7 +550,7 @@ class CardsNumbersAndProductsTest extends TestCase
             'denomination' => 16000.00,
             'quantity' => 1,
             'total_amount' => 16000.00,
-            'recipient_email' => 'test@paytrel.com',
+            'recipient_email' => 'test@ledgerpay.example',
             'status' => 'completed',
             'voucher_code' => 'APPL-9921-0012-7721',
             'meta_json' => [

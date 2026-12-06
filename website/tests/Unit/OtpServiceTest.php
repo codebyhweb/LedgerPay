@@ -17,11 +17,11 @@ class OtpServiceTest extends TestCase
     {
         Mail::fake();
 
-        $result = OtpService::generate('adaeze@paytrel.com', 'registration');
+        $result = OtpService::generate('adaeze@ledgerpay.example', 'registration');
 
         $this->assertEquals(6, strlen($result['code']));
         $this->assertDatabaseHas('email_verifications', [
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'code' => $result['code'],
             'type' => 'registration',
             'verified_at' => null,
@@ -33,7 +33,7 @@ class OtpServiceTest extends TestCase
         Mail::fake();
 
         $user = User::factory()->create([
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'email_verified_at' => null,
         ]);
 
@@ -51,7 +51,7 @@ class OtpServiceTest extends TestCase
         Mail::fake();
 
         $user = User::factory()->create([
-            'email' => 'demouser@paytrel.com',
+            'email' => 'demouser@ledgerpay.example',
             'email_verified_at' => null,
         ]);
 
@@ -69,7 +69,7 @@ class OtpServiceTest extends TestCase
         Mail::fake();
 
         $user = User::factory()->create([
-            'email' => 'adaeze@paytrel.com',
+            'email' => 'adaeze@ledgerpay.example',
             'email_verified_at' => null,
         ]);
 

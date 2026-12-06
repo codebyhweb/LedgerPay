@@ -85,11 +85,11 @@ export default function StatementScreen() {
         `Total Money Out: ₦${Number(statementData.money_out).toLocaleString('en-NG', { minimumFractionDigits: 2 })}\n` +
         `Net Movement: ₦${Number(statementData.money_in - statementData.money_out).toLocaleString('en-NG', { minimumFractionDigits: 2 })}\n` +
         `Closing Balance: ₦${Number(statementData.current_balance).toLocaleString('en-NG', { minimumFractionDigits: 2 })}\n\n` +
-        `Generated officially by Paytrel Nigeria Technologies Ltd.`;
+        `Generated officially by LedgerPay Nigeria Technologies Ltd.`;
 
       await Share.share({
         message: summaryText,
-        title: 'Paytrel Account Statement',
+        title: 'LedgerPay Account Statement',
       });
       showToast?.('Official statement exported');
     } catch (e) {

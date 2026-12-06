@@ -65,16 +65,16 @@ class SupportDeskController extends Controller
     {
         $categories = [
             'Transfers' => [
-                ['q' => 'How long do bank transfers take to reach the beneficiary?', 'a' => 'Most bank transfers via the Paytrel interbank switch settle within 3 to 10 seconds. In rare instances of commercial bank network latency, the transfer will enter a pending state and complete automatically.'],
+                ['q' => 'How long do bank transfers take to reach the beneficiary?', 'a' => 'Most bank transfers via the LedgerPay interbank switch settle within 3 to 10 seconds. In rare instances of commercial bank network latency, the transfer will enter a pending state and complete automatically.'],
                 ['q' => 'What is my daily transfer limit?', 'a' => 'Your limit depends on your verified KYC tier: Tier 1 accounts can transfer up to ₦50,000 daily, Tier 2 up to ₦500,000 daily, and Tier 3 up to ₦10,000,000 daily.'],
-                ['q' => 'Are Paytrel-to-Paytrel transfers free?', 'a' => 'Yes, sending funds to another Paytrel user via phone number or Paytrel tag is 100% free with zero transfer charges.'],
+                ['q' => 'Are LedgerPay-to-LedgerPay transfers free?', 'a' => 'Yes, sending funds to another LedgerPay user via phone number or LedgerPay tag is 100% free with zero transfer charges.'],
             ],
             'Bills & Tokens' => [
                 ['q' => 'Where can I find my prepaid electricity token?', 'a' => 'Your 20-digit meter token is displayed instantly on the success screen, sent to your registered email/SMS, and permanently stored in your Transaction Details.'],
                 ['q' => 'What should I do if my meter token gives an error?', 'a' => 'Ensure your meter is plugged into the keypad interface and clear any previous tamper codes. If issues persist, verify that the meter number matches your DISCO account or submit a ticket below.'],
             ],
             'Cards & Security' => [
-                ['q' => 'Can I use Paytrel virtual cards for international payments?', 'a' => 'Yes, Paytrel USD virtual cards are Mastercard and Visa supported, designed for Spotify, Netflix, Amazon, Apple, ChatGPT, Google and international merchants.'],
+                ['q' => 'Can I use LedgerPay virtual cards for international payments?', 'a' => 'Yes, LedgerPay USD virtual cards are Mastercard and Visa supported, designed for Spotify, Netflix, Amazon, Apple, ChatGPT, Google and international merchants.'],
                 ['q' => 'How do I protect my account if I lose my phone?', 'a' => 'You can trigger an Emergency Account Freeze from another browser or contact our 24/7 security hotline immediately at +234 800 PAYTREL.'],
             ],
         ];
@@ -92,15 +92,15 @@ class SupportDeskController extends Controller
                 'name' => 'Live WhatsApp Support',
                 'desc' => 'Chat with our customer happiness representatives directly.',
                 'action_label' => 'Chat on WhatsApp',
-                'action_url' => 'https://wa.me/2348035550142?text=Hello%20Paytrel%20Support',
+                'action_url' => 'https://wa.me/2348035550142?text=Hello%20LedgerPay%20Support',
                 'icon' => 'message-square',
                 'badge' => 'Instant (< 2 mins)',
             ],
             [
                 'name' => 'Email Support Desk',
                 'desc' => 'Send detailed queries, statement disputes or proof documents.',
-                'action_label' => 'support@paytrel.com',
-                'action_url' => 'mailto:support@paytrel.com?subject=Paytrel%20Support%20Enquiry',
+                'action_label' => 'support@ledgerpay.example',
+                'action_url' => 'mailto:support@ledgerpay.example?subject=LedgerPay%20Support%20Enquiry',
                 'icon' => 'mail',
                 'badge' => 'Replies in ~30 mins',
             ],
@@ -114,7 +114,7 @@ class SupportDeskController extends Controller
             ],
             [
                 'name' => 'Headquarters Office',
-                'desc' => 'Paytrel Financial Technologies Limited, Victoria Island, Lagos, Nigeria.',
+                'desc' => 'LedgerPay Financial Technologies Limited, Victoria Island, Lagos, Nigeria.',
                 'action_label' => 'Get Directions',
                 'action_url' => 'https://maps.google.com',
                 'icon' => 'map-pin',
@@ -227,7 +227,7 @@ class SupportDeskController extends Controller
         UserNotification::create([
             'user_id' => $user->id,
             'title' => 'Security Report Logged',
-            'message' => 'Your security incident report was received by the Paytrel Fraud Detection & Risk Team.',
+            'message' => 'Your security incident report was received by the LedgerPay Fraud Detection & Risk Team.',
             'category' => 'security',
         ]);
 
@@ -243,7 +243,7 @@ class SupportDeskController extends Controller
     {
         $services = [
             [
-                'name' => 'Paytrel Core Wallet & Ledger',
+                'name' => 'LedgerPay Core Wallet & Ledger',
                 'status' => 'Operational',
                 'latency' => '42ms',
                 'uptime' => '99.99%',

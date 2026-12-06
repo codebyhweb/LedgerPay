@@ -33,7 +33,7 @@
       <sc-if value="{{ on.splash }}" hint-placeholder-val="{{ false }}">
         <button onClick="{{ toOnboarding }}" style="all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding-bottom:60px">
           <svg viewBox="22 13 56 74" height="84"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg>
-          <span style="color:#FFFFFF;font-weight:600;font-size:40px;letter-spacing:-0.05em">paytrel</span>
+          <span style="color:#FFFFFF;font-weight:600;font-size:40px;letter-spacing:-0.05em">ledgerpay</span>
           <span style="color:#A9B4C4;font-size:14px;margin-top:40px">Pay it. Plan it. Keep it.</span>
         </button>
       </sc-if>
@@ -61,12 +61,12 @@
       <sc-if value="{{ on.login }}" hint-placeholder-val="{{ false }}">
         <div style="flex:1;display:flex;flex-direction:column;gap:20px;padding:24px 20px 28px">
           <svg viewBox="22 13 56 74" height="40" style="align-self:flex-start"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#101D32"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#101D32"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#0E7A5A"></path></svg>
-          <div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-family:Sora;margin:0;font-size:28px;font-weight:600;letter-spacing:-0.03em">Welcome back</h2><p style="margin:0;font-size:14px;color:#3A4A63">Log in to your Paytrel account.</p></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-family:Sora;margin:0;font-size:28px;font-weight:600;letter-spacing:-0.03em">Welcome back</h2><p style="margin:0;font-size:14px;color:#3A4A63">Log in to your LedgerPay account.</p></div>
           <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Phone number<span style="height:52px;background:#FFFFFF;border:1.5px solid #101D32;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15px;font-weight:400"><strong>+234</strong><span style="width:1px;height:22px;background:#C9D1DC"></span>803 555 0142</span></label>
           <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600"><span style="display:flex;justify-content:space-between">Password<button onClick="{{ toForgot }}" style="all:unset;cursor:pointer;color:#0E7A5A">Forgot?</button></span><span style="height:52px;background:#FFFFFF;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400">••••••••••<span style="color:#6B7A90;display:flex">{{ i.eye }}</span></span></label>
           <button onClick="{{ doLogin }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">Log in</button>
           <button onClick="{{ doLogin }}" style="all:unset;cursor:pointer;height:52px;border:1.5px solid #C9D1DC;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;box-sizing:border-box">{{ i.fingerprint }}Use biometrics</button>
-          <span style="margin-top:auto;font-size:14px;text-align:center;color:#3A4A63">New to Paytrel? <button onClick="{{ toRegister }}" style="all:unset;cursor:pointer;color:#0E7A5A;font-weight:600">Create an account</button></span>
+          <span style="margin-top:auto;font-size:14px;text-align:center;color:#3A4A63">New to LedgerPay? <button onClick="{{ toRegister }}" style="all:unset;cursor:pointer;color:#0E7A5A;font-weight:600">Create an account</button></span>
         </div>
       </sc-if>
 
@@ -322,7 +322,7 @@
       <!-- CARDS -->
       <sc-if value="{{ on.cards }}" hint-placeholder-val="{{ false }}">
         <div style="flex:1;display:flex;flex-direction:column;gap:18px;padding:4px 20px 24px;color:#FFFFFF">
-          <div style="aspect-ratio:1.586;background:#1E2D47;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-sizing:border-box"><span style="font-weight:600;font-size:17px;letter-spacing:-0.04em">paytrel</span><div style="position:absolute;left:0;top:44%;display:flex;flex-direction:column;gap:5px"><span style="width:100px;height:9px;background:#3A4A63;border-radius:0 5px 5px 0"></span><span style="width:150px;height:9px;background:#3A4A63;border-radius:0 5px 5px 0"></span><span style="width:70px;height:9px;background:#A7F3D0;border-radius:0 5px 5px 0"></span></div><span style="font-size:14px;letter-spacing:0.12em">•••• •••• •••• ••••</span></div>
+          <div style="aspect-ratio:1.586;background:#1E2D47;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-sizing:border-box"><span style="font-weight:600;font-size:17px;letter-spacing:-0.04em">ledgerpay</span><div style="position:absolute;left:0;top:44%;display:flex;flex-direction:column;gap:5px"><span style="width:100px;height:9px;background:#3A4A63;border-radius:0 5px 5px 0"></span><span style="width:150px;height:9px;background:#3A4A63;border-radius:0 5px 5px 0"></span><span style="width:70px;height:9px;background:#A7F3D0;border-radius:0 5px 5px 0"></span></div><span style="font-size:14px;letter-spacing:0.12em">•••• •••• •••• ••••</span></div>
           <span style="align-self:flex-start;background:#1E2D47;color:#A7F3D0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600">Coming later</span>
           <span style="font-size:26px;font-weight:700;letter-spacing:-0.035em;line-height:1.1">Virtual cards for online payments.</span>
           <span style="font-size:14px;color:#C9D1DC;line-height:1.55">Planned for a later phase, subject to regulatory approval. Join the waitlist and we'll let you know.</span>
@@ -342,7 +342,7 @@
           </sc-if>
           <sc-if value="{{ hasCard }}" hint-placeholder-val="{{ false }}">
             <div style="aspect-ratio:1.586;background:{{ card.bg }};border-radius:20px;padding:20px;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-sizing:border-box;flex:none">
-              <div style="display:flex;justify-content:space-between;align-items:center;position:relative"><span style="display:flex;align-items:center;gap:6px"><svg viewBox="22 13 56 74" height="20"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg><span style="font-weight:600;font-size:16px;letter-spacing:-0.04em;margin-top:-3px">paytrel</span></span><span style="font-size:12px;font-weight:600;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px">{{ card.cur }} · Virtual</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;position:relative"><span style="display:flex;align-items:center;gap:6px"><svg viewBox="22 13 56 74" height="20"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg><span style="font-weight:600;font-size:16px;letter-spacing:-0.04em;margin-top:-3px">ledgerpay</span></span><span style="font-size:12px;font-weight:600;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px">{{ card.cur }} · Virtual</span></div>
               <div style="position:absolute;right:0;top:40%;display:flex;flex-direction:column;gap:5px;align-items:flex-end"><span style="width:90px;height:9px;background:rgba(255,255,255,.12);border-radius:5px 0 0 5px"></span><span style="width:130px;height:9px;background:rgba(255,255,255,.12);border-radius:5px 0 0 5px"></span><span style="width:60px;height:9px;background:#A7F3D0;border-radius:5px 0 0 5px"></span></div>
               <span style="font-size:19px;letter-spacing:0.1em;font-variant-numeric:tabular-nums;position:relative">{{ card.num }}</span>
               <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;position:relative"><span style="display:flex;flex-direction:column;gap:2px"><span style="color:#C9D1DC;font-size:10px">CARD HOLDER</span>ADAEZE OKAFOR</span><span style="display:flex;flex-direction:column;gap:2px"><span style="color:#C9D1DC;font-size:10px">EXPIRES</span>{{ card.exp }}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="color:#C9D1DC;font-size:10px">CVV</span>{{ card.cvv }}</span><span style="font-weight:700;font-size:15px;font-style:italic">{{ card.net }}</span></div>
@@ -358,7 +358,7 @@
       <!-- CREATE CARD -->
       <sc-if value="{{ on.vcardCreate }}" hint-placeholder-val="{{ false }}">
         <div style="flex:1;display:flex;flex-direction:column;gap:14px;padding:4px 20px 24px">
-          <div style="aspect-ratio:1.586;background:{{ newCardBg }};border-radius:20px;padding:20px;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;flex:none"><span style="font-weight:600;font-size:16px;letter-spacing:-0.04em">paytrel</span><span style="font-size:18px;letter-spacing:0.1em">•••• •••• •••• ••••</span><div style="display:flex;justify-content:space-between;font-size:12px"><span>ADAEZE OKAFOR</span><span style="font-weight:700;font-style:italic;font-size:15px">{{ newCardNet }}</span></div></div>
+          <div style="aspect-ratio:1.586;background:{{ newCardBg }};border-radius:20px;padding:20px;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;flex:none"><span style="font-weight:600;font-size:16px;letter-spacing:-0.04em">ledgerpay</span><span style="font-size:18px;letter-spacing:0.1em">•••• •••• •••• ••••</span><div style="display:flex;justify-content:space-between;font-size:12px"><span>ADAEZE OKAFOR</span><span style="font-weight:700;font-style:italic;font-size:15px">{{ newCardNet }}</span></div></div>
           <span style="font-size:13px;font-weight:600">Card currency</span><div style="display:flex;gap:4px;background:#E6EBF0;border-radius:999px;padding:4px"><sc-for list="{{ curSeg }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;border-radius:999px;font-size:13px;font-weight:600;background:{{ x.bg }};color:{{ x.c }}">{{ x.t }}</button></sc-for></div>
           <span style="font-size:13px;font-weight:600">Card network</span><div style="display:flex;gap:4px;background:#E6EBF0;border-radius:999px;padding:4px"><sc-for list="{{ netSeg }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;border-radius:999px;font-size:13px;font-weight:600;background:{{ x.bg }};color:{{ x.c }}">{{ x.t }}</button></sc-for></div>
           <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Name on card<span style="min-height:52px;background:#FFFFFF;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400;box-sizing:border-box">ADAEZE OKAFOR</span></label>
@@ -611,7 +611,7 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     let saved = {};
-    try { saved = JSON.parse(localStorage.getItem('paytrel-mobile') || '{}'); } catch (e) {}
+    try { saved = JSON.parse(localStorage.getItem('ledgerpay-mobile') || '{}'); } catch (e) {}
     this.state = Object.assign({ s: 'splash', hist: [], authed: false, ob: 0, pin: '', pinErr: '', otp: '', sheet: null, ctx: {}, toast: '', locked: false, hideBal: false, bal: 184250, read: false, waitlist: false, frozen: false, bio: true, alerts: true, hideHome: false, tier3: false, net: 0, air: 3, dTab: 0, dSel: 2, eType: 0, eSel: 2, cProv: 0, cSel: 2, ben: 0, f: 'All', extra: [], chat: [{ me: 0, t: 'Hi Adaeze 👋 How can we help today?' }], chatText: '', L: !!window.lucide, cardMade: false, cardCur: 0, cardNet: 0, cardReveal: false, cardFrozen: false, cardBal: 0, flTrip: 0, flClass: 0, flSwap: false, busSwap: false, busRoute: 0, trip: 0, seat: null, smP: 0, smS: 0, smQ: 1, vnC: 0, vnS: 0, vnums: [], exE: 0, exQ: 1, gcB: 0, gcA: 1, offTry: 0 }, saved.authed ? { s: saved.s || 'home', authed: true, bal: saved.bal || 184250, extra: saved.extra || [], cardMade: !!saved.cardMade, cardBal: saved.cardBal || 0, cardCur: saved.cardCur || 0, cardNet: saved.cardNet || 0 } : {});
   }
   componentDidMount() {
@@ -625,7 +625,7 @@ class Component extends DCLogic {
     this._iv = setInterval(() => { if (this.state.authed && !this.state.locked && Date.now() - this._last > 3 * 60 * 1000) this.setState({ locked: true, sheet: null, pin: '' }); }, 10000);
   }
   componentWillUnmount() { clearTimeout(this._sp); clearTimeout(this._tt); clearInterval(this._iv); ['pointerdown', 'keydown'].forEach(ev => window.removeEventListener(ev, this._act)); window.removeEventListener('keydown', this._key); }
-  componentDidUpdate() { try { localStorage.setItem('paytrel-mobile', JSON.stringify({ authed: this.state.authed, s: this.state.authed ? this.state.s : 'splash', bal: this.state.bal, extra: this.state.extra, cardMade: this.state.cardMade, cardBal: this.state.cardBal, cardCur: this.state.cardCur, cardNet: this.state.cardNet })); } catch (e) {} }
+  componentDidUpdate() { try { localStorage.setItem('ledgerpay-mobile', JSON.stringify({ authed: this.state.authed, s: this.state.authed ? this.state.s : 'splash', bal: this.state.bal, extra: this.state.extra, cardMade: this.state.cardMade, cardBal: this.state.cardBal, cardCur: this.state.cardCur, cardNet: this.state.cardNet })); } catch (e) {} }
   ic(name, size) {
     const L = window.lucide; if (!L || !L.icons) return null;
     const k = name.split('-').map(x => x[0].toUpperCase() + x.slice(1)).join('');
@@ -649,7 +649,7 @@ class Component extends DCLogic {
   }
   pinDone(pin) {
     const st = this.state;
-    if (st.s === 'createPin' && !st.locked) { this.setState({ authed: true, pin: '', s: 'home', hist: [] }); return this.showToast('Account ready. Welcome to Paytrel!'); }
+    if (st.s === 'createPin' && !st.locked) { this.setState({ authed: true, pin: '', s: 'home', hist: [] }); return this.showToast('Account ready. Welcome to LedgerPay!'); }
     if (pin === '0000') return this.setState({ pin: '', pinErr: 'Incorrect PIN. 2 attempts left.' });
     if (st.locked) return this.setState({ locked: false, pin: '' });
     if (st.pay && st.pay.kind === 'change') { this.closeSheet(); return this.showToast('Transaction PIN updated'); }
@@ -741,7 +741,7 @@ class Component extends DCLogic {
     const names = ['signal', 'wifi', 'battery-full', 'arrow-left', 'arrow-up-down', 'steering-wheel', 'wifi-off', 'eye', 'eye-off', 'fingerprint', 'bell', 'plus', 'send', 'landmark', 'scan-face', 'chevron-right', 'chevron-down', 'search', 'lock', 'log-out', 'circle-check', 'contact', 'share-2', 'flag', 'copy', 'key-round', 'smartphone', 'snowflake', 'credit-card', 'hash'];
     const i = {}; names.forEach(n => { i[n.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = ic(n, n === 'signal' || n === 'wifi' || n === 'battery-full' ? 16 : n === 'credit-card' || n === 'hash' ? 15 : 20); });
     const s = st.s, on = {}; ['splash', 'onboarding', 'login', 'register', 'otp', 'createPin', 'forgot', 'home', 'pay', 'history', 'me', 'transfer', 'airtime', 'data', 'electricity', 'cable', 'receipt', 'notifications', 'beneficiaries', 'wallet', 'verification', 'security', 'help', 'cards', 'personal', 'vcard', 'vcardCreate', 'flights', 'flightResults', 'bus', 'busTrips', 'busSeats', 'social', 'vnumber', 'exams', 'giftcards', 'errorPage', 'offline'].forEach(k => on[k] = s === k);
-    const titles = { register: '', otp: '', createPin: '', forgot: '', transfer: 'Send to bank', airtime: 'Buy airtime', data: 'Buy data', electricity: 'Pay electricity', cable: 'Cable TV', receipt: 'Transaction details', notifications: 'Notifications', beneficiaries: 'Beneficiaries', wallet: 'Wallet', verification: 'Verification', security: 'Security', help: 'Paytrel support', cards: 'Cards', personal: 'Personal details', vcard: 'Virtual card', vcardCreate: 'New virtual card', flights: 'Book a flight', flightResults: 'Choose a flight', bus: 'Book a bus', busTrips: 'Choose a bus', busSeats: 'Pick your seat', social: 'Social boost', vnumber: 'Virtual numbers', exams: 'Exam PINs', giftcards: 'Gift cards', errorPage: ' ', offline: ' ' };
+    const titles = { register: '', otp: '', createPin: '', forgot: '', transfer: 'Send to bank', airtime: 'Buy airtime', data: 'Buy data', electricity: 'Pay electricity', cable: 'Cable TV', receipt: 'Transaction details', notifications: 'Notifications', beneficiaries: 'Beneficiaries', wallet: 'Wallet', verification: 'Verification', security: 'Security', help: 'LedgerPay support', cards: 'Cards', personal: 'Personal details', vcard: 'Virtual card', vcardCreate: 'New virtual card', flights: 'Book a flight', flightResults: 'Choose a flight', bus: 'Book a bus', busTrips: 'Choose a bus', busSeats: 'Pick your seat', social: 'Social boost', vnumber: 'Virtual numbers', exams: 'Exam PINs', giftcards: 'Gift cards', errorPage: ' ', offline: ' ' };
     const navy = ['splash', 'cards'].includes(s);
     const isTab = ['home', 'pay', 'history', 'me'].includes(s);
     const g = (k, ctx) => () => this.go(k, ctx), t = (k) => () => this.tab(k);
@@ -775,7 +775,7 @@ class Component extends DCLogic {
     const cf = { title: p.title, label: p.label, amount: p.amount != null ? nf(p.amount) : '', rows: p.rows || [], total: p.total != null ? nf(p.total) : '' };
     const sx = { status: p.status, amount: p.amount != null ? nf(p.amount) : '', line: p.line, hasToken: p.kind === 'electricity', ref: p.ref };
     const dgDef = {
-      logout: ['log-out', '#F4F7F6', N, 'Log out of Paytrel?', 'You\u2019ll need your password or biometrics to log back in.', 'Log out', N, () => this.setState({ authed: false, sheet: null, locked: false, s: 'login', hist: [] })],
+      logout: ['log-out', '#F4F7F6', N, 'Log out of LedgerPay?', 'You\u2019ll need your password or biometrics to log back in.', 'Log out', N, () => this.setState({ authed: false, sheet: null, locked: false, s: 'login', hist: [] })],
       freeze: st.frozen ? ['snowflake', '#E3F7EE', G, 'Unfreeze your account?', 'Outgoing payments will be allowed again.', 'Unfreeze', N, () => { this.setState({ frozen: false, sheet: null }); this.showToast('Account unfrozen'); }] : ['snowflake', '#FBE7E5', '#C0362C', 'Freeze your account?', 'All outgoing payments stop until you unfreeze. Money sent to you still arrives.', 'Freeze', '#C0362C', () => { this.setState({ frozen: true, sheet: null }); this.showToast('Account frozen'); }],
       report: ['flag', '#FDF1DC', '#9A5B00', 'Report a problem?', 'We\u2019ll open a support ticket with this reference and reply in chat.', 'Open ticket', N, () => { this.setState({ sheet: null }); this.showToast('Ticket opened'); }],
       forgot: ['key-round', '#E3F7EE', G, 'Reset your PIN', 'We\u2019ll send a code to +234 803 *** 0142 to confirm it\u2019s you.', 'Send code', N, () => { this.setState({ sheet: null }); this.showToast('Code sent to +234 803 *** 0142'); }]
@@ -879,7 +879,7 @@ class Component extends DCLogic {
       locked: st.locked, bioUnlock: () => this.setState({ locked: false, pin: '' }),
       doLogout: () => this.setState({ authed: false, locked: false, sheet: null, s: 'login', hist: [] }),
       hasToast: !!st.toast, toast: st.toast,
-      restart: () => { try { localStorage.removeItem('paytrel-mobile'); } catch (e) {} this.setState({ s: 'splash', hist: [], authed: false, locked: false, sheet: null, ob: 0, bal: 184250, extra: [], pin: '', otp: '' }); clearTimeout(this._sp); this._sp = setTimeout(() => this.state.s === 'splash' && this.replace('onboarding'), 1600); }
+      restart: () => { try { localStorage.removeItem('ledgerpay-mobile'); } catch (e) {} this.setState({ s: 'splash', hist: [], authed: false, locked: false, sheet: null, ob: 0, bal: 184250, extra: [], pin: '', otp: '' }); clearTimeout(this._sp); this._sp = setTimeout(() => this.state.s === 'splash' && this.replace('onboarding'), 1600); }
     };
   }
 }

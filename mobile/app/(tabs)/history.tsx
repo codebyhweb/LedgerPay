@@ -155,7 +155,7 @@ export default function HistoryScreen() {
         status: tx.st === 'ok' ? 'successful' : tx.st === 'pend' ? 'pending' : 'failed',
         reference: tx.ref,
         recipient_name: tx.recipient_name || tx.n,
-        recipient_bank: tx.recipient_bank || 'Paytrel',
+        recipient_bank: tx.recipient_bank || 'LedgerPay',
         recipient_account: tx.recipient_account || '',
       },
     });
@@ -542,7 +542,7 @@ export default function HistoryScreen() {
                         status: tx.st === 'ok' ? 'successful' : tx.st === 'pend' ? 'pending' : 'failed',
                         reference: tx.ref,
                         recipient_name: tx.recipient_name || tx.n,
-                        recipient_bank: tx.recipient_bank || 'Paytrel',
+                        recipient_bank: tx.recipient_bank || 'LedgerPay',
                         recipient_account: tx.recipient_account || '',
                       },
                     });

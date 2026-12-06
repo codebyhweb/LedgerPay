@@ -154,7 +154,7 @@ export default function MeScreen() {
         },
         {
           ic: 'info.circle.fill',
-          t: 'About Paytrel',
+          t: 'About LedgerPay',
           v: 'v2.4.0',
           go: () => setAboutModalVisible(true),
         },
@@ -186,7 +186,7 @@ export default function MeScreen() {
   ];
 
   const handleLogout = () => {
-    Alert.alert('Log out', 'Are you sure you want to log out of Paytrel?', [
+    Alert.alert('Log out', 'Are you sure you want to log out of LedgerPay?', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Log out',
@@ -531,7 +531,7 @@ export default function MeScreen() {
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>About Paytrel</Text>
+              <Text style={styles.modalTitle}>About LedgerPay</Text>
               <TouchableOpacity onPress={() => setAboutModalVisible(false)}>
                 <SymbolView
                   name={{ ios: 'xmark.circle.fill', android: 'close', web: 'close' } as any}
@@ -548,7 +548,7 @@ export default function MeScreen() {
               </View>
 
               <Text style={styles.aboutBodyText}>
-                Paytrel Technologies Limited is a licensed financial services and digital utility infrastructure platform.
+                LedgerPay Technologies Limited is a licensed financial services and digital utility infrastructure platform.
               </Text>
 
               <View style={styles.complianceBox}>
@@ -595,7 +595,7 @@ export default function MeScreen() {
 
             <View style={styles.modalBody}>
               <Text style={styles.deactivateWarning}>
-                Are you sure you want to request deactivation of your Paytrel account?
+                Are you sure you want to request deactivation of your LedgerPay account?
               </Text>
 
               <View style={styles.deactivateList}>

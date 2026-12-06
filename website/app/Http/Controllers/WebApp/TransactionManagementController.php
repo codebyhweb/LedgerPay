@@ -63,7 +63,7 @@ class TransactionManagementController extends Controller
 
         $categories = [
             'Bank Transfer',
-            'Paytrel Transfer',
+            'LedgerPay Transfer',
             'Wallet Funding',
             'Airtime',
             'Data',
@@ -176,7 +176,7 @@ class TransactionManagementController extends Controller
         $categories = [
             'All Products',
             'Bank Transfer',
-            'Paytrel Transfer',
+            'LedgerPay Transfer',
             'Wallet Funding',
             'Airtime',
             'Data',
@@ -217,7 +217,7 @@ class TransactionManagementController extends Controller
         }
 
         $records = $query->latest()->get();
-        $filename = 'paytrel_transactions_' . date('Ymd_His') . '.csv';
+        $filename = 'ledgerpay_transactions_' . date('Ymd_His') . '.csv';
 
         $headers = [
             'Content-Type' => 'text/csv',

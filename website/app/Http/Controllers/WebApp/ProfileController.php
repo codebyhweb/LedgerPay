@@ -42,7 +42,7 @@ class ProfileController extends Controller
             'first_name.required' => 'Please provide your legal first name.',
             'last_name.required' => 'Please provide your legal last name.',
             'phone.required' => 'An active phone number is required for your dedicated virtual account.',
-            'phone.unique' => 'This phone number is already registered to another Paytrel account.',
+            'phone.unique' => 'This phone number is already registered to another LedgerPay account.',
         ]);
 
         if ($user) {

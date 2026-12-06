@@ -62,7 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(res.user);
         } else {
           // Seamless bootstrap with registered account for active testing
-          const loginRes = await apiLogin('adaeze@paytrel.com', 'Password123!');
+          const loginRes = await apiLogin('adaeze@ledgerpay.example', 'Password123!');
           if (loginRes.success && loginRes.user) {
             setUser(loginRes.user);
             setTokenState(loginRes.token || null);
@@ -91,7 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (res.success && res.token) {
         setTokenState(res.token);
         if (res.user) setUser(res.user);
-        showToast('Welcome back to Paytrel!', 'success');
+        showToast('Welcome back to LedgerPay!', 'success');
         return {
           success: true,
           message: res.message,
@@ -190,7 +190,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const res = await apiSetupPin(pin);
       if (res.success) {
-        showToast('Transaction PIN set! Welcome to Paytrel.', 'success');
+        showToast('Transaction PIN set! Welcome to LedgerPay.', 'success');
         return { success: true, message: res.message };
       } else {
         showToast(res.message || 'Could not set PIN.', 'error');
@@ -213,7 +213,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setTokenState(null);
       setUser(null);
       setAuthToken(null);
-      showToast('Logged out of Paytrel.', 'info');
+      showToast('Logged out of LedgerPay.', 'info');
     } finally {
       setIsLoading(false);
     }

@@ -385,7 +385,7 @@ export default function CardsScreen() {
 
               {/* Card Header */}
               <View style={styles.cardHeader}>
-                <Text style={styles.cardBrandLogo}>paytrel</Text>
+                <Text style={styles.cardBrandLogo}>ledgerpay</Text>
                 <View style={styles.cardTagPill}>
                   <Text style={styles.cardTagText}>{cardCurrency} · Virtual</Text>
                 </View>

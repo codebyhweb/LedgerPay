@@ -350,7 +350,7 @@ export default function BusScreen() {
           rows={[
             { k: 'Departs', v: `Sat 22 Nov · ${currentTrip.dep} · ${currentTrip.park}` },
             { k: 'Seat', v: String(selectedSeat) },
-            { k: 'Passenger', v: user?.name || 'Paytrel Customer' },
+            { k: 'Passenger', v: user?.name || 'LedgerPay Customer' },
             { k: 'Service fee', v: '₦200.00' },
           ]}
         />

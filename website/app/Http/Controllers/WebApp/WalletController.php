@@ -100,7 +100,7 @@ class WalletController extends Controller
 
         $user = Auth::user();
         $amount = (float) $request->amount;
-        $fee = 0.00; // Paytrel card promo: zero card top-up fees
+        $fee = 0.00; // LedgerPay card promo: zero card top-up fees
 
         // Update balance
         $user->increment('wallet_balance', $amount);
@@ -120,7 +120,7 @@ class WalletController extends Controller
             'status' => 'successful',
             'recipient_name' => $user->name,
             'recipient_account' => $user->virtual_account_number,
-            'recipient_bank' => 'Paytrel Card Switch',
+            'recipient_bank' => 'LedgerPay Card Switch',
             'sender_name' => "Card ending in {$last4}",
             'narration' => 'Instant wallet card funding',
             'channel' => 'card',
@@ -129,7 +129,7 @@ class WalletController extends Controller
         UserNotification::create([
             'user_id' => $user->id,
             'title' => 'Wallet Funded via Card',
-            'message' => "₦" . number_format($amount, 2) . " has been credited to your Paytrel wallet from card ending in {$last4}.",
+            'message' => "₦" . number_format($amount, 2) . " has been credited to your LedgerPay wallet from card ending in {$last4}.",
             'category' => 'wallet',
             'action_url' => route('app.banking.receipt', $ref),
         ]);
@@ -240,7 +240,7 @@ class WalletController extends Controller
 
         $records = $query->get();
 
-        $filename = "Paytrel_Statement_{$user->id}_" . date('Ymd_His') . ".csv";
+        $filename = "LedgerPay_Statement_{$user->id}_" . date('Ymd_His') . ".csv";
         $headers = [
             'Content-Type' => 'text/csv',
             'Content-Disposition' => "attachment; filename=\"{$filename}\"",
@@ -248,7 +248,7 @@ class WalletController extends Controller
 
         $callback = function () use ($records, $user) {
             $file = fopen('php://output', 'w');
-            fputcsv($file, ['Paytrel Customer Account Statement']);
+            fputcsv($file, ['LedgerPay Customer Account Statement']);
             fputcsv($file, ['Account Holder', $user->name]);
             fputcsv($file, ['Virtual Account', $user->virtual_account_number . ' (' . ($user->partner_bank ?? 'Providus Bank') . ')']);
             fputcsv($file, ['Generated On', now()->toDateTimeString()]);

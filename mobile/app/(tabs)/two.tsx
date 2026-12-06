@@ -40,7 +40,7 @@ export default function ProductsScreen() {
 
   const virtualAccount = user?.virtual_account_number ?? '';
   const partnerBank = user?.partner_bank ?? 'Providus Bank';
-  const userName = user?.name ?? 'Paytrel User';
+  const userName = user?.name ?? 'LedgerPay User';
 
   const categories = ['All', 'Banking', 'Bills', 'Travel', 'Digital', 'Cards'];
 
@@ -176,7 +176,7 @@ export default function ProductsScreen() {
       <View style={styles.headerBar}>
         <View>
           <Text style={styles.headerTitle}>Products Marketplace</Text>
-          <Text style={styles.headerSub}>Explore all Paytrel financial services</Text>
+          <Text style={styles.headerSub}>Explore all LedgerPay financial services</Text>
         </View>
 
         <TouchableOpacity

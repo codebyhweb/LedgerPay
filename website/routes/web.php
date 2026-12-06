@@ -62,7 +62,7 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/download', [PageController::class, 'download'])->name('download');
 Route::get('/referral', [PageController::class, 'referral'])->name('referral');
 
-// 6. Paytrel Web App — Authentication & Account Access
+// 6. LedgerPay Web App — Authentication & Account Access
 Route::prefix('app')->name('app.')->group(function () {
     // 1. Welcome / Get Started
     Route::get('/', [AuthController::class, 'welcome'])->name('welcome');
@@ -119,8 +119,8 @@ Route::prefix('app')->name('app.')->group(function () {
         Route::get('/banking/transfer', [BankingController::class, 'transfer'])->name('banking.transfer'); // 23. Transfer Money
         Route::post('/banking/transfer/execute', [BankingController::class, 'executeTransfer'])->name('banking.transfer.execute');
 
-        Route::get('/banking/paytrel-transfer', [BankingController::class, 'paytrelTransfer'])->name('banking.paytrel-transfer'); // 24. Paytrel-to-Paytrel Transfer
-        Route::post('/banking/paytrel-transfer/execute', [BankingController::class, 'executePaytrelTransfer'])->name('banking.paytrel-transfer.execute');
+        Route::get('/banking/ledgerpay-transfer', [BankingController::class, 'ledgerpayTransfer'])->name('banking.ledgerpay-transfer'); // 24. LedgerPay-to-LedgerPay Transfer
+        Route::post('/banking/ledgerpay-transfer/execute', [BankingController::class, 'executeLedgerPayTransfer'])->name('banking.ledgerpay-transfer.execute');
 
         Route::get('/banking/beneficiaries', [BankingController::class, 'beneficiaries'])->name('banking.beneficiaries'); // 25. Beneficiaries
         Route::post('/banking/beneficiaries', [BankingController::class, 'storeBeneficiary'])->name('banking.beneficiaries.store');

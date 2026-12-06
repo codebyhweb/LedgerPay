@@ -30,7 +30,7 @@ export default function WalletScreen() {
     formatted_balance: '₦' + (user?.wallet_balance ?? 0).toLocaleString('en-NG', { minimumFractionDigits: 2 }),
     account_number: user?.virtual_account_number ?? '',
     bank_name: user?.partner_bank ?? 'Providus Bank',
-    account_name: user?.name ?? 'Paytrel User',
+    account_name: user?.name ?? 'LedgerPay User',
     kyc_tier: user?.kyc_tier ?? 1,
     daily_limit: 500000.0,
   });

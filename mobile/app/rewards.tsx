@@ -65,7 +65,7 @@ export default function RewardsScreen() {
   const handleShareLink = async (link: string, code: string) => {
     try {
       await Share.share({
-        message: `Join me on Paytrel! Use my referral code ${code} or click here to sign up and get ₦2,000 welcome bonus: ${link}`,
+        message: `Join me on LedgerPay! Use my referral code ${code} or click here to sign up and get ₦2,000 welcome bonus: ${link}`,
       });
     } catch (e) {
       // quiet fallback
@@ -73,7 +73,7 @@ export default function RewardsScreen() {
   };
 
   const handleShareWhatsApp = (link: string, code: string) => {
-    const text = encodeURIComponent(`Hey! I use Paytrel for ultra-fast transfers, cheap bills and virtual cards. Sign up with my code ${code} to get ₦2,000 bonus cash: ${link}`);
+    const text = encodeURIComponent(`Hey! I use LedgerPay for ultra-fast transfers, cheap bills and virtual cards. Sign up with my code ${code} to get ₦2,000 bonus cash: ${link}`);
     Linking.openURL(`whatsapp://send?text=${text}`).catch(() => {
       showToast?.('WhatsApp is not installed');
     });
@@ -105,7 +105,7 @@ export default function RewardsScreen() {
   };
 
   const refCode = rewardsData?.referral_code || '';
-  const refLink = rewardsData?.referral_link || (refCode ? `https://paytrel.com/join/${refCode}` : 'https://paytrel.com');
+  const refLink = rewardsData?.referral_link || (refCode ? `https://ledgerpay.example/join/${refCode}` : 'https://ledgerpay.example');
   const totalEarned = rewardsData?.total_earned ?? 0;
   const totalReferred = rewardsData?.total_referred ?? 0;
   const cashbackBal = rewardsData?.cashback_balance ?? 0;
@@ -349,7 +349,7 @@ export default function RewardsScreen() {
             <>
               {/* How it Works Banner */}
               <View style={styles.boxCard}>
-                <Text style={styles.cardHeaderTitle}>How Paytrel Referral Works</Text>
+                <Text style={styles.cardHeaderTitle}>How LedgerPay Referral Works</Text>
                 <View style={styles.stepStack}>
                   <View style={styles.stepRow}>
                     <View style={styles.stepNum}><Text style={styles.stepNumText}>1</Text></View>

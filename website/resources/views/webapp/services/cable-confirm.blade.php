@@ -1,19 +1,19 @@
 @extends('layouts.webapp')
 
-@section('title', 'Confirm Cable TV Subscription — Paytrel')
+@section('title', 'Confirm Cable TV Subscription — LedgerPay')
 
 @section('content')
 <div class="max-w-xl mx-auto space-y-7">
     <div>
-        <div class="flex items-center gap-2 text-xs font-semibold text-paytrel-steel uppercase tracking-wider mb-1">
-            <a href="{{ route('app.services.cable') }}" class="hover:text-paytrel-navy">Cable TV</a>
+        <div class="flex items-center gap-2 text-xs font-semibold text-ledgerpay-steel uppercase tracking-wider mb-1">
+            <a href="{{ route('app.services.cable') }}" class="hover:text-ledgerpay-navy">Cable TV</a>
             <span>/</span>
-            <span class="text-paytrel-evergreen">Confirmation</span>
+            <span class="text-ledgerpay-evergreen">Confirmation</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold font-sora text-paytrel-navy tracking-tight">
+        <h1 class="text-2xl sm:text-3xl font-bold font-sora text-ledgerpay-navy tracking-tight">
             Review TV Subscription
         </h1>
-        <p class="text-xs text-paytrel-steel mt-0.5">
+        <p class="text-xs text-ledgerpay-steel mt-0.5">
             Confirm your decoder details before payment authorization.
         </p>
     </div>
@@ -24,45 +24,45 @@
         $totalDebit = $amount + $fee;
     @endphp
 
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paytrel-fog shadow-sm space-y-6">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-ledgerpay-fog shadow-sm space-y-6">
         <!-- Amount Hero -->
-        <div class="p-6 rounded-2xl bg-paytrel-mist border border-paytrel-fog text-center space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-paytrel-steel">Total Charge</span>
-            <div class="text-3xl sm:text-4xl font-bold font-sora font-mono text-paytrel-navy">
+        <div class="p-6 rounded-2xl bg-ledgerpay-mist border border-ledgerpay-fog text-center space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ledgerpay-steel">Total Charge</span>
+            <div class="text-3xl sm:text-4xl font-bold font-sora font-mono text-ledgerpay-navy">
                 ₦{{ number_format($totalDebit, 2) }}
             </div>
-            <div class="text-[11px] text-paytrel-steel">Subscription ₦{{ number_format($amount, 2) }} + ₦100 convenience fee</div>
+            <div class="text-[11px] text-ledgerpay-steel">Subscription ₦{{ number_format($amount, 2) }} + ₦100 convenience fee</div>
         </div>
 
         <!-- Breakdown -->
-        <div class="divide-y divide-paytrel-fog text-xs">
+        <div class="divide-y divide-ledgerpay-fog text-xs">
             <div class="py-3 flex justify-between">
-                <span class="text-paytrel-steel">Television Provider</span>
-                <span class="font-bold text-paytrel-navy">{{ $details['provider'] ?? 'DStv' }}</span>
+                <span class="text-ledgerpay-steel">Television Provider</span>
+                <span class="font-bold text-ledgerpay-navy">{{ $details['provider'] ?? 'DStv' }}</span>
             </div>
             <div class="py-3 flex justify-between">
-                <span class="text-paytrel-steel">Smartcard / IUC Number</span>
-                <span class="font-bold font-mono text-paytrel-navy">{{ $details['smartcard_number'] ?? '' }}</span>
+                <span class="text-ledgerpay-steel">Smartcard / IUC Number</span>
+                <span class="font-bold font-mono text-ledgerpay-navy">{{ $details['smartcard_number'] ?? '' }}</span>
             </div>
             <div class="py-3 flex justify-between">
-                <span class="text-paytrel-steel">Subscriber Name</span>
-                <span class="font-bold text-paytrel-navy">{{ $details['customer_name'] ?? 'OKAFOR FAMILY' }}</span>
+                <span class="text-ledgerpay-steel">Subscriber Name</span>
+                <span class="font-bold text-ledgerpay-navy">{{ $details['customer_name'] ?? 'OKAFOR FAMILY' }}</span>
             </div>
             <div class="py-3 flex justify-between">
-                <span class="text-paytrel-steel">Package / Bouquet</span>
-                <span class="font-bold text-paytrel-navy">{{ $details['package_name'] ?? '' }}</span>
+                <span class="text-ledgerpay-steel">Package / Bouquet</span>
+                <span class="font-bold text-ledgerpay-navy">{{ $details['package_name'] ?? '' }}</span>
             </div>
             <div class="py-3 flex justify-between">
-                <span class="text-paytrel-steel">Payment Method</span>
-                <span class="font-bold text-paytrel-navy">Paytrel Main Wallet</span>
+                <span class="text-ledgerpay-steel">Payment Method</span>
+                <span class="font-bold text-ledgerpay-navy">LedgerPay Main Wallet</span>
             </div>
             <div class="py-3 flex justify-between">
-                <span class="text-paytrel-steel">Current Wallet Balance</span>
-                <span class="font-bold font-mono text-paytrel-navy">₦{{ number_format($user->wallet_balance, 2) }}</span>
+                <span class="text-ledgerpay-steel">Current Wallet Balance</span>
+                <span class="font-bold font-mono text-ledgerpay-navy">₦{{ number_format($user->wallet_balance, 2) }}</span>
             </div>
             <div class="py-3 flex justify-between">
-                <span class="text-paytrel-steel">Balance After Payment</span>
-                <span class="font-bold font-mono {{ ($user->wallet_balance - $totalDebit) >= 0 ? 'text-paytrel-evergreen' : 'text-paytrel-error' }}">
+                <span class="text-ledgerpay-steel">Balance After Payment</span>
+                <span class="font-bold font-mono {{ ($user->wallet_balance - $totalDebit) >= 0 ? 'text-ledgerpay-evergreen' : 'text-ledgerpay-error' }}">
                     ₦{{ number_format($user->wallet_balance - $totalDebit, 2) }}
                 </span>
             </div>
@@ -88,12 +88,12 @@
             <input type="hidden" name="save_decoder" value="{{ $details['save_decoder'] ?? '1' }}">
 
             <div class="flex items-center gap-3 pt-2">
-                <a href="{{ route('app.services.cable.subscribe', ['provider' => $details['provider'] ?? 'DStv']) }}" class="flex-1 py-3.5 text-center rounded-full border border-paytrel-fog text-paytrel-navy font-bold text-xs hover:bg-paytrel-mist transition">
+                <a href="{{ route('app.services.cable.subscribe', ['provider' => $details['provider'] ?? 'DStv']) }}" class="flex-1 py-3.5 text-center rounded-full border border-ledgerpay-fog text-ledgerpay-navy font-bold text-xs hover:bg-ledgerpay-mist transition">
                     Back to Edit
                 </a>
                 <button type="submit" {{ $user->wallet_balance < $totalDebit ? 'disabled' : '' }}
-                        class="flex-1 py-3.5 rounded-full bg-paytrel-navy hover:bg-paytrel-navy700 disabled:opacity-50 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-md">
-                    <i data-lucide="lock" class="w-3.5 h-3.5 text-paytrel-mint"></i>
+                        class="flex-1 py-3.5 rounded-full bg-ledgerpay-navy hover:bg-ledgerpay-navy700 disabled:opacity-50 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-md">
+                    <i data-lucide="lock" class="w-3.5 h-3.5 text-ledgerpay-mint"></i>
                     <span>Confirm & Pay ₦{{ number_format($totalDebit, 2) }}</span>
                 </button>
             </div>

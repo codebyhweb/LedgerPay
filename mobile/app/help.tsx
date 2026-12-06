@@ -38,7 +38,7 @@ export default function HelpScreen() {
   const [messages, setMessages] = useState<Message[]>([
     {
       me: false,
-      t: `Hi ${user?.first_name || user?.name?.split(' ')[0] || 'there'} 👋 How can the Paytrel support team help you today?`,
+      t: `Hi ${user?.first_name || user?.name?.split(' ')[0] || 'there'} 👋 How can the LedgerPay support team help you today?`,
       time: 'Just now',
     },
   ]);
@@ -93,7 +93,7 @@ export default function HelpScreen() {
     try {
       const res = await submitSupportTicket(
         {
-          subject: 'Paytrel In-App Support Chat',
+          subject: 'LedgerPay In-App Support Chat',
           message: text,
         },
         token
@@ -200,13 +200,13 @@ export default function HelpScreen() {
   };
 
   const openWhatsApp = () => {
-    Linking.openURL('https://wa.me/2348035550142?text=Hello%20Paytrel%20Support').catch(() => {
+    Linking.openURL('https://wa.me/2348035550142?text=Hello%20LedgerPay%20Support').catch(() => {
       showToast?.('Could not open WhatsApp');
     });
   };
 
   const openEmail = () => {
-    Linking.openURL('mailto:support@paytrel.com?subject=Paytrel%20Support%20Request').catch(() => {
+    Linking.openURL('mailto:support@ledgerpay.example?subject=LedgerPay%20Support%20Request').catch(() => {
       showToast?.('Could not open email client');
     });
   };
@@ -230,7 +230,7 @@ export default function HelpScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
-      <Header title="Paytrel Help & Support" />
+      <Header title="LedgerPay Help & Support" />
 
       {/* Sub-Tabs Navigation (Pages 111-119) */}
       <View style={styles.tabBar}>
@@ -534,7 +534,7 @@ export default function HelpScreen() {
                   'Lost or Stolen Device',
                   'Unauthorized login / unknown device',
                   'Compromised PIN or password',
-                  'Impostor / Fake Paytrel Support',
+                  'Impostor / Fake LedgerPay Support',
                 ].map((iss) => (
                   <TouchableOpacity
                     key={iss}

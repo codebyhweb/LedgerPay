@@ -39,7 +39,7 @@ export default function OtpScreen() {
       return;
     }
 
-    const emailToUse = pendingEmail || 'adaeze@paytrel.com';
+    const emailToUse = pendingEmail || 'adaeze@ledgerpay.example';
     const res = await verifyOtp(emailToUse, otpToVerify);
 
     if (res.success) {
@@ -55,7 +55,7 @@ export default function OtpScreen() {
 
   const handleResend = async () => {
     if (timer > 0) return;
-    const emailToUse = pendingEmail || 'adaeze@paytrel.com';
+    const emailToUse = pendingEmail || 'adaeze@ledgerpay.example';
     const res = await resendOtp(emailToUse);
     if (res.success) {
       setTimer(60);

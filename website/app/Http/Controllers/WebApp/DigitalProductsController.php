@@ -18,7 +18,7 @@ class DigitalProductsController extends Controller
 {
     /**
      * Page 79: Explore Products
-     * Central catalogue of all Paytrel products.
+     * Central catalogue of all LedgerPay products.
      */
     public function explore(Request $request)
     {
@@ -118,7 +118,7 @@ class DigitalProductsController extends Controller
 
     /**
      * Page 82: Coming Soon
-     * Upcoming Paytrel services and availability notifications.
+     * Upcoming LedgerPay services and availability notifications.
      */
     public function comingSoon()
     {

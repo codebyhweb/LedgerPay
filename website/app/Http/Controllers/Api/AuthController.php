@@ -91,7 +91,7 @@ class AuthController extends Controller
         }
 
         // Issue Sanctum Personal Access Token
-        $token = $user->createToken('paytrel-mobile-app')->plainTextToken;
+        $token = $user->createToken('ledgerpay-mobile-app')->plainTextToken;
 
         return response()->json([
             'success' => true,
@@ -190,7 +190,7 @@ class AuthController extends Controller
         }
 
         // Issue Sanctum Token
-        $token = $user->createToken('paytrel-mobile-app')->plainTextToken;
+        $token = $user->createToken('ledgerpay-mobile-app')->plainTextToken;
 
         return response()->json([
             'success' => true,
@@ -254,7 +254,7 @@ class AuthController extends Controller
         if (empty($user->virtual_account_number)) {
             $cleaned = preg_replace('/\D/', '', $user->phone);
             $user->virtual_account_number = strlen($cleaned) >= 10 ? substr($cleaned, -10) : '803' . rand(1000000, 9999999);
-            $user->partner_bank = 'Paytrel / Providus Bank';
+            $user->partner_bank = 'LedgerPay / Providus Bank';
         }
 
         $user->save();

@@ -45,7 +45,7 @@ export function FundSheet({
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Paytrel Funding Account\nBank: ${partnerBank}\nAccount: ${virtualAccount}\nName: ${userName}`,
+        message: `LedgerPay Funding Account\nBank: ${partnerBank}\nAccount: ${virtualAccount}\nName: ${userName}`,
       });
     } catch (e) {}
   };

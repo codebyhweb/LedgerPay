@@ -15,12 +15,12 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-// Paytrel Mobile & Public API Endpoints
+// LedgerPay Mobile & Public API Endpoints
 Route::prefix('v1')->group(function () {
     Route::get('/health', function () {
         return response()->json([
             'status' => 'online',
-            'app' => 'Paytrel API',
+            'app' => 'LedgerPay API',
             'version' => '1.0.0',
             'timestamp' => now()->toISOString(),
         ]);
@@ -58,9 +58,9 @@ Route::prefix('v1')->group(function () {
     Route::post('/beneficiaries', [WalletController::class, 'storeBeneficiary']);
     Route::delete('/beneficiaries/{id}', [WalletController::class, 'destroyBeneficiary']);
     Route::post('/transfers/resolve', [WalletController::class, 'resolveAccount']);
-    Route::post('/transfers/resolve-paytrel', [WalletController::class, 'resolvePaytrelAccount']);
+    Route::post('/transfers/resolve-ledgerpay', [WalletController::class, 'resolveLedgerPayAccount']);
     Route::post('/transfers/bank', [WalletController::class, 'transferBank']);
-    Route::post('/transfers/paytrel', [WalletController::class, 'transferPaytrel']);
+    Route::post('/transfers/ledgerpay', [WalletController::class, 'transferLedgerPay']);
 
     // Mobile Bank Accounts & Notifications
     Route::get('/bank-accounts', [WalletController::class, 'bankAccounts']);

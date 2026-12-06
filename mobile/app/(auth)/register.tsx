@@ -209,7 +209,7 @@ export default function RegisterScreen() {
               </View>
 
               <Text style={styles.termsText}>
-                By continuing you agree to the Paytrel Terms of Service and Privacy Policy.
+                By continuing you agree to the LedgerPay Terms of Service and Privacy Policy.
               </Text>
             </View>
 
