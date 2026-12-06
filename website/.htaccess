@@ -15,7 +15,7 @@
         Deny from all
     </FilesMatch>
 
-    # Block direct access to any PHP files except index.php and hweb.php
+    # Block direct access to any PHP files except index.php and deploy.php
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s+([^?\s]+\.php) [NC]
     RewriteCond %{REQUEST_URI} !^/(index|hweb)\.php$ [NC]
     RewriteRule \.php$ - [F,L,NC]

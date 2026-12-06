@@ -10,7 +10,7 @@
     <meta property="og:title" content="@yield('title', 'LedgerPay — Everyday money, made calm')">
     <meta property="og:description" content="@yield('meta_description', 'The wallet that keeps your money in view. Transfers and everyday bills with verified receipts.')">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="{{ asset('brand/app-icon/ledgerpay-app-icon-1024.svg') }}">
+    <meta property="og:image" content="{{ asset('brand/app-icon/paytrel-app-icon-1024.svg') }}">
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('brand/favicon/favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
