@@ -38,7 +38,7 @@ ledgerpay/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/ledgerpay
+git clone https://github.com/codebyhweb/LedgerPay
 ```
 
 ```
