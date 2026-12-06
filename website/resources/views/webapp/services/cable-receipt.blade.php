@@ -1,0 +1,95 @@
+@extends('layouts.webapp')
+
+@section('title', 'Cable TV Receipt — ' . $transaction->reference)
+
+@section('content')
+<div class="max-w-xl mx-auto space-y-7">
+    <!-- Breadcrumb -->
+    <div class="no-print">
+        <div class="flex items-center gap-2 text-xs font-semibold text-paytrel-steel uppercase tracking-wider mb-1">
+            <a href="{{ route('app.services.cable') }}" class="hover:text-paytrel-navy">Cable TV</a>
+            <span>/</span>
+            <span class="text-paytrel-evergreen">Receipt</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold font-sora text-paytrel-navy tracking-tight">
+            Subscription Receipt
+        </h1>
+        <p class="text-xs text-paytrel-steel mt-0.5">
+            Confirmation of payment and decoder reactivation.
+        </p>
+    </div>
+
+    <!-- Receipt Card -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paytrel-fog shadow-sm space-y-6 relative overflow-hidden">
+        <!-- Top Geometric Brand Band -->
+        <div class="h-2 w-full bg-gradient-to-r from-paytrel-navy via-paytrel-mint to-paytrel-evergreen absolute top-0 left-0"></div>
+
+        <!-- Success Header -->
+        <div class="text-center pt-2 space-y-2">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-paytrel-evergreen flex items-center justify-center mx-auto shadow-sm">
+                <i data-lucide="tv" class="w-8 h-8"></i>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-paytrel-evergreen border border-emerald-200">
+                Subscription Renewed
+            </span>
+            <div class="text-3xl sm:text-4xl font-bold font-sora font-mono text-paytrel-navy">
+                ₦{{ number_format($transaction->total_amount, 2) }}
+            </div>
+            <p class="text-xs text-paytrel-steel">{{ $transaction->title }}</p>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="divide-y divide-paytrel-fog text-xs border-y border-paytrel-fog py-2">
+            <div class="py-3 flex justify-between">
+                <span class="text-paytrel-steel">Transaction Reference</span>
+                <span class="font-bold font-mono text-paytrel-navy select-all">{{ $transaction->reference }}</span>
+            </div>
+            <div class="py-3 flex justify-between">
+                <span class="text-paytrel-steel">Provider</span>
+                <span class="font-bold text-paytrel-navy">{{ $transaction->recipient_bank }}</span>
+            </div>
+            <div class="py-3 flex justify-between">
+                <span class="text-paytrel-steel">Smartcard / IUC</span>
+                <span class="font-bold font-mono text-paytrel-navy">{{ $transaction->recipient_account }}</span>
+            </div>
+            <div class="py-3 flex justify-between">
+                <span class="text-paytrel-steel">Subscriber Name</span>
+                <span class="font-bold text-paytrel-navy">{{ $transaction->recipient_name }}</span>
+            </div>
+            <div class="py-3 flex justify-between">
+                <span class="text-paytrel-steel">Subscription Cost</span>
+                <span class="font-bold font-mono text-paytrel-navy">₦{{ number_format($transaction->amount, 2) }}</span>
+            </div>
+            <div class="py-3 flex justify-between">
+                <span class="text-paytrel-steel">Convenience Fee</span>
+                <span class="font-bold font-mono text-paytrel-navy">₦{{ number_format($transaction->fee, 2) }}</span>
+            </div>
+            <div class="py-3 flex justify-between">
+                <span class="text-paytrel-steel">Date & Time</span>
+                <span class="font-bold text-paytrel-navy">{{ $transaction->created_at->format('M d, Y • H:i:s') }}</span>
+            </div>
+            <div class="py-3 flex justify-between">
+                <span class="text-paytrel-steel">Status</span>
+                <span class="font-bold uppercase text-emerald-600">Reactivated & Active</span>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-paytrel-mist border border-paytrel-fog space-y-1 text-xs text-paytrel-steel">
+            <span class="font-bold text-paytrel-navy block">Viewing signal not showing?</span>
+            <p>Ensure your decoder is powered ON. If channel remains scrambled after 5 minutes, send "RESET &lt;IUC&gt;" to 30333 (for DStv/GOtv) to refresh your signal.</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center gap-3 no-print">
+            <button type="button" onclick="window.print()" class="w-full sm:flex-1 py-3 text-center rounded-full border border-paytrel-fog text-paytrel-navy font-bold text-xs hover:bg-paytrel-mist transition flex items-center justify-center gap-2">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>Print Receipt</span>
+            </button>
+            <a href="{{ route('app.services.cable') }}" class="w-full sm:flex-1 py-3 text-center rounded-full bg-paytrel-navy hover:bg-paytrel-navy700 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-paytrel-mint"></i>
+                <span>Back to Cable TV</span>
+            </a>
+        </div>
+    </div>
+</div>
+@endsection

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-3c0b1534-9fbb-4f4a-ba18-d56bf877edec/styles.css">
+<script src="_ds/modernist-3c0b1534-9fbb-4f4a-ba18-d56bf877edec/_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0A1322;color:#FFFFFF} a{color:#A7F3D0} a:hover{color:#C8F0DE} button{font:inherit} button:focus-visible,input:focus-visible{outline:2px solid #A7F3D0;outline-offset:2px} .ptns::-webkit-scrollbar{display:none} input::placeholder{color:#6B7A90}</style>
+</helmet>
+<div style="font-family:Sora,system-ui,sans-serif;background:#0A1322;color:#FFFFFF;min-height:100vh">
+
+<sc-if value="{{ notAuthed }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Admin login" style="min-height:100vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div style="background:#101D32;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:10px"><svg viewBox="22 13 56 74" height="28"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg><span style="font-weight:600;font-size:24px;letter-spacing:-0.05em;margin-top:-4px">paytrel</span><span style="font-size:11px;font-weight:600;letter-spacing:.08em;color:#A9B4C4;margin-left:6px">OPERATIONS CONSOLE</span></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-left:calc(-1 * clamp(28px,4vw,56px))"><span style="height:48px;width:66%;background:#1E2D47;border-radius:0 24px 24px 0"></span><span style="height:48px;width:82%;background:#1E2D47;border-radius:0 24px 24px 0"></span><span style="height:48px;width:50%;background:#A7F3D0;border-radius:0 24px 24px 0"></span></div>
+      <span style="font-size:13px;color:#A9B4C4;line-height:1.5;max-width:380px">Restricted to authorised Paytrel staff. All actions are logged.</span>
+    </div>
+    <div style="padding:clamp(28px,5vw,72px);display:flex;align-items:center;justify-content:center">
+      <div style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:20px">
+        <sc-if value="{{ authStep1 }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-family:Sora;margin:0;font-size:30px;font-weight:600;letter-spacing:-0.03em;color:#FFFFFF">Staff sign in</h1><p style="margin:0;font-size:14px;color:#A9B4C4">Use your Paytrel work account.</p></div>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Work email<span style="height:50px;border:1.5px solid #A7F3D0;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:400;background:#101D32">ola.adewale@paytrel.com</span></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Password<span style="height:50px;border:1px solid #1E2D47;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:400;background:#101D32">••••••••••••</span></label>
+          <button onClick="{{ toStep2 }}" style="all:unset;cursor:pointer;height:52px;background:#A7F3D0;color:#101D32;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#C8F0DE">Continue</button>
+        </sc-if>
+        <sc-if value="{{ authStep2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-family:Sora;margin:0;font-size:30px;font-weight:600;letter-spacing:-0.03em;color:#FFFFFF">Two-factor check</h1><p style="margin:0;font-size:14px;color:#A9B4C4">Enter the 6-digit code from your authenticator app.</p></div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px"><sc-for list="{{ tfa }}" as="o" hint-placeholder-count="6"><span style="height:56px;border:{{ o.b }};border-radius:8px;background:#101D32;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600">{{ o.v }}</span></sc-for></div>
+          <button onClick="{{ doLogin }}" style="all:unset;cursor:pointer;height:52px;background:#A7F3D0;color:#101D32;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#C8F0DE">Verify and sign in</button>
+          <button onClick="{{ toStep1 }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#A9B4C4">← Back</button>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh">
+  <aside class="ptns" style="background:#101D32;border-right:1px solid #1E2D47;padding:20px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;box-sizing:border-box;overflow-y:auto;scrollbar-width:none">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 10px 4px"><svg viewBox="22 13 56 74" height="22"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg><span style="font-weight:600;font-size:20px;letter-spacing:-0.05em;margin-top:-3px">paytrel</span></div>
+    <span style="font-size:10px;font-weight:600;letter-spacing:.08em;color:#6B7A90;padding:0 10px 14px">OPERATIONS CONSOLE</span>
+    <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+      <span style="font-size:10px;font-weight:600;letter-spacing:.08em;color:#6B7A90;padding:12px 10px 6px">{{ g.t }}</span>
+      <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3"><button onClick="{{ n.go }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;background:{{ n.bg }};color:{{ n.c }};flex:none" style-hover="color:#FFFFFF">{{ n.ic }}<span style="flex:1">{{ n.t }}</span><span style="font-size:11px;font-weight:600;color:#101D32;background:#A7F3D0;border-radius:999px;padding:1px 7px;display:{{ n.bd }}">{{ n.badge }}</span></button></sc-for>
+    </sc-for>
+    <div style="margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:8px;flex:none">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#1E2D47"><span style="width:34px;height:34px;border-radius:50%;background:#A7F3D0;color:#101D32;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none">OA</span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:13px;font-weight:600">Ola Adewale</span><span style="font-size:11px;color:#A9B4C4">Operations lead</span></span></div>
+      <button onClick="{{ logout }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:13px;color:#A9B4C4" style-hover="color:#FFFFFF">{{ icLogout }}Sign out</button>
+    </div>
+  </aside>
+
+  <div style="display:flex;flex-direction:column;min-width:0">
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px clamp(20px,3vw,32px);border-bottom:1px solid #1E2D47;position:sticky;top:0;z-index:5;background:#0A1322;flex-wrap:wrap">
+      <span style="height:40px;flex:0 1 420px;min-width:220px;background:#101D32;border:1px solid #1E2D47;border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:13px;color:#6B7A90;box-sizing:border-box">{{ icSearch }}Search customers, references, phone numbers</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(245,194,107,.14);color:#F5C26B">Sandbox · sample data</span>
+        <button onClick="{{ toAlerts }}" title="Alerts" style="all:unset;cursor:pointer;position:relative;width:38px;height:38px;border-radius:50%;background:#101D32;border:1px solid #1E2D47;display:flex;align-items:center;justify-content:center;box-sizing:border-box">{{ icBell }}<span style="position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:#F29A90"></span></button>
+      </div>
+    </header>
+
+    <main style="padding:24px clamp(20px,3vw,32px) 64px;display:flex;flex-direction:column;gap:20px;min-width:0">
+
+      <!-- OVERVIEW -->
+      <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+        <div data-screen-label="Overview" style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:4px"><h1 style="font-family:Sora;margin:0;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF">Overview</h1><span style="font-size:13px;color:#A9B4C4">Saturday 15 Nov 2026 · updated 09:41 WAT</span></div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+            <sc-for list="{{ ovStats }}" as="s" hint-placeholder-count="4"><button onClick="{{ s.go }}" style="all:unset;cursor:pointer;background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box" style-hover="border-color:#3A4A63"><span style="font-size:12px;color:#A9B4C4">{{ s.k }}</span><span style="font-size:26px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ s.v }}</span><span style="font-size:12px;color:{{ s.c }}">{{ s.d }}</span></button></sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">
+            <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:600">Transaction volume · today</span><span style="font-size:12px;color:#A9B4C4">{{ hoverBar }}</span></div>
+              <div style="display:flex;align-items:flex-end;gap:4px;height:160px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="24"><span onMouseEnter="{{ b.hover }}" style="flex:1;height:{{ b.h }};background:{{ b.c }};border-radius:3px 3px 0 0;cursor:pointer"></span></sc-for></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#6B7A90"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+            </div>
+            <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:14px;font-weight:600">Provider health</span><button onClick="{{ goProviders }}" style="all:unset;cursor:pointer;font-size:12px;font-weight:600;color:#A7F3D0">View all</button></div>
+              <sc-for list="{{ ovProviders }}" as="p" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:1fr 64px 60px 96px;gap:8px;font-size:13px;padding:8px 0;border-bottom:1px solid #1E2D47;align-items:center"><span>{{ p.n }}</span><span style="color:#A9B4C4">{{ p.u }}</span><span style="color:#A9B4C4">{{ p.l }}</span><span style="justify-self:start;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:{{ p.bg }};color:{{ p.c }}">{{ p.s }}</span></div></sc-for>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px">
+            <sc-for list="{{ ovQueues }}" as="q" hint-placeholder-count="3">
+              <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:14px;font-weight:600">{{ q.t }}</span><button onClick="{{ q.go }}" style="all:unset;cursor:pointer;font-size:12px;font-weight:600;color:#A7F3D0">{{ q.cta }}</button></div>
+                <sc-for list="{{ q.rows }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.open }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #1E2D47;font-size:13px"><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span>{{ r.a }}</span><span style="font-size:11px;color:#A9B4C4">{{ r.b }}</span></span><span style="align-self:center;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:{{ r.bg }};color:{{ r.c }};white-space:nowrap">{{ r.s }}</span></button></sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- GENERIC LIST VIEW -->
+      <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="{{ lv.title }}" style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:4px"><h1 style="font-family:Sora;margin:0;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF">{{ lv.title }}</h1><span style="font-size:13px;color:#A9B4C4">{{ lv.sub }}</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ lv.actions }}" as="a" hint-placeholder-count="1"><button onClick="{{ a.go }}" style="all:unset;cursor:pointer;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;background:{{ a.bg }};color:{{ a.c }};display:flex;gap:6px;align-items:center">{{ a.ic }}{{ a.t }}</button></sc-for></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px">
+            <sc-for list="{{ lv.stats }}" as="s" hint-placeholder-count="4"><div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#A9B4C4">{{ s.k }}</span><span style="font-size:22px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ s.v }}</span><span style="font-size:11px;color:{{ s.c }}">{{ s.d }}</span></div></sc-for>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ lv.filters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.go }}" style="all:unset;cursor:pointer;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;background:{{ f.bg }};color:{{ f.c }};border:1px solid #1E2D47">{{ f.t }} <span style="opacity:.6">{{ f.n }}</span></button></sc-for></div>
+            <input value="{{ q }}" onChange="{{ onQ }}" placeholder="{{ lv.ph }}" style="height:38px;width:260px;max-width:100%;border-radius:999px;border:1px solid #1E2D47;background:#101D32;padding:0 14px;font:inherit;font-size:13px;color:#FFFFFF;outline-color:#A7F3D0;box-sizing:border-box"></input>
+          </div>
+          <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;overflow-x:auto">
+            <div style="min-width:{{ tbl.minW }}">
+              <div style="display:grid;grid-template-columns:{{ tbl.grid }};gap:12px;padding:11px 18px;font-size:11px;font-weight:600;color:#A9B4C4;border-bottom:1px solid #1E2D47;letter-spacing:.02em"><sc-for list="{{ tbl.cols }}" as="c" hint-placeholder-count="6"><span>{{ c }}</span></sc-for></div>
+              <sc-for list="{{ tbl.rows }}" as="r" hint-placeholder-count="8"><div onClick="{{ r.open }}" style="display:grid;grid-template-columns:{{ tbl.grid }};gap:12px;padding:12px 18px;border-bottom:1px solid #1E2D47;cursor:pointer;align-items:center" style-hover="background:#16243B"><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="6"><span style="justify-self:start;color:{{ c.c }};background:{{ c.bg }};padding:{{ c.p }};border-radius:999px;font-family:{{ c.ff }};font-weight:{{ c.fw }};font-size:{{ c.fs }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-variant-numeric:tabular-nums">{{ c.t }}</span></sc-for></div></sc-for>
+              <sc-if value="{{ tbl.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:32px 18px;font-size:13px;color:#A9B4C4">No records match these filters.</div></sc-if>
+            </div>
+          </div>
+          <span style="font-size:12px;color:#6B7A90">{{ tbl.foot }}</span>
+        </div>
+      </sc-if>
+
+      <!-- REPORTS -->
+      <sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Reports" style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:4px"><h1 style="font-family:Sora;margin:0;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF">Reports &amp; analytics</h1><span style="font-size:13px;color:#A9B4C4">Sample figures for this concept.</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <div style="display:flex;gap:4px;background:#101D32;border:1px solid #1E2D47;border-radius:999px;padding:4px"><sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3"><button onClick="{{ r.go }}" style="all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;background:{{ r.bg }};color:{{ r.c }}">{{ r.t }}</button></sc-for></div>
+              <button onClick="{{ exportCsv }}" style="all:unset;cursor:pointer;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:600;background:#1E2D47;display:flex;gap:6px;align-items:center">{{ icDl }}CSV</button>
+              <button onClick="{{ exportPdf }}" style="all:unset;cursor:pointer;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:600;background:#A7F3D0;color:#101D32;display:flex;gap:6px;align-items:center">{{ icDl }}PDF</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px"><sc-for list="{{ rpKpis }}" as="s" hint-placeholder-count="4"><div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#A9B4C4">{{ s.k }}</span><span style="font-size:22px;font-weight:600;letter-spacing:-0.02em">{{ s.v }}</span><span style="font-size:11px;color:{{ s.c }}">{{ s.d }}</span></div></sc-for></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">
+            <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:14px;font-weight:600">Fee revenue by service</span>
+              <sc-for list="{{ rpRevenue }}" as="r" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:120px 1fr 90px;gap:10px;align-items:center;font-size:13px"><span style="color:#C9D1DC">{{ r.n }}</span><span style="height:14px;background:#1E2D47;border-radius:0 7px 7px 0;overflow:hidden;display:flex"><span style="width:{{ r.w }};background:{{ r.c }};border-radius:0 7px 7px 0"></span></span><span style="text-align:right;font-weight:600;font-variant-numeric:tabular-nums">{{ r.v }}</span></div></sc-for>
+            </div>
+            <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:14px;font-weight:600">Daily transactions</span>
+              <div style="display:flex;align-items:flex-end;gap:3px;height:180px"><sc-for list="{{ rpDaily }}" as="b" hint-placeholder-count="30"><span style="flex:1;height:{{ b.h }};background:{{ b.c }};border-radius:2px 2px 0 0"></span></sc-for></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#6B7A90"><span>{{ rpStart }}</span><span>Today</span></div>
+            </div>
+          </div>
+          <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:14px;font-weight:600;margin-bottom:6px">Scheduled reports</span>
+            <sc-for list="{{ rpScheduled }}" as="r" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #1E2D47;font-size:13px;align-items:center"><span style="display:flex;flex-direction:column;gap:2px"><span>{{ r.n }}</span><span style="font-size:11px;color:#A9B4C4">{{ r.d }}</span></span><button onClick="{{ exportCsv }}" style="all:unset;cursor:pointer;font-size:12px;font-weight:600;color:#A7F3D0">Download</button></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SETTINGS -->
+      <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Settings" style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;flex-direction:column;gap:4px"><h1 style="font-family:Sora;margin:0;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF">Platform settings</h1><span style="font-size:13px;color:#A9B4C4">Changes require a second approver in production. Sandbox values shown.</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;align-items:start">
+            <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px">
+              <span style="font-size:14px;font-weight:600;margin-bottom:8px">Feature flags</span>
+              <sc-for list="{{ flags }}" as="f" hint-placeholder-count="6"><button onClick="{{ f.go }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #1E2D47"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500">{{ f.t }}</span><span style="font-size:11px;color:#A9B4C4">{{ f.d }}</span></span><span style="width:42px;height:24px;border-radius:12px;background:{{ f.track }};display:flex;align-items:center;justify-content:{{ f.j }};padding:3px;box-sizing:border-box;flex:none"><span style="width:18px;height:18px;border-radius:50%;background:#FFFFFF"></span></span></button></sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:14px;font-weight:600;margin-bottom:8px">Tier limits</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:11px;font-weight:600;color:#A9B4C4;padding-bottom:6px;border-bottom:1px solid #1E2D47"><span>Tier</span><span>Daily limit</span><span>Max balance</span></div>
+                <sc-for list="{{ limits }}" as="l" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:13px;padding:10px 0;border-bottom:1px solid #1E2D47"><span>{{ l.t }}</span><span style="font-variant-numeric:tabular-nums">{{ l.d }}</span><span style="font-variant-numeric:tabular-nums">{{ l.m }}</span></div></sc-for>
+              </div>
+              <div style="background:#101D32;border:1px solid #1E2D47;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:14px;font-weight:600;margin-bottom:8px">Fees</span>
+                <sc-for list="{{ fees }}" as="l" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:1px solid #1E2D47"><span style="color:#C9D1DC">{{ l.t }}</span><span style="font-weight:600">{{ l.v }}</span></div></sc-for>
+              </div>
+              <button onClick="{{ askMaint }}" style="all:unset;cursor:pointer;background:{{ maintBg }};border:1px solid #1E2D47;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600;color:{{ maintC }}">{{ maintT }}</span><span style="font-size:12px;color:#A9B4C4">{{ maintD }}</span></span>{{ icWrench }}</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:40;background:rgba(5,10,20,.6);display:flex;justify-content:flex-end">
+    <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0"></div>
+    <div data-screen-label="Drawer" class="ptns" style="position:relative;width:100%;max-width:480px;height:100%;background:#101D32;border-left:1px solid #1E2D47;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none">
+      <div style="padding:20px 22px;border-bottom:1px solid #1E2D47;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;background:#101D32;z-index:1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:12px;color:#A9B4C4;font-family:ui-monospace,monospace">{{ dr.sub }}</span><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ dr.title }}</span></span><button onClick="{{ closeDrawer }}" title="Close" style="all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#1E2D47;display:flex;align-items:center;justify-content:center;flex:none">{{ icX }}</button></div>
+        <span style="align-self:flex-start;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:{{ dr.bg }};color:{{ dr.c }}">{{ dr.status }}</span>
+      </div>
+      <div style="padding:18px 22px;display:flex;flex-direction:column;gap:20px;flex:1">
+        <sc-for list="{{ dr.sections }}" as="sec" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:11px;font-weight:600;letter-spacing:.06em;color:#6B7A90">{{ sec.t }}</span>
+            <sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="0"><div style="display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #1E2D47;font-size:13px"><span style="color:#A9B4C4">{{ r.k }}</span><span style="text-align:right;font-weight:500">{{ r.v }}</span></div></sc-for>
+            <sc-for list="{{ sec.timeline }}" as="r" hint-placeholder-count="0"><div style="display:flex;gap:12px;padding:6px 0"><span style="width:10px;height:10px;border-radius:50%;margin-top:4px;background:{{ r.dot }};flex:none"></span><span style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span>{{ r.t }}</span><span style="font-size:11px;color:#A9B4C4">{{ r.d }}</span></span></div></sc-for>
+            <sc-for list="{{ sec.docs }}" as="r" hint-placeholder-count="0"><div style="height:120px;border-radius:10px;background:repeating-linear-gradient(135deg,#16243B 0 10px,#1E2D47 10px 20px);display:flex;align-items:flex-end;padding:10px;font-size:12px;color:#C9D1DC;box-sizing:border-box">{{ r.t }}</div></sc-for>
+            <sc-for list="{{ sec.msgs }}" as="m" hint-placeholder-count="0"><span style="align-self:{{ m.al }};max-width:86%;background:{{ m.bg }};color:{{ m.c }};border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:3px"><span style="font-size:10px;opacity:.7">{{ m.who }}</span>{{ m.t }}</span></sc-for>
+          </div>
+        </sc-for>
+        <sc-if value="{{ dr.canReply }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:8px"><input value="{{ reply }}" onChange="{{ onReply }}" onKeyDown="{{ onReplyKey }}" placeholder="Reply to customer" style="flex:1;height:42px;border-radius:999px;border:1px solid #1E2D47;background:#0A1322;padding:0 14px;font:inherit;font-size:13px;color:#FFFFFF;outline-color:#A7F3D0"></input><button onClick="{{ sendReply }}" style="all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;background:#A7F3D0;color:#101D32;display:flex;align-items:center;justify-content:center">{{ icSend }}</button></div>
+        </sc-if>
+      </div>
+      <div style="padding:16px 22px;border-top:1px solid #1E2D47;display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:#101D32">
+        <sc-for list="{{ dr.actions }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.go }}" style="all:unset;cursor:pointer;flex:1;min-width:120px;text-align:center;padding:12px 14px;border-radius:999px;font-size:13px;font-weight:600;background:{{ a.bg }};color:{{ a.c }}">{{ a.t }}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- CONFIRM -->
+<sc-if value="{{ cfmOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:50;background:rgba(5,10,20,.7);display:flex;align-items:center;justify-content:center;padding:20px">
+    <div onClick="{{ closeCfm }}" style="position:absolute;inset:0"></div>
+    <div data-screen-label="Confirm" style="position:relative;background:#101D32;border:1px solid #1E2D47;border-radius:18px;width:100%;max-width:420px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:18px;font-weight:600">{{ cfm.title }}</span>
+      <span style="font-size:13px;color:#C9D1DC;line-height:1.55">{{ cfm.body }}</span>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#A9B4C4">Reason (logged)<span style="height:42px;border:1px solid #1E2D47;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:13px;font-weight:400;color:#FFFFFF;background:#0A1322">{{ cfm.reason }}</span></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><button onClick="{{ closeCfm }}" style="all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:999px;background:#1E2D47;font-weight:600;font-size:14px">Cancel</button><button onClick="{{ cfm.go }}" style="all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:999px;background:{{ cfm.bg }};color:{{ cfm.c }};font-weight:600;font-size:14px">{{ cfm.cta }}</button></div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#A7F3D0;color:#101D32;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 8px 32px rgba(0,0,0,.4)">{{ icCheck }}{{ toast }}</div>
+</sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let sv = {}; try { sv = JSON.parse(localStorage.getItem('paytrel-admin') || '{}'); } catch (e) {}
+    this.state = { authed: !!sv.authed, step: 1, v: sv.v || 'overview', f: 'All', q: '', ov: {}, dr: null, cfm: null, toast: '', reply: '', range: 1, hb: '', flags: { cards: true, social: true, vnum: true, travel: true, ussd: false, signups: true }, maint: false, L: !!window.lucide };
+  }
+  componentDidMount() { if (!this.state.L) { const t = () => window.lucide ? this.setState({ L: true }) : setTimeout(t, 120); t(); } this._k = (e) => { if (e.key === 'Escape') this.setState(s => s.cfm ? { cfm: null } : { dr: null }); }; window.addEventListener('keydown', this._k); }
+  componentWillUnmount() { window.removeEventListener('keydown', this._k); clearTimeout(this._tt); }
+  componentDidUpdate() { try { localStorage.setItem('paytrel-admin', JSON.stringify({ authed: this.state.authed, v: this.state.v })); } catch (e) {} }
+  ic(name, size) {
+    const L = window.lucide; if (!L || !L.icons) return null;
+    const k = name.split('-').map(x => x[0].toUpperCase() + x.slice(1)).join('');
+    const n = L.icons[k]; if (!n) return null;
+    const kids = typeof n[0] === 'string' ? (n[2] || []) : n;
+    return React.createElement('svg', { width: size || 18, height: size || 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round', strokeLinejoin: 'round', style: { flex: 'none' } }, kids.map(([t, a], i) => React.createElement(t, Object.assign({ key: i }, a))));
+  }
+  toastMsg(t) { this.setState({ toast: t }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  go(v, q) { this.setState({ v, f: 'All', q: q || '', dr: null }); window.scrollTo(0, 0); }
+  tone(s) {
+    const ok = ['Successful', 'Active', 'Approved', 'Resolved', 'Operational', 'Delivered', 'Issued', 'Matched', 'Enabled', 'None', 'On'], warn = ['Pending', 'In review', 'In progress', 'Degraded', 'Processing', 'Open', 'Escalated', 'On backup', 'Info requested', 'Medium', 'Velocity alert', 'Invited'], err = ['Failed', 'Frozen', 'Rejected', 'Outage', 'High', 'Unmatched', 'Flagged', 'Breached', 'Terminated', 'Paused', 'Revoked', 'Urgent'];
+    if (ok.includes(s)) return ['rgba(167,243,208,.14)', '#A7F3D0'];
+    if (warn.includes(s)) return ['rgba(245,194,107,.14)', '#F5C26B'];
+    if (err.includes(s)) return ['rgba(242,154,144,.14)', '#F29A90'];
+    return ['#1E2D47', '#C9D1DC'];
+  }
+  cell(t, k) {
+    const base = { t, c: '#FFFFFF', bg: 'transparent', p: '0', ff: 'inherit', fw: 400, fs: '13px' };
+    if (k === 'm') return Object.assign(base, { c: '#A9B4C4' });
+    if (k === 'mono') return Object.assign(base, { ff: 'ui-monospace,monospace', fs: '12px', c: '#C9D1DC' });
+    if (k === 'b') return Object.assign(base, { fw: 600 });
+    if (k === 'pill') { const [bg, c] = this.tone(t); return Object.assign(base, { bg, c, p: '3px 9px', fw: 600, fs: '11px' }); }
+    return base;
+  }
+  data() {
+    const P = ['Adaeze Okafor', 'Tunde Bakare', 'Chinedu Nwosu', 'Ngozi Adebayo', 'Ibrahim Musa', 'Funke Adeyemi', 'Emeka Obi', 'Aisha Bello', 'Segun Ogunleye', 'Halima Yusuf', 'Kelechi Eze', 'Bisi Coker'];
+    const customers = P.map((n, i) => ({ id: 'C' + (1001 + i), name: n, phone: '0803 555 ' + String(1042 + i * 37).slice(-4), tier: 'Tier ' + [2, 1, 3, 2, 2, 1, 2, 3, 1, 2, 1, 2][i], bal: [184250, 32100, 1240500, 76300, 412000, 8450, 0, 2950000, 15600, 98200, 4300, 251900][i], status: i === 6 ? 'Frozen' : i === 9 ? 'In review' : 'Active', joined: ['02 Sep', '14 Sep', '21 Sep', '30 Sep', '03 Oct', '11 Oct', '19 Oct', '25 Oct', '01 Nov', '06 Nov', '10 Nov', '13 Nov'][i] + ' 2026' }));
+    const tx = [
+      ['PTR-7Q1M04LA', 2, 'Transfer out', 45000, 10, 'Bank transfer rail', 'Pending', '09:38'], ['PTR-9A1C55KD', 0, 'Transfer in', 25000, 0, 'Bank transfer rail', 'Successful', '08:12'],
+      ['PTR-8F2K91QX', 0, 'Electricity', 10000, 100, 'IKEDC', 'Successful', '08:05'], ['PTR-6C9X22ZD', 5, 'Cable TV', 19000, 100, 'Cable aggregator', 'Failed', '07:51'],
+      ['PTR-5H3W10PB', 3, 'Airtime', 1000, 0, 'VTU aggregator', 'Successful', '07:40'], ['PTR-4D8R77MC', 7, 'Wallet funding', 500000, 0, 'Bank transfer rail', 'Successful', '07:22'],
+      ['PTR-3K2V61TS', 4, 'Data', 3500, 0, 'VTU aggregator', 'Successful', '07:10'], ['PTR-2N6B49QE', 2, 'Withdrawal', 250000, 10, 'Bank transfer rail', 'Pending', '06:58'],
+      ['PTR-FL8A21LO', 7, 'Flight', 98500, 500, 'Travel partner', 'Successful', '06:45'], ['PTR-BS4T90EN', 8, 'Bus ticket', 24500, 200, 'Bus partner', 'Successful', '06:30'],
+      ['PTR-SM7K33IG', 10, 'Social boost', 6000, 0, 'SMM supplier', 'Processing', '06:12'], ['PTR-VN2P18WA', 11, 'Virtual number', 2150, 0, 'Number supplier', 'Successful', '05:55'],
+      ['PTR-GC5Z61AM', 1, 'Gift card', 41250, 0, 'Gift card supplier', 'Failed', '05:40'], ['PTR-CD9Q44VC', 3, 'Card funding', 20000, 0, 'Card issuer (TBC)', 'Successful', '05:21']
+    ].map(([ref, ci, type, amt, fee, prov, status, time]) => ({ id: ref, ref, cust: P[ci], type, amt, fee, prov, status, time: 'Today ' + time }));
+    const kyc = [['K-2041', 9, 'Tier 2', 'NIN, selfie', '14 Nov 18:20', 'Low', 'In review'], ['K-2042', 1, 'Tier 2', 'NIN, selfie', '14 Nov 19:05', 'Medium', 'In review'], ['K-2043', 0, 'Tier 3', 'Utility bill', '15 Nov 07:12', 'Low', 'In review'], ['K-2044', 8, 'Tier 2', 'NIN, selfie', '15 Nov 08:01', 'High', 'In review'], ['K-2045', 10, 'Tier 2', 'NIN, selfie', '15 Nov 08:40', 'Low', 'In review'], ['K-2039', 4, 'Tier 3', 'Bank statement', '13 Nov 12:30', 'Low', 'Approved']].map(([id, ci, lvl, docs, at, risk, status]) => ({ id, name: P[ci], lvl, docs, at, risk, status }));
+    const recon = [['PTR-8F2K91QX', 0, 'Electricity', 10000, 'Token not received', '1d', 'Unassigned'], ['PTR-7Q1M04LA', 2, 'Transfer out', 45000, 'Debited, not settled', '2h', 'Kemi A.'], ['PTR-2N6B49QE', 2, 'Withdrawal', 250000, 'Debited, not settled', '3h', 'Unassigned'], ['PTR-6C9X22ZD', 5, 'Cable TV', 19000, 'Refund pending', '1d', 'Tobi O.'], ['PTR-3K2V61TS', 4, 'Data', 3500, 'Duplicate charge', '3d', 'Unassigned'], ['PTR-GC5Z61AM', 1, 'Gift card', 41250, 'Supplier timeout', '6h', 'Kemi A.']].map(([ref, ci, type, amt, issue, age, who]) => ({ id: 'R-' + ref, ref, cust: P[ci], type, amt, issue, age, who, status: 'Unmatched' }));
+    const bills = tx.filter(t => ['Electricity', 'Cable TV', 'Airtime', 'Data'].includes(t.type)).concat([{ id: 'PTR-EL3M88IK', ref: 'PTR-EL3M88IK', cust: P[6], type: 'Electricity', amt: 5000, fee: 100, prov: 'EKEDC', status: 'Successful', time: 'Yesterday 21:14' }, { id: 'PTR-TV1G07GO', ref: 'PTR-TV1G07GO', cust: P[11], type: 'Cable TV', amt: 5800, fee: 100, prov: 'Cable aggregator', status: 'Successful', time: 'Yesterday 20:02' }]);
+    const services = tx.filter(t => ['Flight', 'Bus ticket', 'Social boost', 'Virtual number', 'Gift card'].includes(t.type)).concat([{ id: 'PTR-EX6W12AE', ref: 'PTR-EX6W12AE', cust: P[8], type: 'Exam PIN', amt: 7800, fee: 0, prov: 'Exam PIN supplier', status: 'Successful', time: 'Yesterday 18:40' }, { id: 'PTR-SM2T55TK', ref: 'PTR-SM2T55TK', cust: P[3], type: 'Social boost', amt: 2500, fee: 0, prov: 'SMM supplier', status: 'Successful', time: 'Yesterday 16:11' }]);
+    const cards = [[0, 'NGN', 'VISA', 20000, 'Active', '15 Nov'], [3, 'USD', 'Mastercard', 33000, 'Active', '12 Nov'], [7, 'USD', 'VISA', 165000, 'Active', '08 Nov'], [4, 'NGN', 'Mastercard', 0, 'Frozen', '05 Nov'], [11, 'NGN', 'VISA', 7200, 'Active', '02 Nov'], [6, 'USD', 'VISA', 0, 'Terminated', '28 Oct']].map(([ci, cur, net, bal, status, at], i) => ({ id: 'VC-' + (3091 + i), cust: P[ci], last: '•••• ' + (2093 + i * 311), cur, net, bal, status, at: at + ' 2026' }));
+    const wallets = customers.slice(0, 10).map((c, i) => ({ id: 'W-' + c.id, cust: c.name, wid: 'PW' + (88120 + i * 7), bal: c.bal, inflow: [25000, 0, 500000, 20000, 0, 0, 0, 500000, 0, 12500][i], outflow: [11000, 1000, 250000, 21000, 3500, 19000, 0, 98500, 24500, 0][i], status: i === 2 || i === 7 ? 'Velocity alert' : c.status === 'Frozen' ? 'Frozen' : 'None' }));
+    const providers = [['Bank transfer rail', 'Transfers, funding', '99.4%', '1.2s', '99.1%', 'Operational', 'None in 7 days'], ['VTU aggregator', 'Airtime, data', '99.1%', '0.8s', '98.7%', 'Operational', '12 Nov · 14 min'], ['IKEDC', 'Electricity', '94.2%', '4.6s', '92.8%', 'Degraded', 'Ongoing · slow tokens'], ['Cable aggregator', 'Cable TV', '98.8%', '1.5s', '97.9%', 'Operational', '10 Nov · 6 min'], ['Identity verification', 'BVN, NIN', '—', '—', '—', 'Outage', 'Ongoing · 42 min'], ['Travel partner', 'Flights, bus', '99.6%', '2.1s', '99.0%', 'Operational', 'None in 7 days'], ['Digital suppliers', 'Numbers, social, gift cards', '97.3%', '2.8s', '95.4%', 'Operational', '14 Nov · 22 min']].map(([n, svc, up, lat, sr, status, inc], i) => ({ id: 'P' + i, n, svc, up, lat, sr, status, inc }));
+    const tickets = [['T-5012', 0, 'Electricity token not received', 'Bills', 'High', '2h left', 'In progress', 'Kemi A.'], ['T-5013', 2, 'Transfer pending for 2 hours', 'Transfers', 'Urgent', '20m left', 'Open', 'Unassigned'], ['T-5014', 5, 'DStv payment failed, where is refund?', 'Bills', 'Medium', '5h left', 'Open', 'Tobi O.'], ['T-5015', 9, 'Verification taking long', 'KYC', 'Medium', '1d left', 'Open', 'Unassigned'], ['T-5016', 1, 'Gift card code not delivered', 'Services', 'High', 'Breached', 'Open', 'Unassigned'], ['T-5010', 7, 'Increase card limit', 'Cards', 'Low', '—', 'Resolved', 'Kemi A.'], ['T-5009', 10, 'Social boost order slow', 'Services', 'Low', '—', 'Resolved', 'Tobi O.']].map(([id, ci, subj, cat, pr, sla, status, who]) => ({ id, cust: P[ci], subj, cat, pr, sla, status, who }));
+    const team = [['Ola Adewale', 'ola.adewale@paytrel.com', 'Operations lead', 'On', 'Now', 'Active'], ['Kemi Ajayi', 'kemi.ajayi@paytrel.com', 'Support agent', 'On', '5 min ago', 'Active'], ['Tobi Olatunji', 'tobi.o@paytrel.com', 'Support agent', 'On', '12 min ago', 'Active'], ['Musa Danladi', 'musa.d@paytrel.com', 'Compliance analyst', 'On', '1 h ago', 'Active'], ['Chioma Nnaji', 'chioma.n@paytrel.com', 'Finance & reconciliation', 'On', 'Yesterday', 'Active'], ['Yemi Bello', 'yemi.b@paytrel.com', 'Read-only (auditor)', 'Off', '—', 'Invited']].map(([n, e, r, tfa, last, status], i) => ({ id: 'A' + i, n, e, r, tfa, last, status }));
+    const audit = [['09:41', 'Ola Adewale', 'Viewed customer', 'C1001 · Adaeze Okafor', '102.89.4.11'], ['09:33', 'Kemi Ajayi', 'Replied to ticket', 'T-5012', '102.89.4.17'], ['09:20', 'Musa Danladi', 'Approved KYC', 'K-2039 · Tier 3', '102.89.4.23'], ['09:02', 'Chioma Nnaji', 'Exported report', 'Daily settlement', '102.89.4.31'], ['08:47', 'Tobi Olatunji', 'Initiated refund', 'PTR-6C9X22ZD', '102.89.4.19'], ['08:30', 'Ola Adewale', 'Switched provider', 'IKEDC → backup', '102.89.4.11'], ['08:12', 'Musa Danladi', 'Froze customer', 'C1007 · Emeka Obi', '102.89.4.23'], ['07:55', 'System', 'Velocity alert', 'PW88134 · Chinedu Nwosu', '—'], ['07:40', 'Kemi Ajayi', 'Reset PIN', 'C1004 · Ngozi Adebayo', '102.89.4.17'], ['07:00', 'System', 'Daily settlement run', '14 Nov batch', '—']].map(([t, who, act, target, ip], i) => ({ id: 'L' + i, t: 'Today ' + t, who, act, target, ip, status: '' }));
+    return { customers, tx, kyc, recon, bills, services, cards, wallets, providers, tickets, team, audit };
+  }
+  renderVals() {
+    const st = this.state, ic = (n, s) => this.ic(n, s), g = (k, q) => () => this.go(k, q), nf = (n) => '₦' + Number(n).toLocaleString('en-NG');
+    const D = this.data(), ov = st.ov, apply = (arr) => arr.map(r => Object.assign({}, r, ov[r.id] || {}));
+    Object.keys(D).forEach(k => D[k] = apply(D[k]));
+    const C = (t, k) => this.cell(t, k);
+    const openDr = (mod, id) => () => this.setState({ dr: { mod, id }, reply: '' });
+    const cfm = (title, body, cta, danger, reason, fn) => this.setState({ cfm: { title, body, cta, danger, reason, fn } });
+    const set = (id, patch, msg) => { this.setState(s => ({ ov: Object.assign({}, s.ov, { [id]: Object.assign({}, s.ov[id] || {}, patch) }), cfm: null })); if (msg) this.toastMsg(msg); };
+    const btnS = (t, go, kind) => ({ t, go, bg: kind === 'p' ? '#A7F3D0' : kind === 'd' ? 'rgba(242,154,144,.14)' : '#1E2D47', c: kind === 'p' ? '#101D32' : kind === 'd' ? '#F29A90' : '#FFFFFF' });
+    const MODS = {
+      customers: { title: 'Customers', sub: 'Profiles, tiers and account status.', ph: 'Search name or phone', data: D.customers, filters: ['All', 'Tier 1', 'Tier 2', 'Tier 3', 'Frozen'], fk: (r, f) => r.tier === f || r.status === f, grid: '1.6fr 1.1fr .7fr 1fr .9fr 1fr', minW: '820px', cols: ['Customer', 'Phone', 'Tier', 'Wallet balance', 'Status', 'Joined'], row: r => [C(r.name, 'b'), C(r.phone, 'm'), C(r.tier), C(nf(r.bal)), C(r.status, 'pill'), C(r.joined, 'm')], stats: [['Customers (sample)', '12', 'Showing seeded records', '#A9B4C4'], ['Tier 3', '2', '17% of total', '#A9B4C4'], ['Frozen', String(D.customers.filter(c => c.status === 'Frozen').length), 'Outgoing payments paused', '#F29A90'], ['Joined this week', '3', '+1 vs last week', '#A7F3D0']], actions: [['user-plus', 'Export list', () => this.toastMsg('Customer list exported (CSV)'), 's']] },
+      kyc: { title: 'KYC reviews', sub: 'Identity checks waiting for a decision.', ph: 'Search name or case ID', data: D.kyc, filters: ['All', 'In review', 'Approved', 'Rejected'], fk: (r, f) => r.status === f, grid: '.8fr 1.5fr .8fr 1.1fr 1.2fr .7fr 1fr', minW: '860px', cols: ['Case', 'Customer', 'Level', 'Documents', 'Submitted', 'Risk', 'Status'], row: r => [C(r.id, 'mono'), C(r.name, 'b'), C(r.lvl), C(r.docs, 'm'), C(r.at, 'm'), C(r.risk, 'pill'), C(r.status, 'pill')], stats: [['Waiting', String(D.kyc.filter(k => k.status === 'In review').length), 'Oldest 15h', '#F5C26B'], ['Approved today', '1', 'Avg 4m per case', '#A7F3D0'], ['High risk', '1', 'Needs second review', '#F29A90'], ['Verification provider', 'Outage', 'Manual review only', '#F29A90']], actions: [] },
+      transactions: { title: 'Transactions', sub: 'Every movement across wallets, bills and services.', ph: 'Search reference or customer', data: D.tx, filters: ['All', 'Successful', 'Pending', 'Processing', 'Failed', 'Refunded', 'Flagged'], fk: (r, f) => r.status === f, grid: '1.2fr 1.4fr 1.1fr 1fr .6fr 1.3fr .9fr 1fr', minW: '1040px', cols: ['Reference', 'Customer', 'Type', 'Amount', 'Fee', 'Provider', 'Status', 'Time'], row: r => [C(r.ref, 'mono'), C(r.cust, 'b'), C(r.type), C(nf(r.amt)), C(nf(r.fee), 'm'), C(r.prov, 'm'), C(r.status, 'pill'), C(r.time, 'm')], stats: [['Today (sample)', '12,480', '+8% vs last Sat', '#A7F3D0'], ['Value', '₦38.2M', '+5%', '#A7F3D0'], ['Success rate', '98.6%', '−0.4 pts', '#F5C26B'], ['Pending > 30 min', '2', 'Requery suggested', '#F5C26B']], actions: [['download', 'Export', () => this.toastMsg('Transactions exported (CSV)'), 's']] },
+      reconciliation: { title: 'Reconciliation', sub: 'Mismatches between Paytrel, banks and providers.', ph: 'Search reference', data: D.recon, filters: ['All', 'Unmatched', 'Escalated', 'Resolved', 'Refunded'], fk: (r, f) => r.status === f, grid: '1.2fr 1.3fr 1fr 1fr 1.5fr .5fr 1fr .9fr', minW: '1040px', cols: ['Reference', 'Customer', 'Type', 'Amount', 'Issue', 'Age', 'Assignee', 'Status'], row: r => [C(r.ref, 'mono'), C(r.cust, 'b'), C(r.type), C(nf(r.amt)), C(r.issue, 'm'), C(r.age, 'm'), C(r.who, 'm'), C(r.status, 'pill')], stats: [['Unmatched', String(D.recon.filter(r => r.status === 'Unmatched').length), 'Across 4 providers', '#F29A90'], ['Value at risk', nf(D.recon.filter(r => r.status === 'Unmatched').reduce((a, r) => a + r.amt, 0)), 'Customer funds', '#F5C26B'], ['Oldest', '3 days', 'Data duplicate charge', '#F5C26B'], ['Last settlement run', '07:00', '14 Nov batch matched', '#A7F3D0']], actions: [['play', 'Run matching', () => this.toastMsg('Matching job queued'), 'p']] },
+      bills: { title: 'Bill payments', sub: 'Airtime, data, electricity and cable TV.', ph: 'Search reference or customer', data: D.bills, filters: ['All', 'Airtime', 'Data', 'Electricity', 'Cable TV', 'Failed'], fk: (r, f) => r.type === f || r.status === f, grid: '1.2fr 1.4fr 1fr 1fr 1.3fr .9fr 1fr', minW: '940px', cols: ['Reference', 'Customer', 'Biller', 'Amount', 'Provider', 'Status', 'Time'], row: r => [C(r.ref, 'mono'), C(r.cust, 'b'), C(r.type), C(nf(r.amt)), C(r.prov, 'm'), C(r.status, 'pill'), C(r.time, 'm')], stats: [['Bills today (sample)', '7,912', '63% of volume', '#A9B4C4'], ['Electricity success', '92.8%', 'IKEDC degraded', '#F5C26B'], ['Tokens resent', '14', 'Today', '#A9B4C4'], ['Refunds issued', '9', '₦126,400', '#A9B4C4']], actions: [] },
+      services: { title: 'Service orders', sub: 'Flights, bus, virtual numbers, social boost, gift cards and exam PINs.', ph: 'Search reference or customer', data: D.services, filters: ['All', 'Flight', 'Bus ticket', 'Virtual number', 'Social boost', 'Gift card', 'Exam PIN'], fk: (r, f) => r.type === f, grid: '1.2fr 1.4fr 1.1fr 1fr 1.3fr .9fr 1fr', minW: '940px', cols: ['Reference', 'Customer', 'Service', 'Amount', 'Supplier', 'Status', 'Time'], row: r => [C(r.ref, 'mono'), C(r.cust, 'b'), C(r.type), C(nf(r.amt)), C(r.prov, 'm'), C(r.status, 'pill'), C(r.time, 'm')], stats: [['Orders today (sample)', '1,284', '+12%', '#A7F3D0'], ['Travel bookings', '86', 'Flights 31 · Bus 55', '#A9B4C4'], ['Supplier failures', '2.1%', 'Gift cards highest', '#F5C26B'], ['Social orders in progress', '41', 'Avg start 3h', '#A9B4C4']], actions: [] },
+      cards: { title: 'Virtual cards', sub: 'Cards issued to customers. Issuer partner to be confirmed.', ph: 'Search customer or card', data: D.cards, filters: ['All', 'Active', 'Frozen', 'Terminated'], fk: (r, f) => r.status === f, grid: '.9fr 1.5fr 1fr .7fr 1fr 1fr .9fr 1fr', minW: '960px', cols: ['Card ID', 'Customer', 'Number', 'Currency', 'Network', 'Balance', 'Status', 'Created'], row: r => [C(r.id, 'mono'), C(r.cust, 'b'), C(r.last, 'mono'), C(r.cur), C(r.net, 'm'), C(r.cur === 'USD' ? '$' + (r.bal / 1650).toFixed(2) : nf(r.bal)), C(r.status, 'pill'), C(r.at, 'm')], stats: [['Active cards', String(D.cards.filter(c => c.status === 'Active').length), 'Sample records', '#A9B4C4'], ['USD share', '50%', 'Of active cards', '#A9B4C4'], ['Declines today', '3', 'Insufficient balance', '#F5C26B'], ['Disputes', '0', 'None open', '#A7F3D0']], actions: [] },
+      wallets: { title: 'Wallet monitoring', sub: 'Balances, flows and velocity alerts.', ph: 'Search customer or wallet ID', data: D.wallets, filters: ['All', 'Velocity alert', 'Frozen'], fk: (r, f) => r.status === f, grid: '1.5fr 1fr 1.1fr 1fr 1fr 1fr', minW: '860px', cols: ['Customer', 'Wallet ID', 'Balance', 'In · 24h', 'Out · 24h', 'Flags'], row: r => [C(r.cust, 'b'), C(r.wid, 'mono'), C(nf(r.bal)), C('+' + nf(r.inflow), 'm'), C('−' + nf(r.outflow), 'm'), C(r.status, 'pill')], stats: [['Total wallet balances', '₦5.27M', 'Sample', '#A9B4C4'], ['Funding today', '₦1.06M', '+18%', '#A7F3D0'], ['Withdrawals today', '₦428K', '−4%', '#A9B4C4'], ['Velocity alerts', String(D.wallets.filter(w => w.status === 'Velocity alert').length), 'Review required', '#F5C26B']], actions: [] },
+      providers: { title: 'API providers', sub: 'Uptime, latency and incidents across partners.', ph: 'Search provider', data: D.providers, filters: ['All', 'Operational', 'Degraded', 'Outage', 'On backup', 'Paused'], fk: (r, f) => r.status === f, grid: '1.4fr 1.4fr .8fr .8fr .8fr 1fr 1.4fr', minW: '980px', cols: ['Provider', 'Services', 'Uptime 24h', 'Latency', 'Success', 'Status', 'Last incident'], row: r => [C(r.n, 'b'), C(r.svc, 'm'), C(r.up), C(r.lat, 'm'), C(r.sr), C(r.status, 'pill'), C(r.inc, 'm')], stats: [['Operational', String(D.providers.filter(p => p.status === 'Operational').length) + ' / 7', 'Partners', '#A7F3D0'], ['Degraded', String(D.providers.filter(p => p.status === 'Degraded').length), 'IKEDC slow tokens', '#F5C26B'], ['Outage', String(D.providers.filter(p => p.status === 'Outage').length), 'Identity verification', '#F29A90'], ['Avg latency', '1.9s', 'Across partners', '#A9B4C4']], actions: [] },
+      support: { title: 'Support tickets', sub: 'Customer conversations and SLAs.', ph: 'Search ticket, customer or subject', data: D.tickets, filters: ['All', 'Open', 'In progress', 'Resolved', 'Unassigned'], fk: (r, f) => r.status === f || r.who === f, grid: '.8fr 1.3fr 2fr .9fr .8fr .8fr .9fr 1fr', minW: '1040px', cols: ['Ticket', 'Customer', 'Subject', 'Category', 'Priority', 'SLA', 'Status', 'Assignee'], row: r => [C(r.id, 'mono'), C(r.cust, 'b'), C(r.subj), C(r.cat, 'm'), C(r.pr, 'pill'), C(r.sla, r.sla === 'Breached' ? 'pill' : 'm'), C(r.status, 'pill'), C(r.who, 'm')], stats: [['Open', String(D.tickets.filter(t => t.status !== 'Resolved').length), 'Sample', '#F5C26B'], ['SLA breached', '1', 'Gift card delivery', '#F29A90'], ['First reply', '6 min', 'Median today', '#A7F3D0'], ['CSAT', '4.6 / 5', 'Last 7 days', '#A7F3D0']], actions: [] },
+      team: { title: 'Team & roles', sub: 'Staff access. Every role has 2FA required.', ph: 'Search staff', data: D.team, filters: ['All', 'Active', 'Invited', 'Revoked'], fk: (r, f) => r.status === f, grid: '1.3fr 1.8fr 1.4fr .6fr 1fr .9fr', minW: '900px', cols: ['Name', 'Email', 'Role', '2FA', 'Last active', 'Status'], row: r => [C(r.n, 'b'), C(r.e, 'm'), C(r.r), C(r.tfa, 'pill'), C(r.last, 'm'), C(r.status, 'pill')], stats: [['Staff', String(D.team.length), 'Sample', '#A9B4C4'], ['Roles', '5', 'Least-privilege', '#A9B4C4'], ['2FA coverage', '83%', '1 pending invite', '#F5C26B'], ['Sessions now', '3', 'All on office IPs', '#A7F3D0']], actions: [['user-plus', 'Invite member', () => this.toastMsg('Invite sent to new.member@paytrel.com'), 'p']] },
+      audit: { title: 'Audit log', sub: 'Immutable record of staff and system actions.', ph: 'Search staff, action or target', data: D.audit, filters: ['All', 'System'], fk: (r, f) => r.who === f, grid: '.9fr 1.2fr 1.3fr 1.8fr 1fr', minW: '860px', cols: ['Time', 'Actor', 'Action', 'Target', 'IP'], row: r => [C(r.t, 'm'), C(r.who, 'b'), C(r.act), C(r.target, 'm'), C(r.ip, 'mono')], stats: [], actions: [['download', 'Export log', () => this.toastMsg('Audit log exported'), 's']] }
+    };
+    const V = st.v, M = MODS[V];
+    let lv = { title: '', sub: '', ph: '', stats: [], filters: [], actions: [] }, tbl = { cols: [], rows: [], grid: '1fr', minW: '0', empty: false, foot: '' };
+    if (M) {
+      const q = st.q.toLowerCase();
+      const base = M.data.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+      const rows = base.filter(r => st.f === 'All' || M.fk(r, st.f));
+      lv = { title: M.title, sub: M.sub, ph: M.ph, stats: M.stats.map(([k, v, d, c]) => ({ k, v, d, c })), filters: M.filters.map(f => ({ t: f, n: f === 'All' ? base.length : base.filter(r => M.fk(r, f)).length, go: () => this.setState({ f }), bg: st.f === f ? '#A7F3D0' : '#101D32', c: st.f === f ? '#101D32' : '#C9D1DC' })), actions: M.actions.map(([i, t, go, k]) => ({ ic: ic(i, 16), t, go, bg: k === 'p' ? '#A7F3D0' : '#1E2D47', c: k === 'p' ? '#101D32' : '#FFFFFF' })) };
+      tbl = { cols: M.cols, grid: M.grid, minW: M.minW, rows: rows.map(r => ({ cells: M.row(r), open: openDr(V, r.id) })), empty: rows.length === 0, foot: 'Showing ' + rows.length + ' of ' + M.data.length + ' sample records · click a row for details' };
+    }
+    // drawer
+    let dr = { title: '', sub: '', status: '', bg: '', c: '', sections: [], actions: [], canReply: false };
+    if (st.dr) {
+      const mod = st.dr.mod, src = { customers: D.customers, kyc: D.kyc, transactions: D.tx, reconciliation: D.recon, bills: D.bills, services: D.services, cards: D.cards, wallets: D.wallets, providers: D.providers, support: D.tickets, team: D.team, audit: D.audit }[mod];
+      const r = (src || []).find(x => x.id === st.dr.id);
+      if (r) {
+        const sec = (t, rows, extra) => Object.assign({ t, rows: (rows || []).map(([k, v]) => ({ k, v: String(v) })), timeline: [], docs: [], msgs: [] }, extra || {});
+        const tl = (items) => items.map(([t, d, s]) => ({ t, d, dot: s === 'ok' ? '#A7F3D0' : s === 'warn' ? '#F5C26B' : s === 'err' ? '#F29A90' : '#3A4A63' }));
+        let title = '', sub = r.id, status = r.status, sections = [], actions = [], canReply = false;
+        if (mod === 'customers') { title = r.name; sections = [sec('PROFILE', [['Phone', r.phone], ['Email', r.name.split(' ')[0].toLowerCase() + '@example.com'], ['Tier', r.tier], ['Joined', r.joined], ['BVN', 'Verified · ****4417']]), sec('WALLET', [['Balance', nf(r.bal)], ['Funding account', '0123 456 ' + r.id.slice(-3)], ['Daily limit', r.tier === 'Tier 3' ? '₦5,000,000' : r.tier === 'Tier 2' ? '₦500,000' : '₦50,000']]), sec('RECENT ACTIVITY', null, { timeline: tl([['Logged in · iPhone', 'Today 08:02', 'ok'], ['Transfer ₦45,000', 'Today 07:55', 'warn'], ['Electricity ₦10,000', 'Yesterday 19:40', 'ok']]) })]; actions = [btnS(r.status === 'Frozen' ? 'Unfreeze' : 'Freeze account', () => cfm(r.status === 'Frozen' ? 'Unfreeze ' + r.name + '?' : 'Freeze ' + r.name + '?', r.status === 'Frozen' ? 'Outgoing payments will be allowed again.' : 'All outgoing payments stop immediately. The customer is notified in the app.', r.status === 'Frozen' ? 'Unfreeze' : 'Freeze', r.status !== 'Frozen', 'Suspicious activity report #SAR-118', () => set(r.id, { status: r.status === 'Frozen' ? 'Active' : 'Frozen' }, r.status === 'Frozen' ? 'Account unfrozen' : 'Account frozen')), r.status === 'Frozen' ? 'p' : 'd'), btnS('Reset PIN', () => this.toastMsg('PIN reset link sent to customer')), btnS('View transactions', g('transactions', r.name.split(' ')[0]))]; }
+        if (mod === 'kyc') { title = r.name; sections = [sec('REQUEST', [['Level', r.lvl], ['Documents', r.docs], ['Submitted', r.at], ['Risk score', r.risk], ['Face match', r.risk === 'High' ? '71%' : '96%']]), sec('DOCUMENTS', null, { docs: r.docs.split(', ').map(t => ({ t })) })]; actions = [btnS('Approve', () => set(r.id, { status: 'Approved' }, r.name + ' approved for ' + r.lvl), 'p'), btnS('Request info', () => set(r.id, { status: 'Info requested' }, 'Customer asked for clearer documents')), btnS('Reject', () => cfm('Reject this application?', 'The customer stays on their current tier and is told why.', 'Reject', true, 'Document does not match BVN record', () => set(r.id, { status: 'Rejected' }, 'Application rejected')), 'd')]; }
+        if (mod === 'transactions' || mod === 'bills' || mod === 'services') { title = r.type + ' · ' + nf(r.amt); sections = [sec('DETAILS', [['Customer', r.cust], ['Amount', nf(r.amt)], ['Fee', nf(r.fee)], ['Provider', r.prov], ['Time', r.time]]), sec('TIMELINE', null, { timeline: tl([['Initiated in app', r.time, 'ok'], ['Wallet debited', r.time, 'ok'], ['Sent to ' + r.prov, r.time, r.status === 'Failed' ? 'err' : 'ok'], [r.status === 'Successful' ? 'Completed' : r.status === 'Failed' ? 'Provider declined' : r.status === 'Refunded' ? 'Refunded to wallet' : 'Awaiting provider', '', r.status === 'Successful' || r.status === 'Refunded' ? 'ok' : r.status === 'Failed' ? 'err' : 'warn']]) })]; actions = [btnS('Requery', () => { if (['Pending', 'Processing'].includes(r.status)) set(r.id, { status: 'Successful' }, 'Provider confirmed: Successful'); else this.toastMsg('Provider status: ' + r.status); }), btnS(mod === 'bills' && r.type === 'Electricity' ? 'Resend token' : 'Flag', () => mod === 'bills' && r.type === 'Electricity' ? this.toastMsg('Token resent by SMS and in-app') : set(r.id, { status: 'Flagged' }, 'Transaction flagged for review')), btnS('Refund', () => cfm('Refund ' + nf(r.amt + r.fee) + '?', 'The amount and fee return to ' + r.cust + '\u2019s wallet. This can\u2019t be undone.', 'Refund', true, 'Provider failed to deliver', () => set(r.id, { status: 'Refunded' }, 'Refund issued')), 'd')]; }
+        if (mod === 'reconciliation') { title = r.issue; sub = r.ref; sections = [sec('CASE', [['Customer', r.cust], ['Type', r.type], ['Amount', nf(r.amt)], ['Age', r.age], ['Assignee', r.who]]), sec('LEDGER CHECK', [['Paytrel ledger', 'Debited ' + nf(r.amt)], ['Provider/bank report', r.issue.includes('not') ? 'No record' : 'Mismatch'], ['Difference', nf(r.amt)]])]; actions = [btnS('Mark resolved', () => set(r.id, { status: 'Resolved', who: 'Ola A.' }, 'Case resolved'), 'p'), btnS('Escalate', () => set(r.id, { status: 'Escalated' }, 'Escalated to provider')), btnS('Refund', () => cfm('Refund customer?', nf(r.amt) + ' returns to ' + r.cust + '\u2019s wallet.', 'Refund', true, r.issue, () => set(r.id, { status: 'Refunded' }, 'Refund issued')), 'd')]; }
+        if (mod === 'cards') { title = r.cur + ' ' + r.net + ' ' + r.last; sections = [sec('CARD', [['Customer', r.cust], ['Currency', r.cur], ['Network', r.net], ['Balance', r.cur === 'USD' ? '$' + (r.bal / 1650).toFixed(2) : nf(r.bal)], ['Created', r.at]]), sec('RECENT', null, { timeline: tl([['Netflix', 'Today · ' + (r.cur === 'USD' ? '$2.67' : '₦4,400'), 'ok'], ['Declined · Amazon', 'Yesterday · insufficient balance', 'err']]) })]; actions = r.status === 'Terminated' ? [btnS('Card terminated', () => {})] : [btnS(r.status === 'Frozen' ? 'Unfreeze' : 'Freeze', () => set(r.id, { status: r.status === 'Frozen' ? 'Active' : 'Frozen' }, r.status === 'Frozen' ? 'Card unfrozen' : 'Card frozen')), btnS('Terminate', () => cfm('Terminate this card?', 'The balance returns to the customer\u2019s wallet and the card stops working permanently.', 'Terminate', true, 'Customer request', () => set(r.id, { status: 'Terminated', bal: 0 }, 'Card terminated')), 'd')]; }
+        if (mod === 'wallets') { title = r.cust; sub = r.wid; sections = [sec('FLOWS', [['Balance', nf(r.bal)], ['In · 24h', nf(r.inflow)], ['Out · 24h', nf(r.outflow)], ['Flag', r.status]]), sec('RULE', [['Velocity rule', 'Inflow > ₦400,000 in 24h at Tier ' + (r.bal > 1000000 ? '3' : '2')], ['Action', 'Manual review']])]; actions = [btnS('Clear flag', () => set(r.id, { status: 'None' }, 'Flag cleared'), 'p'), btnS('Freeze wallet', () => cfm('Freeze this wallet?', 'Outgoing payments stop until compliance clears it.', 'Freeze', true, 'Velocity alert under review', () => set(r.id, { status: 'Frozen' }, 'Wallet frozen')), 'd')]; }
+        if (mod === 'providers') { title = r.n; sections = [sec('HEALTH', [['Services', r.svc], ['Uptime 24h', r.up], ['Latency', r.lat], ['Success', r.sr]]), sec('INCIDENTS', null, { timeline: tl([[r.inc, 'Latest', r.status === 'Operational' ? 'ok' : r.status === 'Outage' ? 'err' : 'warn'], ['Scheduled maintenance', '20 Nov 01:00–02:00', 'n']]) })]; actions = [btnS('Switch to backup', () => set(r.id, { status: 'On backup' }, 'Traffic routed to backup provider'), 'p'), r.status === 'Paused' ? btnS('Resume', () => set(r.id, { status: 'Operational' }, 'Service resumed')) : btnS('Pause service', () => cfm('Pause ' + r.n + '?', 'Customers will see this service as temporarily unavailable.', 'Pause', true, 'Provider incident', () => set(r.id, { status: 'Paused' }, 'Service paused')), 'd')]; }
+        if (mod === 'support') { title = r.subj; canReply = r.status !== 'Resolved'; const msgs = [{ me: 0, who: r.cust, t: r.subj + '. Please help.' }, { me: 1, who: r.who === 'Unassigned' ? 'Paytrel bot' : r.who, t: 'Thanks for reaching out. We\u2019re looking into it now.' }].concat((ov[r.id] && ov[r.id].msgs) || []); sections = [sec('TICKET', [['Customer', r.cust], ['Category', r.cat], ['Priority', r.pr], ['SLA', r.sla], ['Assignee', r.who]]), sec('CONVERSATION', null, { msgs: msgs.map(m => ({ t: m.t, who: m.who, al: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#A7F3D0' : '#1E2D47', c: m.me ? '#101D32' : '#FFFFFF' })) })]; actions = [btnS('Assign to me', () => set(r.id, { who: 'Ola A.', status: r.status === 'Open' ? 'In progress' : r.status }, 'Assigned to you')), btnS('Resolve', () => set(r.id, { status: 'Resolved' }, 'Ticket resolved'), 'p')]; }
+        if (mod === 'team') { title = r.n; sub = r.e; sections = [sec('ACCESS', [['Role', r.r], ['2FA', r.tfa], ['Last active', r.last]]), sec('PERMISSIONS', [['Customers', r.r.includes('Read') ? 'View' : 'View, edit'], ['Refunds', r.r.includes('Finance') || r.r.includes('lead') ? 'Approve' : 'Request'], ['Settings', r.r.includes('lead') ? 'Edit (2 approvers)' : 'No access']])]; actions = [btnS('Reset 2FA', () => this.toastMsg('2FA reset email sent')), btnS('Revoke access', () => cfm('Revoke access for ' + r.n + '?', 'Their sessions end immediately.', 'Revoke', true, 'Role change', () => set(r.id, { status: 'Revoked' }, 'Access revoked')), 'd')]; }
+        if (mod === 'audit') { title = r.act; status = 'Logged'; sections = [sec('EVENT', [['Actor', r.who], ['Target', r.target], ['Time', r.t], ['IP', r.ip], ['Hash', 'a91f…' + r.id + 'c2e']])]; actions = [btnS('Close', () => this.setState({ dr: null }))]; }
+        const [bg, c] = this.tone(status);
+        dr = { title, sub, status, bg, c, sections, actions, canReply };
+      }
+    }
+    const sendReply = () => { const t = st.reply.trim(); if (!t || !st.dr) return; const id = st.dr.id, prev = (ov[id] && ov[id].msgs) || []; this.setState(s => ({ reply: '', ov: Object.assign({}, s.ov, { [id]: Object.assign({}, s.ov[id] || {}, { msgs: prev.concat([{ me: 1, who: 'Ola A.', t }]) }) }) })); this.toastMsg('Reply sent'); };
+    const navDef = [['OVERVIEW', [['overview', 'layout-dashboard', 'Overview']]], ['OPERATIONS', [['customers', 'users', 'Customers'], ['kyc', 'scan-face', 'KYC reviews', D.kyc.filter(k => k.status === 'In review').length], ['transactions', 'arrow-left-right', 'Transactions'], ['reconciliation', 'scale', 'Reconciliation', D.recon.filter(r => r.status === 'Unmatched').length]]], ['PRODUCTS', [['wallets', 'wallet', 'Wallets'], ['bills', 'zap', 'Bill payments'], ['services', 'shopping-bag', 'Service orders'], ['cards', 'credit-card', 'Virtual cards']]], ['PLATFORM', [['providers', 'server', 'API providers'], ['support', 'life-buoy', 'Support', D.tickets.filter(t => t.status === 'Open').length], ['reports', 'chart-column', 'Reports']]], ['ADMIN', [['team', 'shield-check', 'Team & roles'], ['audit', 'scroll-text', 'Audit log'], ['settings', 'settings', 'Settings']]]];
+    const hs = [8, 5, 4, 3, 4, 9, 22, 48, 70, 82, 76, 68, 72, 80, 74, 66, 70, 78, 84, 72, 58, 40, 26, 14];
+    const mult = [0.25, 1, 3][st.range];
+    const pv = D.providers.slice(0, 5);
+    const q3 = (t, cta, go, rows) => ({ t, cta, go, rows });
+    const pill = (s) => { const [bg, c] = this.tone(s); return { s, bg, c }; };
+    return {
+      notAuthed: !st.authed, authed: st.authed, authStep1: st.step === 1, authStep2: st.step === 2,
+      toStep2: () => this.setState({ step: 2 }), toStep1: () => this.setState({ step: 1 }),
+      tfa: ['4', '8', '2', '9', '1', '6'].map((v, i) => ({ v, b: i === 5 ? '1.5px solid #A7F3D0' : '1px solid #1E2D47' })),
+      doLogin: () => { this.setState({ authed: true, step: 1, v: 'overview' }); this.toastMsg('Signed in · session expires in 30 min'); },
+      logout: () => this.setState({ authed: false, step: 1, dr: null }),
+      navGroups: navDef.map(([t, items]) => ({ t, items: items.map(([k, i, label, badge]) => ({ t: label, ic: ic(i, 17), go: g(k), bg: V === k ? '#1E2D47' : 'transparent', c: V === k ? '#FFFFFF' : '#A9B4C4', badge: badge || '', bd: badge ? 'inline-block' : 'none' })) })),
+      icLogout: ic('log-out', 17), icSearch: ic('search', 15), icBell: ic('bell', 17), icX: ic('x', 16), icSend: ic('send', 16), icCheck: ic('circle-check', 16), icDl: ic('download', 14), icWrench: ic('wrench', 20),
+      toAlerts: g('providers'), goProviders: g('providers'),
+      isOverview: V === 'overview', isList: !!M, isReports: V === 'reports', isSettings: V === 'settings',
+      ovStats: [['Transactions today', '12,480', '+8% vs last Sat', '#A7F3D0', 'transactions'], ['Value processed', '₦38.2M', '+5% vs last Sat', '#A7F3D0', 'transactions'], ['Success rate', '98.6%', '−0.4 pts · IKEDC', '#F5C26B', 'providers'], ['Open tickets', String(D.tickets.filter(t => t.status !== 'Resolved').length), '1 SLA breached', '#F29A90', 'support']].map(([k, v, d, c, to]) => ({ k, v, d, c, go: g(to) })),
+      bars: hs.map((h, i) => ({ h: h + '%', c: i === 9 ? '#A7F3D0' : '#1E2D47', hover: () => this.setState({ hb: String(i).padStart(2, '0') + ':00 · ' + Math.round(h * 9.2).toLocaleString() + ' txns' }) })),
+      hoverBar: st.hb || 'Hover a bar',
+      ovProviders: pv.map(p => Object.assign({ n: p.n, u: p.up, l: p.lat }, pill(p.status))),
+      ovQueues: [
+        q3('Reconciliation queue', 'Open', g('reconciliation'), D.recon.slice(0, 4).map(r => Object.assign({ a: r.cust + ' · ' + nf(r.amt), b: r.issue, open: () => { this.go('reconciliation'); this.setState({ dr: { mod: 'reconciliation', id: r.id } }); } }, pill(r.status)))),
+        q3('KYC waiting', 'Review', g('kyc'), D.kyc.slice(0, 4).map(r => Object.assign({ a: r.name + ' · ' + r.lvl, b: r.docs + ' · ' + r.at, open: () => { this.go('kyc'); this.setState({ dr: { mod: 'kyc', id: r.id } }); } }, pill(r.status)))),
+        q3('Urgent tickets', 'Inbox', g('support'), D.tickets.slice(0, 4).map(r => Object.assign({ a: r.subj, b: r.cust + ' · ' + r.sla, open: () => { this.go('support'); this.setState({ dr: { mod: 'support', id: r.id } }); } }, pill(r.pr))))
+      ],
+      lv, tbl, q: st.q, onQ: (e) => this.setState({ q: e.target.value }),
+      drawerOpen: !!st.dr, dr, closeDrawer: () => this.setState({ dr: null }),
+      reply: st.reply, onReply: (e) => this.setState({ reply: e.target.value }), onReplyKey: (e) => { if (e.key === 'Enter') sendReply(); }, sendReply,
+      cfmOpen: !!st.cfm, cfm: st.cfm ? { title: st.cfm.title, body: st.cfm.body, cta: st.cfm.cta, reason: st.cfm.reason, go: st.cfm.fn, bg: st.cfm.danger ? '#F29A90' : '#A7F3D0', c: '#101D32' } : {}, closeCfm: () => this.setState({ cfm: null }),
+      ranges: ['7 days', '30 days', '90 days'].map((t, k) => ({ t, go: () => this.setState({ range: k }), bg: st.range === k ? '#A7F3D0' : 'transparent', c: st.range === k ? '#101D32' : '#C9D1DC' })),
+      rpKpis: [['Transactions', Math.round(342000 * mult).toLocaleString(), '+11%', '#A7F3D0'], ['Value', '₦' + (1.04 * mult).toFixed(2) + 'B', '+7%', '#A7F3D0'], ['Fee revenue', '₦' + (6.8 * mult).toFixed(1) + 'M', '+9%', '#A7F3D0'], ['Success rate', '98.4%', '−0.2 pts', '#F5C26B']].map(([k, v, d, c]) => ({ k, v, d, c })),
+      rpRevenue: [['Transfers', 38], ['Electricity', 21], ['Cable TV', 12], ['Travel', 11], ['Cards', 9], ['Digital services', 9]].map(([n, p], k) => ({ n, w: (p / 38 * 100) + '%', c: k === 0 ? '#A7F3D0' : '#3A4A63', v: '₦' + Math.round(6.8 * mult * p * 10000).toLocaleString() })),
+      rpDaily: Array.from({ length: 30 }, (_, i) => ({ h: (40 + Math.round(30 * Math.sin(i / 3) + i)) + '%', c: i === 29 ? '#A7F3D0' : '#1E2D47' })),
+      rpStart: ['8 Nov', '16 Oct', '17 Aug'][st.range],
+      rpScheduled: [['Daily settlement', 'Every day 07:00 · Finance'], ['Weekly KYC summary', 'Mondays 09:00 · Compliance'], ['Monthly regulatory return', '1st of month · Compliance (format to be confirmed)']].map(([n, d]) => ({ n, d })),
+      exportCsv: () => this.toastMsg('Report exported (CSV)'), exportPdf: () => this.toastMsg('Report exported (PDF)'),
+      flags: [['cards', 'Virtual cards', 'Card creation in app'], ['social', 'Social boost', 'Followers, likes, comments, views'], ['vnum', 'Virtual numbers', 'One-time SMS numbers'], ['travel', 'Travel', 'Flights and bus tickets'], ['ussd', 'USSD funding', 'Awaiting codes'], ['signups', 'New sign-ups', 'Allow new accounts']].map(([k, t, d]) => ({ t, d, track: st.flags[k] ? '#0E7A5A' : '#3A4A63', j: st.flags[k] ? 'flex-end' : 'flex-start', go: () => { this.setState(s => ({ flags: Object.assign({}, s.flags, { [k]: !s.flags[k] }) })); this.toastMsg(t + (st.flags[k] ? ' disabled' : ' enabled') + ' · pending second approval'); } })),
+      limits: [['Tier 1', '₦50,000', '₦300,000'], ['Tier 2', '₦500,000', '₦2,000,000'], ['Tier 3', '₦5,000,000', 'Unlimited']].map(([t, d, m]) => ({ t, d, m })),
+      fees: [['Bank transfer', '₦10'], ['Withdrawal', '₦10'], ['Electricity / Cable', '₦100'], ['Flight booking', '₦500'], ['Bus ticket', '₦200'], ['Virtual card creation', '₦1,000 / ₦3,000 USD']].map(([t, v]) => ({ t, v })),
+      maintBg: st.maint ? 'rgba(242,154,144,.14)' : '#101D32', maintC: st.maint ? '#F29A90' : '#FFFFFF', maintT: st.maint ? 'Maintenance mode is ON' : 'Maintenance mode', maintD: st.maint ? 'Customers see a maintenance notice. Click to turn off.' : 'Pause all customer payments for planned work.',
+      askMaint: () => cfm(st.maint ? 'Turn off maintenance mode?' : 'Turn on maintenance mode?', st.maint ? 'Customer payments resume immediately.' : 'All customer payments pause and the apps show a maintenance notice.', st.maint ? 'Turn off' : 'Turn on', !st.maint, 'Planned provider maintenance', () => { this.setState({ maint: !st.maint, cfm: null }); this.toastMsg(st.maint ? 'Maintenance mode off' : 'Maintenance mode on'); }),
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

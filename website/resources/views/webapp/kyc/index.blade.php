@@ -1,0 +1,90 @@
+@extends('layouts.auth')
+
+@section('title', 'Identity Verification (KYC Tier 2) — Paytrel')
+
+@section('content')
+    <div class="space-y-6">
+        <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paytrel-successBg text-paytrel-evergreen text-xs font-bold mb-2">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>Tier 2 Upgrade</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold font-sora text-paytrel-navy tracking-tight">
+                Verify your identity
+            </h1>
+            <p class="text-sm text-paytrel-slate mt-1.5">
+                Upgrades your daily transfer limit to <strong>₦1,000,000.00</strong> and activates your permanent virtual account.
+            </p>
+        </div>
+
+        <!-- Tier Limits Info Box -->
+        <div class="p-4 rounded-2xl bg-white border border-paytrel-cloud divide-y divide-paytrel-cloud text-xs">
+            <div class="pb-2.5 flex justify-between">
+                <span class="text-paytrel-steel">Current Status:</span>
+                <span class="font-bold text-paytrel-navy uppercase">Tier 1 (Basic)</span>
+            </div>
+            <div class="py-2.5 flex justify-between">
+                <span class="text-paytrel-steel">New Daily Transfer Limit:</span>
+                <span class="font-bold text-paytrel-evergreen text-sm">₦1,000,000.00</span>
+            </div>
+            <div class="pt-2.5 flex justify-between">
+                <span class="text-paytrel-steel">Max Wallet Balance:</span>
+                <span class="font-bold text-paytrel-navy">₦500,000.00</span>
+            </div>
+        </div>
+
+        <form action="{{ route('app.kyc.submit') }}" method="POST" class="space-y-4">
+            @csrf
+
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-paytrel-navy mb-1.5">Bank Verification Number (BVN) *</label>
+                <div class="relative">
+                    <i data-lucide="hash" class="w-4 h-4 text-paytrel-steel absolute left-3.5 top-3.5"></i>
+                    <input type="password" name="bvn" value="{{ old('bvn', '22210984512') }}" maxlength="11" required placeholder="11-digit BVN" class="w-full pl-10 pr-4 py-3 bg-white border border-paytrel-fog rounded-xl text-sm font-mono tracking-wider text-paytrel-navy focus:outline-none focus:border-paytrel-evergreen">
+                </div>
+                <div class="text-[11px] text-paytrel-steel mt-1 flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5 text-paytrel-evergreen"></i>
+                    <span>Dial *565*0# on your registered SIM to retrieve your BVN</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-paytrel-navy mb-1.5">National Identity Number (NIN) *</label>
+                <div class="relative">
+                    <i data-lucide="credit-card" class="w-4 h-4 text-paytrel-steel absolute left-3.5 top-3.5"></i>
+                    <input type="password" name="nin" value="{{ old('nin', '70192841029') }}" maxlength="11" required placeholder="11-digit NIN" class="w-full pl-10 pr-4 py-3 bg-white border border-paytrel-fog rounded-xl text-sm font-mono tracking-wider text-paytrel-navy focus:outline-none focus:border-paytrel-evergreen">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-paytrel-navy mb-1.5">Government ID Type *</label>
+                <select name="id_type" required class="w-full px-4 py-3 bg-white border border-paytrel-fog rounded-xl text-sm text-paytrel-navy focus:outline-none focus:border-paytrel-evergreen">
+                    <option value="nin_slip">National Identity Slip (NIN Slip)</option>
+                    <option value="voters_card">Independent National Electoral Card (VIN)</option>
+                    <option value="drivers_license">FRSC Driver's License</option>
+                    <option value="intl_passport">Nigerian International Passport</option>
+                </select>
+            </div>
+
+            <div class="pt-2">
+                <label class="flex items-start gap-2.5 text-xs text-paytrel-slate cursor-pointer">
+                    <input type="checkbox" name="consent" value="1" required checked class="mt-0.5 rounded text-paytrel-evergreen focus:ring-paytrel-evergreen border-paytrel-fog">
+                    <span>
+                        I authorize Paytrel Technologies Ltd. to securely verify my identity credentials against the NIBSS central registry.
+                    </span>
+                </label>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 bg-paytrel-navy text-white rounded-full font-bold text-sm hover:bg-paytrel-navy700 transition font-sora shadow-md flex items-center justify-center gap-2 mt-4">
+                <span>Submit for Verification</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </form>
+
+        <div class="text-center pt-1">
+            <a href="{{ route('app.dashboard') }}" class="text-xs text-paytrel-steel hover:text-paytrel-navy">
+                Return to overview dashboard &rarr;
+            </a>
+        </div>
+    </div>
+@endsection

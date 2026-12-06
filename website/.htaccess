@@ -1,0 +1,40 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Block direct access to hidden files (.env, .git, etc.)
+    RewriteCond %{REQUEST_URI} ^/\.
+    RewriteRule ^ - [F,L]
+
+    # Block direct access to sensitive configuration and lock files
+    <FilesMatch "^(\.env|\.gitattributes|\.gitignore|artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|README\.md|CLAUDE\.md|AGENTS\.md)">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+
+    # Block direct access to any PHP files except index.php and hweb.php
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s+([^?\s]+\.php) [NC]
+    RewriteCond %{REQUEST_URI} !^/(index|hweb)\.php$ [NC]
+    RewriteRule \.php$ - [F,L,NC]
+
+    # Block direct access into vendor and storage internal directories
+    RewriteRule ^(vendor|storage/framework|storage/logs|bootstrap/cache|database/migrations)/ - [F,L,NC]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Pass through existing static files (CSS, JS, images, fonts, txt, ico)
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Route ALL other requests (including /app, /app/*, /about, /products, /migrate, etc.) to index.php
+    RewriteRule ^ index.php [L]
+</IfModule>

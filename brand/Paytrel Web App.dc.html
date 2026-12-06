@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-3c0b1534-9fbb-4f4a-ba18-d56bf877edec/styles.css">
+<script src="_ds/modernist-3c0b1534-9fbb-4f4a-ba18-d56bf877edec/_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F4F7F6} a{color:#0E7A5A} a:hover{color:#0A5E45} button{font:inherit} button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7A5A;outline-offset:2px} .ptside::-webkit-scrollbar{display:none} @keyframes ptband{0%,100%{transform:scaleX(.3)}50%{transform:scaleX(1)}}</style>
+</helmet>
+<div style="font-family:Sora,system-ui,sans-serif;color:#101D32;background:#F4F7F6;min-height:100vh">
+<sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh">
+
+  <aside class="ptside" style="scrollbar-width:none;background:#101D32;color:#FFFFFF;padding:24px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;box-sizing:border-box;overflow-y:auto">
+    <a href="Paytrel Website.dc.html" style="display:flex;align-items:center;gap:9px;padding:0 10px 28px;text-decoration:none"><svg viewBox="22 13 56 74" height="24"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg><span style="font-weight:600;font-size:21px;letter-spacing:-0.05em;color:#FFFFFF;margin-top:-3px">paytrel</span></a>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6"><button onClick="{{ n.go }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:8px;font-size:14px;flex:none;background:{{ n.bg }};color:{{ n.c }}" style-hover="color:#FFFFFF">{{ n.ic }}{{ n.t }}</button></sc-for>
+    <div style="margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="background:#1E2D47;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#A9B4C4">Verification · Tier 2 of 3</span><div style="display:flex;gap:4px"><span style="flex:1;height:5px;background:#A7F3D0;border-radius:0 3px 3px 0"></span><span style="flex:1;height:5px;background:#A7F3D0;border-radius:0 3px 3px 0"></span><span style="flex:1;height:5px;background:#3A4A63;border-radius:0 3px 3px 0"></span></div><button onClick="{{ goSettings }}" style="all:unset;cursor:pointer;font-size:12px;font-weight:600;color:#A7F3D0">Upgrade</button></div>
+      <button onClick="{{ logout }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:11px 12px;font-size:14px;color:#A9B4C4" style-hover="color:#FFFFFF">{{ icLogout }}Log out</button>
+    </div>
+  </aside>
+
+  <div style="display:flex;flex-direction:column;min-width:0">
+    <header style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(20px,3vw,40px);border-bottom:1px solid #E6EBF0;background:#F4F7F6;position:sticky;top:0;z-index:5;flex-wrap:wrap">
+      <span style="height:40px;flex:0 1 360px;min-width:200px;background:#FFFFFF;border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:13px;color:#6B7A90;box-sizing:border-box">{{ icSearch }}Search transactions, people, bills</span>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button onClick="{{ lockNow }}" title="Lock" style="all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center" style-hover="background:#E3F7EE">{{ icLockSm }}</button><button onClick="{{ openNotifs }}" title="Notifications" style="all:unset;cursor:pointer;position:relative;width:40px;height:40px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center" style-hover="background:#E3F7EE">{{ icBell }}<span style="position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:#C0362C"></span></button>
+        <button onClick="{{ goSettings }}" style="all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:#A7F3D0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px">AO</button>
+      </div>
+    </header>
+
+    <main style="padding:28px clamp(20px,3vw,40px) 64px;display:flex;flex-direction:column;gap:24px;max-width:1240px;box-sizing:border-box;width:100%">
+      <h1 style="font-family:Sora;margin:0;font-size:20px;font-weight:600;letter-spacing:-0.015em;color:#101D32">{{ title }}</h1>
+
+      <!-- OVERVIEW -->
+      <sc-if value="{{ v.overview }}" hint-placeholder-val="{{ true }}">
+        <div data-screen-label="Overview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+          <div style="background:#101D32;border-radius:20px;padding:26px;color:#FFFFFF;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden">
+            <div style="position:absolute;right:-20px;top:24px;display:flex;flex-direction:column;gap:7px;align-items:flex-end"><span style="width:130px;height:18px;background:#1E2D47;border-radius:9px 0 0 9px"></span><span style="width:170px;height:18px;background:#1E2D47;border-radius:9px 0 0 9px"></span><span style="width:96px;height:18px;background:#1E2D47;border-radius:9px 0 0 9px"></span></div>
+            <span style="font-size:13px;color:#A9B4C4;position:relative">Wallet balance</span>
+            <span style="font-size:44px;font-weight:600;letter-spacing:-0.035em;position:relative;font-variant-numeric:tabular-nums">₦184,250<span style="font-size:24px;color:#A9B4C4">.00</span></span>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative">
+              <button onClick="{{ openAdd }}" style="all:unset;cursor:pointer;background:#A7F3D0;color:#101D32;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center" style-hover="background:#C8F0DE">{{ icPlus }}Add money</button>
+              <button onClick="{{ goTransfers }}" style="all:unset;cursor:pointer;background:#1E2D47;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center" style-hover="background:#3A4A63">{{ icSend }}Transfer</button>
+              <button onClick="{{ goBills }}" style="all:unset;cursor:pointer;background:#1E2D47;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center" style-hover="background:#3A4A63">{{ icGrid }}Pay bills</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="background:#FFFFFF;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#6B7A90">Money in · Nov</span><span style="font-size:26px;font-weight:600;letter-spacing:-0.02em;color:#0E7A5A;font-variant-numeric:tabular-nums">+₦420,000</span></div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#6B7A90">Money out · Nov</span><span style="font-size:26px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">−₦235,750</span></div>
+            <div style="grid-column:span 2;background:#FFFFFF;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:13px;color:#6B7A90">Where it went</span>
+              <div style="display:flex;height:12px;border-radius:0 6px 6px 0;overflow:hidden"><span style="flex:52;background:#101D32"></span><span style="flex:22;background:#3A4A63"></span><span style="flex:14;background:#0E7A5A"></span><span style="flex:12;background:#C9D1DC"></span></div>
+              <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#3A4A63"><span>Transfers 52%</span><span>Electricity 22%</span><span>Data &amp; airtime 14%</span><span>TV 12%</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+          <div style="background:#FFFFFF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px">
+            <span style="font-size:16px;font-weight:600">Quick pay</span>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+              <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4"><button onClick="{{ goBills }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;border-radius:12px;background:#F4F7F6;font-size:13px;font-weight:500" style-hover="background:#E3F7EE">{{ q.ic }}{{ q.t }}</button></sc-for>
+            </div>
+            <span style="font-size:13px;font-weight:600;margin-top:6px">Send again</span>
+            <div style="display:flex;gap:16px;flex-wrap:wrap">
+              <sc-for list="{{ people }}" as="p" hint-placeholder-count="4"><button onClick="{{ goTransfers }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px"><span style="width:48px;height:48px;border-radius:50%;background:#E6EBF0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px">{{ p.i }}</span>{{ p.n }}</button></sc-for>
+            </div>
+          </div>
+          <div style="background:#FFFFFF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><span style="font-size:16px;font-weight:600">Recent</span><button onClick="{{ goTx }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#0E7A5A">See all</button></div>
+            <sc-for list="{{ recent }}" as="t" hint-placeholder-count="5"><div onClick="{{ t.open }}" style="cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #E6EBF0"><span style="width:38px;height:38px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center;flex:none">{{ t.ic }}</span><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:500">{{ t.n }}</span><span style="font-size:12px;color:#6B7A90">{{ t.d }}</span></div><span style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:{{ t.ac }}">{{ t.a }}</span></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- TRANSACTIONS -->
+      <sc-if value="{{ v.transactions }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Transactions" style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600">
+              <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.go }}" style="all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;background:{{ f.bg }};color:{{ f.c }}">{{ f.t }}</button></sc-for>
+            </div>
+            <div style="display:flex;gap:8px;font-size:13px;font-weight:600"><span style="background:#FFFFFF;padding:9px 14px;border-radius:999px;display:flex;gap:6px;align-items:center">{{ icCal }}1–15 Nov 2026</span><span style="background:#101D32;color:#FFFFFF;padding:9px 14px;border-radius:999px;display:flex;gap:6px;align-items:center">{{ icDl }}Statement</span></div>
+          </div>
+          <div style="background:#FFFFFF;border-radius:20px;overflow-x:auto">
+            <div style="min-width:720px">
+              <div style="display:grid;grid-template-columns:2.2fr 1.2fr 1.3fr 1.3fr 1fr 1.1fr;gap:12px;padding:14px 20px;font-size:12px;font-weight:600;color:#6B7A90;border-bottom:1px solid #E6EBF0"><span>Description</span><span>Category</span><span>Date</span><span>Reference</span><span>Status</span><span style="text-align:right">Amount</span></div>
+              <sc-for list="{{ txFiltered }}" as="t" hint-placeholder-count="8"><div onClick="{{ t.open }}" style-hover="background:#F4F7F6" style="cursor:pointer;display:grid;grid-template-columns:2.2fr 1.2fr 1.3fr 1.3fr 1fr 1.1fr;gap:12px;padding:14px 20px;font-size:14px;border-bottom:1px solid #E6EBF0;align-items:center"><span style="display:flex;align-items:center;gap:10px;font-weight:500"><span style="width:32px;height:32px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center;flex:none">{{ t.ic }}</span>{{ t.n }}</span><span style="color:#3A4A63">{{ t.cat }}</span><span style="color:#3A4A63">{{ t.d }}</span><span style="color:#6B7A90;font-size:12px;font-family:ui-monospace,monospace">{{ t.ref }}</span><span><span style="font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:{{ t.sb }};color:{{ t.sc }}">{{ t.s }}</span></span><span style="text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:{{ t.ac }}">{{ t.a }}</span></div></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- TRANSFERS -->
+      <sc-if value="{{ v.transfers }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Transfers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+          <div style="background:#FFFFFF;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px">
+            <span style="font-size:18px;font-weight:600">Send to bank</span>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Bank<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400">Guaranty Trust Bank{{ icDown }}</span></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Account number<span style="height:50px;border:1.5px solid #101D32;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:400;letter-spacing:0.04em;font-variant-numeric:tabular-nums">0234 567 891</span><span style="display:flex;align-items:center;gap:6px;background:#E3F7EE;color:#0A5E45;border-radius:8px;padding:9px 12px;font-size:13px">{{ icCheck }}CHINEDU EMEKA NWOSU</span></label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Amount<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:18px;font-weight:600">₦45,000</span></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Note<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:400">November rent share</span></label>
+            </div>
+            <div style="background:#F4F7F6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:14px"><div style="display:flex;justify-content:space-between"><span style="color:#3A4A63">Amount</span><span>₦45,000.00</span></div><div style="display:flex;justify-content:space-between"><span style="color:#3A4A63">Fee</span><span>₦10.00</span></div><div style="display:flex;justify-content:space-between;font-weight:600;padding-top:8px;border-top:1px solid #E6EBF0"><span>Total</span><span>₦45,010.00</span></div></div>
+            <button onClick="{{ reviewTransfer }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">Review transfer</button>
+          </div>
+          <div style="background:#FFFFFF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:16px;font-weight:600;margin-bottom:8px">Saved beneficiaries</span>
+            <sc-for list="{{ beneficiaries }}" as="b" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0"><span style="width:40px;height:40px;border-radius:50%;background:#E6EBF0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none">{{ b.i }}</span><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:500">{{ b.n }}</span><span style="font-size:12px;color:#6B7A90">{{ b.bank }}</span></div><button onClick="{{ goTransfers }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#0E7A5A">Send</button></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- BILLS -->
+      <sc-if value="{{ v.bills }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Bills" style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+            <sc-for list="{{ billTabs }}" as="b" hint-placeholder-count="4"><button onClick="{{ b.go }}" style="all:unset;cursor:pointer;background:{{ b.bg }};color:{{ b.c }};border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">{{ b.ic }}<span style="font-size:17px;font-weight:600">{{ b.t }}</span><span style="font-size:13px;color:{{ b.c2 }}">{{ b.d }}</span></button></sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+            <div style="background:#FFFFFF;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px">
+              <span style="font-size:18px;font-weight:600">{{ bill.title }}</span>
+              <sc-for list="{{ bill.fields }}" as="f" hint-placeholder-count="3"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">{{ f.l }}<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:400">{{ f.v }}</span><span style="font-size:12px;color:#0E7A5A;font-weight:600">{{ f.hint }}</span></label></sc-for>
+              <button onClick="{{ reviewBill }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">{{ bill.cta }}</button>
+            </div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:4px">
+              <span style="font-size:16px;font-weight:600;margin-bottom:8px">Recent bill payments</span>
+              <sc-for list="{{ billRecent }}" as="t" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0"><span style="width:38px;height:38px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center;flex:none">{{ t.ic }}</span><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:500">{{ t.n }}</span><span style="font-size:12px;color:#6B7A90">{{ t.d }}</span></div><span style="font-size:14px;font-weight:600">{{ t.a }}</span></div></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- BANK ACCOUNTS -->
+      <sc-if value="{{ v.banks }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Bank accounts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+          <div style="background:#101D32;color:#FFFFFF;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px">
+            <span style="font-size:13px;color:#A9B4C4">Your Paytrel funding account</span>
+            <span style="font-size:34px;font-weight:600;letter-spacing:0.02em;font-variant-numeric:tabular-nums">0123 456 789</span>
+            <span style="font-size:14px;color:#C9D1DC">Adaeze Okafor · Bank name to be confirmed</span>
+            <p style="margin:0;font-size:13px;line-height:1.55;color:#A9B4C4">Transfer from any Nigerian bank to this account to fund your wallet. Bank transfer funding is free.</p>
+            <div style="display:flex;gap:10px"><button onClick="{{ copyDetails }}" style="all:unset;cursor:pointer;background:#A7F3D0;color:#101D32;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center">{{ icCopy }}Copy details</button><span style="background:#1E2D47;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center">{{ icShare }}Share</span></div>
+          </div>
+          <div style="background:#FFFFFF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:16px;font-weight:600">Withdrawal accounts</span><button onClick="{{ openAddBank }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#0E7A5A;display:flex;gap:4px;align-items:center">{{ icPlus }}Add account</button></div>
+            <sc-for list="{{ banks }}" as="b" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #E6EBF0"><span style="width:40px;height:40px;border-radius:50%;background:#E3F7EE;display:flex;align-items:center;justify-content:center;flex:none">{{ b.ic }}</span><div style="display:flex;flex-direction:column;flex:1"><span style="font-size:14px;font-weight:600">{{ b.n }}</span><span style="font-size:12px;color:#6B7A90">{{ b.d }}</span></div><span style="font-size:12px;font-weight:600;color:{{ b.tc }}">{{ b.tag }}</span></div></sc-for>
+            <p style="margin:10px 0 0;font-size:12px;color:#6B7A90;line-height:1.5">Withdrawals go only to accounts in your verified name.</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SETTINGS -->
+      <sc-if value="{{ v.settings }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Settings" style="display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start">
+          <div style="background:#FFFFFF;border-radius:20px;padding:10px;display:flex;flex-direction:column">
+            <sc-for list="{{ setTabs }}" as="s" hint-placeholder-count="5"><button onClick="{{ s.go }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;font-size:14px;background:{{ s.bg }};font-weight:{{ s.w }}">{{ s.ic }}{{ s.t }}</button></sc-for>
+          </div>
+          <div style="background:#FFFFFF;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:18px;font-weight:600;margin-bottom:4px">{{ set.title }}</span>
+            <span style="font-size:14px;color:#3A4A63;margin-bottom:12px">{{ set.sub }}</span>
+            <sc-for list="{{ set.rows }}" as="r" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid #E6EBF0"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">{{ r.k }}</span><span style="font-size:12px;color:#6B7A90">{{ r.d }}</span></div><button onClick="{{ r.act }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;color:{{ r.c }};white-space:nowrap">{{ r.v }}</button></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- BENEFICIARIES -->
+      <sc-if value="{{ v.beneficiaries }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Beneficiaries" style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span style="height:44px;min-width:280px;background:#FFFFFF;border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:14px;color:#6B7A90">{{ icSearch }}Search saved people</span><button onClick="{{ openAddBen }}" style="all:unset;cursor:pointer;background:#101D32;color:#FFFFFF;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center" style-hover="background:#1E2D47">{{ icPlus }}Add beneficiary</button></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px">
+            <sc-for list="{{ beneficiaries }}" as="b" hint-placeholder-count="5"><div style="background:#FFFFFF;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:12px;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:#A7F3D0;display:flex;align-items:center;justify-content:center;font-weight:600">{{ b.i }}</span><div style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:600;font-size:15px">{{ b.n }}</span><span style="font-size:12px;color:#6B7A90">{{ b.bank }}</span></div></div><div style="display:flex;gap:8px"><button onClick="{{ goTransfers }}" style="all:unset;cursor:pointer;flex:1;text-align:center;background:#101D32;color:#FFFFFF;border-radius:999px;padding:10px;font-size:13px;font-weight:600">Send money</button><button onClick="{{ b.remove }}" style="all:unset;cursor:pointer;padding:10px 14px;border-radius:999px;background:#F4F7F6;font-size:13px;font-weight:600;color:#C0362C">Remove</button></div></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- CARDS -->
+      <sc-if value="{{ v.cards }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:center;background:#101D32;border-radius:20px;padding:clamp(24px,4vw,48px);color:#FFFFFF">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <span style="align-self:flex-start;background:#1E2D47;color:#A7F3D0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600">Coming later</span>
+            <h2 style="font-family:Sora;margin:0;font-size:clamp(30px,3.5vw,44px);font-weight:700;letter-spacing:-0.035em;color:#FFFFFF">Virtual cards for online payments.</h2>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#C9D1DC">Create a card in the app, use it for subscriptions and online shopping, and freeze it any time. Virtual cards are planned for a later phase, subject to regulatory approval and partner availability.</p>
+            <button onClick="{{ joinWaitlist }}" style="all:unset;cursor:pointer;align-self:flex-start;background:#A7F3D0;color:#101D32;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#C8F0DE">{{ waitlistLabel }}</button>
+          </div>
+          <div style="aspect-ratio:1.586;max-width:400px;width:100%;justify-self:center;background:#1E2D47;border-radius:20px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:18px;letter-spacing:-0.04em">paytrel</span><span style="font-size:12px;color:#A9B4C4">Virtual</span></div>
+            <div style="position:absolute;left:0;top:44%;display:flex;flex-direction:column;gap:5px"><span style="width:120px;height:10px;background:#3A4A63;border-radius:0 5px 5px 0"></span><span style="width:170px;height:10px;background:#3A4A63;border-radius:0 5px 5px 0"></span><span style="width:80px;height:10px;background:#A7F3D0;border-radius:0 5px 5px 0"></span></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;font-variant-numeric:tabular-nums"><span style="font-size:16px;letter-spacing:0.12em">•••• •••• •••• ••••</span><span style="font-size:12px;color:#A9B4C4">MM/YY</span></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- NOTIFICATIONS -->
+      <sc-if value="{{ v.notifications }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Notifications" style="display:flex;flex-direction:column;gap:18px;max-width:820px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px;color:#3A4A63">{{ unreadLabel }}</span><button onClick="{{ markRead }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#0E7A5A">Mark all as read</button></div>
+          <div style="background:#FFFFFF;border-radius:20px;display:flex;flex-direction:column;overflow:hidden">
+            <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="6"><div style="display:flex;gap:14px;padding:16px 20px;border-bottom:1px solid #E6EBF0;background:{{ n.bg }}"><span style="width:40px;height:40px;border-radius:50%;background:{{ n.ib }};color:{{ n.ic2 }};display:flex;align-items:center;justify-content:center;flex:none">{{ n.ic }}</span><div style="display:flex;flex-direction:column;gap:3px;flex:1"><span style="font-size:14px;font-weight:600">{{ n.t }}</span><span style="font-size:13px;color:#3A4A63;line-height:1.5">{{ n.d }}</span></div><span style="font-size:12px;color:#6B7A90;white-space:nowrap">{{ n.time }}</span></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- HELP -->
+      <sc-if value="{{ v.help }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Help" style="display:flex;flex-direction:column;gap:20px">
+          <div style="background:#101D32;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;color:#FFFFFF"><span style="font-size:24px;font-weight:600;letter-spacing:-0.02em">How can we help?</span><span style="height:50px;background:#FFFFFF;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:14px;color:#6B7A90;max-width:560px">{{ icSearch }}Search for answers, e.g. pending transfer</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+            <div style="background:#FFFFFF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:4px">
+              <span style="font-size:16px;font-weight:600;margin-bottom:8px">Popular articles</span>
+              <sc-for list="{{ articles }}" as="a" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span>{{ a }}</span><span style="color:#6B7A90;display:flex">{{ icRight }}</span></div></sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <div style="background:#FFFFFF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px">
+                <span style="font-size:16px;font-weight:600">Your tickets</span>
+                <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;background:#F4F7F6;border-radius:12px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Electricity token not received</span><span style="font-size:12px;color:#6B7A90">PTR-8F2K91QX · Opened 14 Nov</span></div><span style="font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#FDF1DC;color:#9A5B00;white-space:nowrap">In progress</span></div>
+              </div>
+              <div style="background:#FFFFFF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px">
+                <span style="font-size:16px;font-weight:600">Contact us</span>
+                <button onClick="{{ openChat }}" style="all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#101D32;color:#FFFFFF" style-hover="background:#1E2D47">{{ icChat }}<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Chat with support</span><span style="font-size:12px;color:#A9B4C4">Fastest for account issues</span></div></button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ goError }}" style="all:unset;cursor:pointer;font-size:12px;font-weight:600;color:#6B7A90;padding:6px 10px;border-radius:999px;background:#F4F7F6">Preview: error page</button><button onClick="{{ goOffline }}" style="all:unset;cursor:pointer;font-size:12px;font-weight:600;color:#6B7A90;padding:6px 10px;border-radius:999px;background:#F4F7F6">Preview: offline page</button></div><div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#F4F7F6">{{ icMail }}<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">support@paytrel.com</span><span style="font-size:12px;color:#6B7A90">We reply by email</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SERVICES HUB -->
+      <sc-if value="{{ v.services }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Services" style="display:flex;flex-direction:column;gap:16px">
+          <sc-for list="{{ svcGroups }}" as="g" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:600;color:#6B7A90">{{ g.t }}</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px"><sc-for list="{{ g.items }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;background:#FFFFFF;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box" style-hover="background:#E3F7EE"><span style="width:44px;height:44px;border-radius:50%;background:#101D32;color:#A7F3D0;display:flex;align-items:center;justify-content:center">{{ x.ic }}</span><span style="font-size:16px;font-weight:600">{{ x.t }}</span><span style="font-size:13px;color:#6B7A90">{{ x.d }}</span></button></sc-for></div></div></sc-for></div>
+      </sc-if>
+      <!-- VIRTUAL CARD -->
+      <sc-if value="{{ v.vcard }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Virtual card" style="display:flex;flex-direction:column;gap:16px">
+          <sc-if value="{{ noCard }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+              <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:22px;font-weight:600;letter-spacing:-0.02em">Create a virtual card</span><span style="font-size:14px;color:#3A4A63;line-height:1.55">Pay for subscriptions and online shopping without sharing your bank card. Freeze or delete it any time.</span><span style="font-size:13px;font-weight:600">Card currency</span><div style="display:flex;gap:4px;background:#F4F7F6;border-radius:999px;padding:4px"><sc-for list="{{ curSeg }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px;border-radius:999px;font-size:13px;font-weight:600;background:{{ x.bg }};color:{{ x.c }}">{{ x.t }}</button></sc-for></div><span style="font-size:13px;font-weight:600">Card network</span><div style="display:flex;gap:4px;background:#F4F7F6;border-radius:999px;padding:4px"><sc-for list="{{ netSeg }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px;border-radius:999px;font-size:13px;font-weight:600;background:{{ x.bg }};color:{{ x.c }}">{{ x.t }}</button></sc-for></div><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Name on card<span style="min-height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400;box-sizing:border-box">ADAEZE OKAFOR</span></label><div style="background:#F4F7F6;border-radius:12px;padding:4px 16px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">Creation fee</span><span style="font-weight:600;text-align:right">{{ cardFee }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:14px"><span style="color:#6B7A90">Monthly fee</span><span style="font-weight:600;text-align:right">₦0.00</span></div></div><span style="font-size:12px;color:#6B7A90;line-height:1.5">Sample fees. Networks, currencies and fees will be confirmed with our card partner before launch.</span><button onClick="{{ reviewCardCreate }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">Create card</button></div>
+              <div style="display:flex;flex-direction:column;gap:16px;align-items:center"><div style="aspect-ratio:1.586;width:100%;max-width:440px;background:{{ newCardBg }};border-radius:20px;padding:24px;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-sizing:border-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;position:relative"><span style="display:flex;align-items:center;gap:7px"><svg viewBox="22 13 56 74" height="22"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg><span style="font-weight:600;font-size:18px;letter-spacing:-0.04em;margin-top:-3px">paytrel</span></span><span style="font-size:12px;font-weight:600;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px">{{ newCardCur }} · Virtual</span></div>
+              <div style="position:absolute;right:0;top:40%;display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span style="width:110px;height:10px;background:rgba(255,255,255,.12);border-radius:5px 0 0 5px"></span><span style="width:160px;height:10px;background:rgba(255,255,255,.12);border-radius:5px 0 0 5px"></span><span style="width:70px;height:10px;background:#A7F3D0;border-radius:5px 0 0 5px"></span></div>
+              <span style="font-size:22px;letter-spacing:0.1em;font-variant-numeric:tabular-nums;position:relative">•••• •••• •••• ••••</span>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;position:relative;gap:10px"><span style="display:flex;flex-direction:column;gap:2px"><span style="color:#C9D1DC;font-size:10px">CARD HOLDER</span>ADAEZE OKAFOR</span><span style="font-weight:700;font-size:17px;font-style:italic">{{ newCardNet }}</span></div>
+              
+            </div><div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px"><sc-for list="{{ cardPerks }}" as="p" hint-placeholder-count="3"><div style="display:flex;gap:12px;align-items:center;font-size:14px;background:#FFFFFF;border-radius:12px;padding:12px 14px"><span style="width:34px;height:34px;border-radius:50%;background:#E3F7EE;color:#0E7A5A;display:flex;align-items:center;justify-content:center;flex:none">{{ p.ic }}</span>{{ p.t }}</div></sc-for></div></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ hasCard }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div style="aspect-ratio:1.586;width:100%;max-width:440px;background:{{ card.bg }};border-radius:20px;padding:24px;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-sizing:border-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;position:relative"><span style="display:flex;align-items:center;gap:7px"><svg viewBox="22 13 56 74" height="22"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg><span style="font-weight:600;font-size:18px;letter-spacing:-0.04em;margin-top:-3px">paytrel</span></span><span style="font-size:12px;font-weight:600;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px">{{ card.cur }} · Virtual</span></div>
+              <div style="position:absolute;right:0;top:40%;display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span style="width:110px;height:10px;background:rgba(255,255,255,.12);border-radius:5px 0 0 5px"></span><span style="width:160px;height:10px;background:rgba(255,255,255,.12);border-radius:5px 0 0 5px"></span><span style="width:70px;height:10px;background:#A7F3D0;border-radius:5px 0 0 5px"></span></div>
+              <span style="font-size:22px;letter-spacing:0.1em;font-variant-numeric:tabular-nums;position:relative">{{ card.num }}</span>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;position:relative;gap:10px"><span style="display:flex;flex-direction:column;gap:2px"><span style="color:#C9D1DC;font-size:10px">CARD HOLDER</span>ADAEZE OKAFOR</span><span style="display:flex;flex-direction:column;gap:2px"><span style="color:#C9D1DC;font-size:10px">EXPIRES</span>{{ card.exp }}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="color:#C9D1DC;font-size:10px">CVV</span>{{ card.cvv }}</span><span style="font-weight:700;font-size:17px;font-style:italic">{{ card.net }}</span></div>
+              <sc-if value="{{ card.frozen }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(10,19,34,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:600">{{ icSnow }}Card frozen</div></sc-if>
+            </div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px"><sc-for list="{{ cardActions }}" as="a" hint-placeholder-count="4"><button onClick="{{ a.go }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;padding:12px 4px;border-radius:12px;background:{{ a.bg }};color:{{ a.c }}">{{ a.ic }}{{ a.t }}</button></sc-for></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column"><span style="font-size:13px;color:#6B7A90">Card balance</span><span style="font-size:30px;font-weight:600;letter-spacing:-0.02em">{{ card.bal }}</span></span><button onClick="{{ fundCard }}" style="all:unset;cursor:pointer;background:#101D32;color:#FFFFFF;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center">{{ icPlus }}Fund card</button></div></div>
+                <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;gap:10px"><span style="font-size:16px;font-weight:600">Card transactions</span><div style="display:flex;flex-direction:column"><sc-for list="{{ cardTx }}" as="t" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0"><span style="width:36px;height:36px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">{{ t.i }}</span><span style="display:flex;flex-direction:column;flex:1"><span style="font-size:14px;font-weight:500">{{ t.n }}</span><span style="font-size:12px;color:#6B7A90">{{ t.d }}</span></span><span style="font-size:14px;font-weight:600">{{ t.a }}</span></div></sc-for></div></div>
+              </div>
+            </div>
+          </sc-if></div>
+      </sc-if>
+      <!-- FLIGHTS -->
+      <sc-if value="{{ v.flights }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Flights" style="display:flex;flex-direction:column;gap:16px"><button onClick="{{ toServices }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;color:#0E7A5A;display:flex;gap:6px;align-items:center">← All services</button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;gap:4px;background:#F4F7F6;border-radius:999px;padding:4px"><sc-for list="{{ flTrip }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px;border-radius:999px;font-size:13px;font-weight:600;background:{{ x.bg }};color:{{ x.c }}">{{ x.t }}</button></sc-for></div><div style="border:1px solid #C9D1DC;border-radius:12px;display:flex;flex-direction:column;position:relative"><div style="padding:12px 14px;border-bottom:1px solid #E6EBF0;display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#6B7A90">From</span><span style="font-size:16px;font-weight:600">{{ fl.from }}</span></div><div style="padding:12px 14px;display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#6B7A90">To</span><span style="font-size:16px;font-weight:600">{{ fl.to }}</span></div><button onClick="{{ swapFl }}" title="Swap" style="all:unset;cursor:pointer;position:absolute;right:14px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:#101D32;color:#A7F3D0;display:flex;align-items:center;justify-content:center">{{ icSwap }}</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Departure<span style="min-height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400;box-sizing:border-box">Fri, 21 Nov</span></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Passengers<span style="min-height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400;box-sizing:border-box">1 adult</span></label></div><span style="font-size:13px;font-weight:600">Cabin</span><div style="display:flex;gap:4px;background:#F4F7F6;border-radius:999px;padding:4px"><sc-for list="{{ flClass }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px;border-radius:999px;font-size:13px;font-weight:600;background:{{ x.bg }};color:{{ x.c }}">{{ x.t }}</button></sc-for></div></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="background:#101D32;color:#FFFFFF;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;font-size:13px"><strong>{{ fl.route }}</strong><span style="color:#C9D1DC">Fri 21 Nov · 1 adult</span></div>
+              <sc-for list="{{ flights }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;background:#FFFFFF;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:1.2fr 2fr auto;gap:16px;align-items:center" style-hover="background:#E3F7EE"><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:14px">{{ x.air }}</strong><span style="font-size:12px;color:#6B7A90">{{ x.dur }} · Direct</span></span><span style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600">{{ x.dep }}<span style="flex:1;height:2px;background:#E6EBF0"></span>{{ x.arr }}</span><span style="font-weight:700;font-size:16px;color:#0E7A5A">{{ x.p }}</span></button></sc-for>
+              <span style="font-size:12px;color:#6B7A90">Sample fares. Airline availability to be confirmed.</span>
+            </div>
+          </div></div>
+      </sc-if>
+      <!-- BUS -->
+      <sc-if value="{{ v.bus }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Bus tickets" style="display:flex;flex-direction:column;gap:16px"><button onClick="{{ toServices }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;color:#0E7A5A;display:flex;gap:6px;align-items:center">← All services</button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:13px;font-weight:600">Route</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px"><sc-for list="{{ busRoutes }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Travel date<span style="min-height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400;box-sizing:border-box">Sat, 22 Nov</span></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Passengers<span style="min-height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400;box-sizing:border-box">1</span></label></div></div>
+              <div style="display:flex;flex-direction:column;gap:10px"><sc-for list="{{ trips }}" as="x" hint-placeholder-count="3"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;background:#FFFFFF;border:{{ x.b }};border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box"><span style="display:flex;justify-content:space-between"><strong style="font-size:15px">{{ x.op }}</strong><span style="font-weight:700;color:#0E7A5A">{{ x.p }}</span></span><span style="display:flex;justify-content:space-between;font-size:13px;color:#3A4A63"><span>{{ x.dep }} · {{ x.park }} · {{ x.dur }}</span><span style="color:{{ x.sc }};font-weight:600">{{ x.seats }}</span></span></button></sc-for></div>
+            </div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:600">Pick your seat</span><span style="font-size:13px;color:#3A4A63">{{ trip.op }} · {{ trip.dep }}</span></div><div style="display:flex;gap:14px;font-size:12px;color:#3A4A63"><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:4px;border:1px solid #C9D1DC"></span>Available</span><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:4px;background:#C9D1DC"></span>Taken</span><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:4px;background:#101D32"></span>Yours</span></div><div style="background:#F4F7F6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:340px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#6B7A90;padding-bottom:8px;border-bottom:1px solid #E6EBF0"><span>Front</span><span style="display:flex;gap:4px;align-items:center">{{ icWheel }}Driver</span></div><div style="display:grid;grid-template-columns:1fr 1fr 24px 1fr 1fr;gap:8px"><sc-for list="{{ seats }}" as="x" hint-placeholder-count="20"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;height:42px;border-radius:8px;background:{{ x.bg }};color:{{ x.c }};border:{{ x.b }};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;box-sizing:border-box;visibility:{{ x.vis }}">{{ x.l }}</button></sc-for></div></div><button onClick="{{ reviewBus }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">{{ seatCta }}</button></div>
+          </div></div>
+      </sc-if>
+      <!-- SOCIAL -->
+      <sc-if value="{{ v.social }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Social boost" style="display:flex;flex-direction:column;gap:16px"><button onClick="{{ toServices }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;color:#0E7A5A;display:flex;gap:6px;align-items:center">← All services</button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:13px;font-weight:600">Platform</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px"><sc-for list="{{ smPlat }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div><span style="font-size:13px;font-weight:600">Service</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px"><sc-for list="{{ smSvc }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div><span style="font-size:13px;font-weight:600">Quantity</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px"><sc-for list="{{ smQty }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Profile or post link<span style="min-height:50px;border:1.5px solid #101D32;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400;box-sizing:border-box">{{ smLink }}</span></label></div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:16px;font-weight:600">Order summary</span><div style="background:#F4F7F6;border-radius:12px;padding:4px 16px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">Platform</span><span style="font-weight:600;text-align:right">{{ smPlatName }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">Rate</span><span style="font-weight:600;text-align:right">{{ smRate }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">Starts</span><span style="font-weight:600;text-align:right">Within 24 hours</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:14px"><span style="color:#6B7A90">Total</span><span style="font-weight:600;text-align:right">{{ smTotal }}</span></div></div><span style="font-size:12px;color:#6B7A90;line-height:1.5">We never ask for your social media password. Delivery speed varies by platform.</span><button onClick="{{ reviewSocial }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">{{ smCta }}</button></div>
+          </div></div>
+      </sc-if>
+      <!-- VIRTUAL NUMBERS -->
+      <sc-if value="{{ v.vnumber }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Virtual numbers" style="display:flex;flex-direction:column;gap:16px"><button onClick="{{ toServices }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;color:#0E7A5A;display:flex;gap:6px;align-items:center">← All services</button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:13px;font-weight:600">Country</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px"><sc-for list="{{ vnCountry }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div><span style="font-size:13px;font-weight:600">Use it for</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px"><sc-for list="{{ vnSvc }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div><div style="background:#F4F7F6;border-radius:12px;padding:4px 16px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">Number type</span><span style="font-weight:600;text-align:right">One-time SMS · 20 min</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:14px"><span style="color:#6B7A90">Price</span><span style="font-weight:600;text-align:right">{{ vnPrice }}</span></div></div><span style="font-size:12px;color:#6B7A90;line-height:1.5">If no SMS arrives within 20 minutes, the full amount is refunded to your wallet.</span><button onClick="{{ reviewVnum }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">{{ vnCta }}</button></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:16px;font-weight:600">Active numbers</span>
+              <sc-for list="{{ vnums }}" as="v" hint-placeholder-count="1"><div style="background:#101D32;color:#FFFFFF;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px"><span style="display:flex;justify-content:space-between;font-size:12px;color:#C9D1DC"><span>{{ v.svc }} · {{ v.country }}</span><span style="color:#A7F3D0">{{ v.left }}</span></span><span style="font-size:24px;font-weight:600;letter-spacing:0.02em">{{ v.num }}</span><span style="background:#1E2D47;border-radius:10px;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between"><span style="color:#C9D1DC">Latest SMS code</span><strong style="letter-spacing:0.1em">{{ v.code }}</strong></span></div></sc-for>
+              <sc-if value="{{ noVnums }}" hint-placeholder-val="{{ true }}"><div style="background:#FFFFFF;border-radius:16px;padding:20px;font-size:14px;color:#6B7A90">No active numbers. Numbers you buy appear here with incoming codes.</div></sc-if>
+            </div>
+          </div></div>
+      </sc-if>
+      <!-- GIFT CARDS -->
+      <sc-if value="{{ v.giftcards }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Gift cards" style="display:flex;flex-direction:column;gap:16px"><button onClick="{{ toServices }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;color:#0E7A5A;display:flex;gap:6px;align-items:center">← All services</button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:13px;font-weight:600">Brand</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px"><sc-for list="{{ gcBrand }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div><span style="font-size:13px;font-weight:600">Card value</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px"><sc-for list="{{ gcAmt }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div></div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:16px;font-weight:600">Summary</span><div style="background:#F4F7F6;border-radius:12px;padding:4px 16px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">Card</span><span style="font-weight:600;text-align:right">{{ gcName }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">You pay</span><span style="font-weight:600;text-align:right">{{ gcNaira }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:14px"><span style="color:#6B7A90">Delivery</span><span style="font-weight:600;text-align:right">Code in your receipts</span></div></div><span style="font-size:12px;color:#6B7A90;line-height:1.5">Sample exchange rate for this concept. The live price is shown before you confirm.</span><button onClick="{{ reviewGift }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">{{ gcCta }}</button></div>
+          </div></div>
+      </sc-if>
+      <!-- EXAM PINS -->
+      <sc-if value="{{ v.exams }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Exam PINs" style="display:flex;flex-direction:column;gap:16px"><button onClick="{{ toServices }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;color:#0E7A5A;display:flex;gap:6px;align-items:center">← All services</button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start">
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:13px;font-weight:600">Exam body</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px"><sc-for list="{{ exList }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.go }}" style="all:unset;cursor:pointer;min-height:48px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:{{ x.bg }};color:{{ x.c }};display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;font-weight:600">{{ x.t }}<span style="font-size:12px;font-weight:500;opacity:.75">{{ x.sub }}</span></button></sc-for></div><div style="display:flex;justify-content:space-between;align-items:center;background:#F4F7F6;border-radius:12px;padding:12px 14px"><span style="font-size:14px;font-weight:600">Quantity</span><span style="display:flex;align-items:center;gap:14px"><button onClick="{{ exMinus }}" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600">−</button><strong style="font-size:18px;min-width:20px;text-align:center">{{ exQ }}</strong><button onClick="{{ exPlus }}" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#101D32;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600">+</button></span></div><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Send PINs to<span style="min-height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400;box-sizing:border-box">adaeze@example.com</span></label></div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;"><span style="font-size:16px;font-weight:600">Summary</span><div style="background:#F4F7F6;border-radius:12px;padding:4px 16px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">Exam</span><span style="font-weight:600;text-align:right">{{ exName }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#6B7A90">Quantity</span><span style="font-weight:600;text-align:right">{{ exQ }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:14px"><span style="color:#6B7A90">Total</span><span style="font-weight:600;text-align:right">{{ exTotal }}</span></div></div><button onClick="{{ reviewExam }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">{{ exCta }}</button></div>
+          </div></div>
+      </sc-if>
+      <!-- ERROR -->
+      <sc-if value="{{ v.errorPage }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Error page" style="background:#FFFFFF;border-radius:20px;padding:clamp(32px,6vw,72px);display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:720px">
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="height:18px;width:130px;background:#101D32;border-radius:0 9px 9px 0"></span><span style="height:18px;width:180px;background:#101D32;border-radius:0 9px 9px 0"></span><span style="height:18px;width:70px;background:#C0362C;border-radius:0 9px 9px 0"></span></div>
+          <span style="font-size:32px;font-weight:600;letter-spacing:-0.03em;margin-top:10px">Something went wrong</span>
+          <span style="font-size:16px;color:#3A4A63;line-height:1.55;max-width:480px">We couldn't load this page. Your money is safe and no payment was made.</span>
+          <span style="font-size:12px;color:#6B7A90;background:#F4F7F6;border-radius:999px;padding:6px 12px;font-family:ui-monospace,monospace">Error 502 · ERR-4F7K2Q</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button onClick="{{ goOverview }}" style="all:unset;cursor:pointer;background:#101D32;color:#FFFFFF;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px">Try again</button><button onClick="{{ goHelp }}" style="all:unset;cursor:pointer;background:#F4F7F6;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px">Contact support</button></div>
+        </div>
+      </sc-if>
+      <!-- OFFLINE -->
+      <sc-if value="{{ v.offline }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Offline page" style="background:#FFFFFF;border-radius:20px;padding:clamp(32px,6vw,72px);display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:720px">
+          <span style="width:72px;height:72px;border-radius:50%;background:#F4F7F6;color:#6B7A90;display:flex;align-items:center;justify-content:center">{{ icWifiOff }}</span>
+          <span style="font-size:32px;font-weight:600;letter-spacing:-0.03em">You're offline</span>
+          <span style="font-size:16px;color:#3A4A63;line-height:1.55;max-width:480px">Check your internet connection. Your balance and receipts are saved and will refresh when you're back.</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button onClick="{{ retryOffline }}" style="all:unset;cursor:pointer;background:#101D32;color:#FFFFFF;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px">{{ offlineCta }}</button><button onClick="{{ ussdHint }}" style="all:unset;cursor:pointer;background:#F4F7F6;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px">Fund with USSD instead</button></div>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:50;background:rgba(10,19,34,.62);display:flex;align-items:center;justify-content:{{ modalJustify }};padding:{{ modalPad }};box-sizing:border-box">
+    <div onClick="{{ closeModal }}" style="position:absolute;inset:0"></div>
+
+    <sc-if value="{{ m.confirm }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Modal Confirm" style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:440px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ cf.title }}</span><button onClick="{{ closeModal }}" title="Close" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center">{{ icX }}</button></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 4px"><span style="font-size:13px;color:#6B7A90">{{ cf.label }}</span><span style="font-size:38px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ cf.amount }}</span></div>
+        <div style="background:#F4F7F6;border-radius:12px;padding:6px 16px;display:flex;flex-direction:column">
+          <sc-for list="{{ cf.rows }}" as="r" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#3A4A63">{{ r.k }}</span><span style="font-weight:500;text-align:right">{{ r.v }}</span></div></sc-for>
+          <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:15px;font-weight:600"><span>Total</span><span style="font-variant-numeric:tabular-nums">{{ cf.total }}</span></div>
+        </div>
+        <span style="font-size:12px;color:#6B7A90;line-height:1.5">Check the details. Payments can't be reversed once completed.</span>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px"><button onClick="{{ closeModal }}" style="all:unset;cursor:pointer;height:52px;background:#F4F7F6;color:#101D32;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box">Edit</button><button onClick="{{ toPin }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box" style-hover="background:#1E2D47">Confirm</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.pin }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Modal PIN" style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:380px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:20px;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <div style="width:100%"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ pinTitle }}</span><button onClick="{{ closeModal }}" title="Close" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center">{{ icX }}</button></div></div>
+        <span style="font-size:14px;color:#3A4A63;text-align:center">{{ pinSub }}</span>
+        <div style="display:flex;gap:14px;justify-content:center;flex:none"><sc-for list="{{ pinDots }}" as="d" hint-placeholder-count="4"><span style="width:16px;height:16px;border-radius:50%;border:2px solid #101D32;background:{{ d.f }};box-sizing:border-box"></span></sc-for></div>
+        <span style="font-size:13px;color:#C0362C;min-height:18px">{{ pinErr }}</span>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:300px;flex:none"><sc-for list="{{ keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.go }}" style="all:unset;cursor:pointer;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;background:#F4F7F6;color:#101D32">{{ k.l }}</button></sc-for></div>
+        <button onClick="{{ forgotPin }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#0E7A5A">Forgot PIN?</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.processing }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:360px;padding:36px 24px;display:flex;flex-direction:column;align-items:center;gap:18px">
+        <div style="display:flex;flex-direction:column;gap:6px;width:140px">{{ loaderBands }}</div>
+        <span style="font-size:16px;font-weight:600">Processing payment…</span><span style="font-size:13px;color:#6B7A90">Please don't close this window.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.success }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Modal Success" style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:440px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <div style="padding:28px 24px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;border-bottom:2px dashed #E6EBF0">
+          <span style="width:60px;height:60px;border-radius:50%;background:#E3F7EE;color:#0E7A5A;display:flex;align-items:center;justify-content:center">{{ icCheckLg }}</span>
+          <span style="font-size:14px;color:#0E7A5A;font-weight:600">{{ sx.status }}</span>
+          <span style="font-size:34px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ sx.amount }}</span>
+          <span style="font-size:14px;color:#3A4A63;text-align:center">{{ sx.line }}</span>
+        </div>
+        <div style="padding:16px 24px;display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ sx.hasToken }}" hint-placeholder-val="{{ false }}"><div style="background:#F4F7F6;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#6B7A90;font-weight:600">TOKEN</span><span style="font-size:18px;font-weight:600;letter-spacing:0.04em;font-variant-numeric:tabular-nums">4419 2087 5530 1298 6614</span></div></sc-if>
+          <sc-for list="{{ sx.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:12px;font-size:13px"><span style="color:#6B7A90">{{ r.k }}</span><span style="font-weight:500;text-align:right">{{ r.v }}</span></div></sc-for>
+        </div>
+        <div style="padding:6px 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onClick="{{ shareReceipt }}" style="all:unset;cursor:pointer;height:52px;background:#F4F7F6;color:#101D32;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box">Share receipt</button><button onClick="{{ doneSuccess }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box" style-hover="background:#1E2D47">Done</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.tx }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Modal Receipt" style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:440px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Transaction details</span><button onClick="{{ closeModal }}" title="Close" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center">{{ icX }}</button></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0"><span style="font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:{{ td.sb }};color:{{ td.sc }}">{{ td.s }}</span><span style="font-size:34px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:{{ td.ac }}">{{ td.a }}</span><span style="font-size:14px;color:#3A4A63">{{ td.n }}</span></div>
+        <div style="background:#F4F7F6;border-radius:12px;padding:6px 16px;display:flex;flex-direction:column">
+          <sc-for list="{{ td.rows }}" as="r" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #E6EBF0;font-size:14px"><span style="color:#3A4A63">{{ r.k }}</span><span style="font-weight:500;text-align:right">{{ r.v }}</span></div></sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onClick="{{ shareReceipt }}" style="all:unset;cursor:pointer;height:52px;background:#F4F7F6;color:#101D32;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box">Share</button><button onClick="{{ reportIssue }}" style="all:unset;cursor:pointer;height:52px;background:#F4F7F6;color:#101D32;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box;color:#C0362C">Report an issue</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.add }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Modal Add money" style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:460px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Add money</span><button onClick="{{ closeModal }}" title="Close" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center">{{ icX }}</button></div>
+        <div style="display:flex;gap:4px;background:#F4F7F6;border-radius:999px;padding:4px"><sc-for list="{{ addTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px;border-radius:999px;font-size:13px;font-weight:600;background:{{ t.bg }}">{{ t.t }}</button></sc-for></div>
+        <sc-if value="{{ at.bank }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#101D32;color:#FFFFFF;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#A9B4C4">Transfer to</span><span style="font-size:30px;font-weight:600;letter-spacing:0.02em;font-variant-numeric:tabular-nums">0123 456 789</span><span style="font-size:13px;color:#C9D1DC">Adaeze Okafor · Bank name to be confirmed</span></div>
+          <span style="font-size:13px;color:#3A4A63;line-height:1.5">Send from any Nigerian bank app. Your wallet updates when the transfer arrives — usually within minutes. Free.</span>
+          <button onClick="{{ copyDetails }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box" style-hover="background:#1E2D47">Copy account details</button>
+        </sc-if>
+        <sc-if value="{{ at.card }}" hint-placeholder-val="{{ false }}">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Amount<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400">₦20,000</span></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Card<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400">Visa •••• 4417</span></label>
+          <div style="background:#F4F7F6;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;font-size:14px"><span style="color:#3A4A63">Card fee</span><span style="font-weight:600">Shown before you pay</span></div>
+          <button onClick="{{ cardFund }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box" style-hover="background:#1E2D47">Continue</button>
+        </sc-if>
+        <sc-if value="{{ at.ussd }}" hint-placeholder-val="{{ false }}">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Your bank<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400">Guaranty Trust Bank</span></label>
+          <div style="background:#F4F7F6;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#6B7A90">Dial from the phone linked to your bank</span><span style="font-size:24px;font-weight:600;letter-spacing:0.04em">*737*000*20000#</span><span style="font-size:12px;color:#6B7A90">Code format shown for illustration; final codes to be confirmed.</span></div>
+          <button onClick="{{ closeModal }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box" style-hover="background:#1E2D47">Done</button>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.addBank }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Modal Add bank" style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:440px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ addBankTitle }}</span><button onClick="{{ closeModal }}" title="Close" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center">{{ icX }}</button></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Bank<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400">Zenith Bank</span></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Account number<span style="height:50px;border:1px solid #C9D1DC;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:400">2087 765 431</span><span style="display:flex;align-items:center;gap:6px;background:#E3F7EE;color:#0A5E45;border-radius:8px;padding:9px 12px;font-size:13px">{{ icCheck }}{{ addBankName }}</span></label>
+        <span style="font-size:12px;color:#6B7A90;line-height:1.5">{{ addBankNote }}</span>
+        <button onClick="{{ saveBank }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box" style-hover="background:#1E2D47">Save</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.dialog }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Modal Dialog" style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:400px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <span style="width:48px;height:48px;border-radius:50%;background:{{ dg.ib }};color:{{ dg.ic2 }};display:flex;align-items:center;justify-content:center">{{ dg.ic }}</span>
+        <span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">{{ dg.title }}</span>
+        <span style="font-size:14px;color:#3A4A63;line-height:1.55">{{ dg.body }}</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><button onClick="{{ closeModal }}" style="all:unset;cursor:pointer;height:52px;background:#F4F7F6;color:#101D32;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box">Cancel</button><button onClick="{{ dg.go }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box;background:{{ dg.bb }}">{{ dg.cta }}</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.notifs }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Drawer Notifications" style="position:relative;background:#FFFFFF;width:100%;max-width:400px;height:100%;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <div style="padding:20px 20px 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Notifications</span><button onClick="{{ closeModal }}" title="Close" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#F4F7F6;display:flex;align-items:center;justify-content:center">{{ icX }}</button></div></div>
+        <div style="flex:1;overflow:auto">
+          <sc-for list="{{ notifsShort }}" as="n" hint-placeholder-count="5"><div style="display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid #E6EBF0;background:{{ n.bg }}"><span style="width:36px;height:36px;border-radius:50%;background:{{ n.ib }};color:{{ n.ic2 }};display:flex;align-items:center;justify-content:center;flex:none">{{ n.ic }}</span><div style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:13px;font-weight:600">{{ n.t }}</span><span style="font-size:12px;color:#3A4A63;line-height:1.45">{{ n.d }}</span><span style="font-size:11px;color:#6B7A90">{{ n.time }}</span></div></div></sc-for>
+        </div>
+        <div style="padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #E6EBF0"><button onClick="{{ markRead }}" style="all:unset;cursor:pointer;height:52px;background:#F4F7F6;color:#101D32;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box;height:44px;font-size:13px">Mark all read</button><button onClick="{{ seeAllNotifs }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box;height:44px;font-size:13px">See all</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ m.chat }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Modal Chat" style="position:relative;background:#FFFFFF;border-radius:20px;width:100%;max-width:420px;height:min(600px,90vh);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 32px rgba(16,29,50,.14)">
+        <div style="padding:18px 20px;background:#101D32;color:#FFFFFF;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column"><span style="font-weight:600">Paytrel support</span><span style="font-size:12px;color:#A7F3D0">Usually replies in a few minutes</span></div><button onClick="{{ closeModal }}" style="all:unset;cursor:pointer;display:flex;color:#FFFFFF">{{ icX }}</button></div>
+        <div style="flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;background:#F4F7F6;overflow:auto">
+          <span style="align-self:flex-start;max-width:80%;background:#FFFFFF;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:14px;line-height:1.5">Hi Adaeze 👋 How can we help today?</span>
+          <span style="align-self:flex-end;max-width:80%;background:#101D32;color:#FFFFFF;border-radius:16px 4px 16px 16px;padding:10px 14px;font-size:14px;line-height:1.5">My electricity token didn't arrive. Ref PTR-8F2K91QX</span>
+          <span style="align-self:flex-start;max-width:80%;background:#FFFFFF;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:14px;line-height:1.5">Thanks — I can see the payment. We've asked Ikeja Electric to resend the token and will update you here.</span>
+        </div>
+        <div style="padding:12px;display:flex;gap:8px;border-top:1px solid #E6EBF0"><span style="flex:1;height:44px;border-radius:999px;background:#F4F7F6;display:flex;align-items:center;padding:0 16px;font-size:14px;color:#6B7A90">Type a message</span><span style="width:44px;height:44px;border-radius:50%;background:#101D32;color:#A7F3D0;display:flex;align-items:center;justify-content:center">{{ icSend }}</span></div>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Lock screen" style="position:fixed;inset:0;z-index:60;background:#101D32;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;padding:24px;overflow:auto;box-sizing:border-box">
+    <div style="position:absolute;left:0;top:48px;display:flex;flex-direction:column;gap:10px"><span style="width:160px;height:26px;background:#1E2D47;border-radius:0 13px 13px 0"></span><span style="width:220px;height:26px;background:#1E2D47;border-radius:0 13px 13px 0"></span><span style="width:110px;height:26px;background:#A7F3D0;border-radius:0 13px 13px 0"></span></div>
+    <span style="flex:none;width:72px;height:72px;border-radius:50%;background:#A7F3D0;color:#101D32;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:24px">AO</span>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Welcome back, Adaeze</span><span style="font-size:14px;color:#A9B4C4">Your session was locked. Enter your PIN to continue.</span></div>
+    <div style="display:flex;gap:14px;justify-content:center;flex:none"><sc-for list="{{ pinDots }}" as="d" hint-placeholder-count="4"><span style="width:16px;height:16px;border-radius:50%;border:2px solid #A7F3D0;background:{{ d.f2 }};box-sizing:border-box"></span></sc-for></div>
+    <span style="font-size:13px;color:#F29A90;min-height:18px">{{ pinErr }}</span>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:300px;flex:none"><sc-for list="{{ keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.go }}" style="all:unset;cursor:pointer;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;background:#1E2D47;color:#FFFFFF">{{ k.l }}</button></sc-for></div>
+    <div style="display:flex;gap:24px;font-size:14px;font-weight:600"><button onClick="{{ forgotPin }}" style="all:unset;cursor:pointer;color:#A7F3D0">Forgot PIN?</button><button onClick="{{ doLogout }}" style="all:unset;cursor:pointer;color:#C9D1DC">Not you? Log out</button></div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:70;background:#101D32;color:#FFFFFF;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;display:flex;gap:10px;align-items:center;box-shadow:0 8px 32px rgba(16,29,50,.24)"><span style="color:#A7F3D0;display:flex">{{ icCheck }}</span>{{ toast }}</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ notAuthed }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Auth" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));min-height:100vh">
+    <div style="background:#101D32;color:#FFFFFF;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;overflow:hidden">
+      <a href="Paytrel Website.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;position:relative"><svg viewBox="22 13 56 74" height="30"><path d="M22 13H52A26 26 0 0 1 76.39 30H22Z" fill="#FFFFFF"></path><path d="M22 36H77.83A26 26 0 0 1 73.91 53H22Z" fill="#FFFFFF"></path><path d="M22 59H68.61A26 26 0 0 1 52 65H44V87H22Z" fill="#A7F3D0"></path></svg><span style="font-weight:600;font-size:26px;letter-spacing:-0.05em;color:#FFFFFF;margin-top:-4px">paytrel</span></a>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-left:calc(-1 * clamp(28px,4vw,56px))">
+        <div style="height:60px;width:72%;background:#FFFFFF;border-radius:0 30px 30px 0;display:flex;align-items:center;padding:0 clamp(28px,4vw,56px);color:#101D32;font-size:15px;font-weight:600;box-sizing:border-box">Pay it.</div>
+        <div style="height:60px;width:86%;background:#1E2D47;border-radius:0 30px 30px 0;display:flex;align-items:center;padding:0 clamp(28px,4vw,56px);font-size:15px;font-weight:600;box-sizing:border-box">Plan it.</div>
+        <div style="height:60px;width:58%;background:#A7F3D0;border-radius:0 30px 30px 0;display:flex;align-items:center;padding:0 clamp(28px,4vw,56px);color:#101D32;font-size:15px;font-weight:600;box-sizing:border-box">Keep it.</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#C9D1DC;max-width:400px">{{ icLock }}<span>Paytrel will never call, text or email you to ask for your password, PIN or one-time code.</span></div>
+    </div>
+
+    <div style="background:#F4F7F6;padding:clamp(28px,5vw,72px);display:flex;align-items:center;justify-content:center">
+      <div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:22px">
+
+        <sc-if value="{{ a.login }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-family:Sora;margin:0;font-size:32px;font-weight:600;letter-spacing:-0.03em">Welcome back</h1><p style="margin:0;font-size:15px;color:#3A4A63">Log in to your Paytrel account.</p></div>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Phone number or email<input value="0803 555 0142" readOnly="{{ true }}" style="height:52px;border:1.5px solid #101D32;border-radius:8px;padding:0 14px;font:inherit;font-size:15px;font-weight:400;color:#101D32;background:#FFFFFF;outline:none"></input></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600"><span style="display:flex;justify-content:space-between">Password<button onClick="{{ toForgot }}" style="all:unset;cursor:pointer;color:#0E7A5A;font-weight:600">Forgot password?</button></span><span style="height:52px;border:1px solid #C9D1DC;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;background:#FFFFFF;display:flex;align-items:center;justify-content:space-between">••••••••••<span style="color:#6B7A90;display:flex">{{ icEye }}</span></span></label>
+          <button onClick="{{ toApp }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">Log in</button>
+          <span style="font-size:14px;text-align:center;color:#3A4A63">New to Paytrel? <button onClick="{{ toRegister }}" style="all:unset;cursor:pointer;color:#0E7A5A;font-weight:600">Create an account</button></span>
+        </sc-if>
+
+        <sc-if value="{{ a.register }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:6px"><span style="flex:1;height:6px;background:#101D32;border-radius:0 3px 3px 0"></span><span style="flex:1;height:6px;background:#C9D1DC;border-radius:0 3px 3px 0"></span><span style="flex:1;height:6px;background:#C9D1DC;border-radius:0 3px 3px 0"></span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-family:Sora;margin:0;font-size:32px;font-weight:600;letter-spacing:-0.03em">Create your account</h1><p style="margin:0;font-size:15px;color:#3A4A63">Use the phone number linked to your BVN.</p></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">First name<span style="height:52px;border:1px solid #C9D1DC;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;background:#FFFFFF;display:flex;align-items:center">Adaeze</span></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Last name<span style="height:52px;border:1px solid #C9D1DC;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;background:#FFFFFF;display:flex;align-items:center">Okafor</span></label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Phone number<span style="height:52px;border:1.5px solid #101D32;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;background:#FFFFFF;display:flex;align-items:center;gap:10px"><strong>+234</strong><span style="width:1px;height:22px;background:#C9D1DC"></span>803 555 0142</span></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Email<span style="height:52px;border:1px solid #C9D1DC;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;background:#FFFFFF;display:flex;align-items:center;color:#6B7A90">you@example.com</span></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Create a password<span style="height:52px;border:1px solid #C9D1DC;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;background:#FFFFFF;display:flex;align-items:center">••••••••••</span><span style="font-size:12px;color:#0E7A5A">8+ characters, with a number ✓</span></label>
+          <span style="font-size:12px;color:#3A4A63;line-height:1.5">By continuing you agree to the <a href="Paytrel Website.dc.html">Terms of Use</a> and <a href="Paytrel Website.dc.html">Privacy Policy</a>.</span>
+          <button onClick="{{ toOtp }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">Continue</button>
+          <span style="font-size:14px;text-align:center;color:#3A4A63">Have an account? <button onClick="{{ toLogin }}" style="all:unset;cursor:pointer;color:#0E7A5A;font-weight:600">Log in</button></span>
+        </sc-if>
+
+        <sc-if value="{{ a.otp }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ otpBack }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600">{{ icBack }}Back</button>
+          <div style="display:flex;gap:6px"><span style="flex:1;height:6px;background:#101D32;border-radius:0 3px 3px 0"></span><span style="flex:1;height:6px;background:#101D32;border-radius:0 3px 3px 0"></span><span style="flex:1;height:6px;background:{{ otpBar3 }};border-radius:0 3px 3px 0"></span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-family:Sora;margin:0;font-size:32px;font-weight:600;letter-spacing:-0.03em">Enter the 6-digit code</h1><p style="margin:0;font-size:15px;color:#3A4A63">Sent by SMS to +234 803 555 0142.</p></div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">
+            <sc-for list="{{ otpBoxes }}" as="o" hint-placeholder-count="6"><input maxLength="1" inputMode="numeric" defaultValue="{{ o.v }}" style="height:60px;width:100%;box-sizing:border-box;text-align:center;border:{{ o.b }};border-radius:8px;font:inherit;font-size:24px;font-weight:600;color:#101D32;background:#FFFFFF;outline-color:#0E7A5A"></input></sc-for>
+          </div>
+          <span style="font-size:14px;color:#3A4A63">Didn't get it? Resend in <strong style="color:#101D32">0:42</strong></span>
+          <button onClick="{{ otpNext }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">Verify</button>
+        </sc-if>
+
+        <sc-if value="{{ a.pin }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:6px"><span style="flex:1;height:6px;background:#101D32;border-radius:0 3px 3px 0"></span><span style="flex:1;height:6px;background:#101D32;border-radius:0 3px 3px 0"></span><span style="flex:1;height:6px;background:#101D32;border-radius:0 3px 3px 0"></span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-family:Sora;margin:0;font-size:32px;font-weight:600;letter-spacing:-0.03em">Create your transaction PIN</h1><p style="margin:0;font-size:15px;color:#3A4A63">You'll use these 4 digits to confirm every payment.</p></div>
+          <div style="display:flex;gap:14px">
+            <span style="width:56px;height:56px;border-radius:12px;background:#FFFFFF;border:1px solid #C9D1DC;display:flex;align-items:center;justify-content:center"><span style="width:14px;height:14px;border-radius:50%;background:#101D32"></span></span>
+            <span style="width:56px;height:56px;border-radius:12px;background:#FFFFFF;border:1px solid #C9D1DC;display:flex;align-items:center;justify-content:center"><span style="width:14px;height:14px;border-radius:50%;background:#101D32"></span></span>
+            <span style="width:56px;height:56px;border-radius:12px;background:#FFFFFF;border:2px solid #101D32"></span>
+            <span style="width:56px;height:56px;border-radius:12px;background:#FFFFFF;border:1px solid #C9D1DC"></span>
+          </div>
+          <div style="background:#E3F7EE;border-radius:12px;padding:14px;display:flex;gap:10px;font-size:13px;line-height:1.45;color:#0A5E45">{{ icLock }}<span>Avoid birthdays and repeated digits like 1111 or 1234.</span></div>
+          <button onClick="{{ toApp }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">Finish setup</button>
+        </sc-if>
+
+        <sc-if value="{{ a.forgot }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ toLogin }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600">{{ icBack }}Back to log in</button>
+          <div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-family:Sora;margin:0;font-size:32px;font-weight:600;letter-spacing:-0.03em">Reset your password</h1><p style="margin:0;font-size:15px;color:#3A4A63">We'll send a code to the phone number on your account.</p></div>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Phone number<span style="height:52px;border:1.5px solid #101D32;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;background:#FFFFFF;display:flex;align-items:center;gap:10px"><strong>+234</strong><span style="width:1px;height:22px;background:#C9D1DC"></span>803 555 0142</span></label>
+          <button onClick="{{ toReset }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">Send code</button>
+        </sc-if>
+
+        <sc-if value="{{ a.reset }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ toForgot }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600">{{ icBack }}Back</button>
+          <div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-family:Sora;margin:0;font-size:32px;font-weight:600;letter-spacing:-0.03em">Choose a new password</h1><p style="margin:0;font-size:15px;color:#3A4A63">Enter the code we sent to +234 803 *** 0142.</p></div>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Code<span style="height:52px;border:1px solid #C9D1DC;border-radius:8px;padding:0 14px;font-size:17px;font-weight:600;letter-spacing:0.3em;background:#FFFFFF;display:flex;align-items:center">482 916</span></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">New password<span style="height:52px;border:1.5px solid #101D32;border-radius:8px;padding:0 14px;font-size:15px;font-weight:400;background:#FFFFFF;display:flex;align-items:center">••••••••••</span><span style="font-size:12px;color:#0E7A5A">8+ characters, with a number ✓</span></label>
+          <button onClick="{{ toLogin }}" style="all:unset;cursor:pointer;height:52px;background:#101D32;color:#FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px" style-hover="background:#1E2D47">Reset password</button>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { v: (() => { try { return localStorage.getItem('paytrel-app-view') || 'overview'; } catch (e) { return 'overview'; } })(), f: 'All', bill: 'electricity', set: 'personal', L: !!window.lucide, modal: null, mctx: {}, pin: '', pinErr: '', locked: false, addTab: 'bank', toast: '', read: false, waitlist: false, removed: [], cardMade: false, cardCur: 0, cardNet: 0, cardReveal: false, cardFrozen: false, cardBal: 0, flTrip: 0, flClass: 0, flSwap: false, busRoute: 0, trip: 0, seat: null, smP: 0, smS: 0, smQ: 1, vnC: 0, vnS: 0, vnums: [], exE: 0, exQ: 1, gcB: 0, gcA: 1, offTry: 0, step: 'login', flow: 'register', authed: (() => { try { return localStorage.getItem('paytrel-app-authed') === '1'; } catch (e) { return false; } })() };
+  componentDidMount() {
+    if (!this.state.L) { const t = () => window.lucide ? this.setState({ L: true }) : setTimeout(t, 120); t(); }
+    this._last = Date.now();
+    this._act = () => { this._last = Date.now(); };
+    this._key = (e) => { if (e.key === 'Escape' && this.state.modal) this.close(); if (this.state.modal === 'pin' || this.state.locked) { if (/^[0-9]$/.test(e.key)) this.press(e.key); if (e.key === 'Backspace') this.press('del'); } };
+    ['mousemove', 'keydown', 'click'].forEach(ev => window.addEventListener(ev, this._act));
+    window.addEventListener('keydown', this._key);
+    this._iv = setInterval(() => { if (this.state.authed && !this.state.locked && Date.now() - this._last > 5 * 60 * 1000) this.setState({ locked: true, modal: null, pin: '' }); }, 15000);
+  }
+  componentWillUnmount() { ['mousemove', 'keydown', 'click'].forEach(ev => window.removeEventListener(ev, this._act)); window.removeEventListener('keydown', this._key); clearInterval(this._iv); clearTimeout(this._tt); }
+  open(modal, mctx) { this.setState({ modal, mctx: mctx || {}, pin: '', pinErr: '' }); }
+  close() { this.setState({ modal: null, pin: '', pinErr: '' }); }
+  showToast(toast) { this.setState({ toast }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  press(k) {
+    if (k === '') return;
+    if (k === 'del') return this.setState(st => ({ pin: st.pin.slice(0, -1), pinErr: '' }));
+    if (this.state.pin.length >= 4) return;
+    const pin = this.state.pin + k;
+    this.setState({ pin, pinErr: '' });
+    if (pin.length === 4) setTimeout(() => this.pinDone(pin), 250);
+  }
+  pinDone(pin) {
+    if (pin === '0000') return this.setState({ pin: '', pinErr: 'Incorrect PIN. 2 attempts left.' });
+    if (this.state.locked) return this.setState({ locked: false, pin: '' });
+    if (this.state.mctx.kind === 'change') { this.close(); return this.showToast('Transaction PIN updated'); }
+    this.setState({ modal: 'processing', pin: '' });
+    const after = this.state.mctx.pay && this.state.mctx.pay.after;
+    setTimeout(() => { this.setState({ modal: 'success' }); if (after) after(); }, 1300);
+  }
+  rowAct(k, v) {
+    if (v === 'Freeze') return () => this.open('dialog', { kind: 'freeze' });
+    if (k === 'Transaction PIN') return () => this.open('pin', { kind: 'change' });
+    if (v === 'Start') return () => this.showToast('Tier 3 verification started — continue in the mobile app');
+    return () => this.showToast(k + ' updated');
+  }
+  extra(ic, B, billKey) {
+    const st = this.state, M = st.modal, c = st.mctx, N = '#101D32', G = '#0E7A5A';
+    const m = {}; ['confirm', 'pin', 'processing', 'success', 'tx', 'add', 'addBank', 'dialog', 'notifs', 'chat'].forEach(k => m[k] = M === k);
+    const amt = { airtime: '₦1,000.00', data: '₦3,500.00', electricity: '₦10,000.00', cable: '₦19,000.00' }, fee = { airtime: '₦0.00', data: '₦0.00', electricity: '₦100.00', cable: '₦100.00' };
+    const tot = { airtime: '₦1,000.00', data: '₦3,500.00', electricity: '₦10,100.00', cable: '₦19,100.00' };
+    let cf, sx;
+    const nf = (n) => this.naira(n);
+    if (c.pay) {
+      const p = c.pay;
+      cf = { title: p.title, label: p.label, amount: nf(p.amount), rows: p.rows, total: nf(p.total) };
+      sx = { status: p.status, amount: nf(p.amount), line: p.line, hasToken: false, rows: [{ k: 'Reference', v: p.ref }, { k: 'Date', v: '15 Nov 2026, 10:24' }] };
+    } else if (c.kind === 'bill') {
+      cf = { title: 'Confirm payment', label: B.title, amount: amt[billKey], rows: B.fields.map(([k, v]) => ({ k, v })).concat([{ k: 'Fee', v: fee[billKey] }]), total: tot[billKey] };
+      sx = { status: 'Payment successful', amount: amt[billKey], line: B.fields[0][1] + ' · ' + B.fields[1][1], hasToken: billKey === 'electricity', rows: [{ k: 'Reference', v: 'PTR-' + billKey.slice(0, 2).toUpperCase() + '8K21QX' }, { k: 'Date', v: '15 Nov 2026, 10:24' }, { k: 'Fee', v: fee[billKey] }] };
+    } else if (c.kind === 'card') {
+      cf = { title: 'Confirm card funding', label: 'You are adding', amount: '₦20,000.00', rows: [{ k: 'Card', v: 'Visa •••• 4417' }, { k: 'To', v: 'Paytrel wallet' }, { k: 'Fee', v: '₦0.00 (sample)' }], total: '₦20,000.00' };
+      sx = { status: 'Money added', amount: '₦20,000.00', line: 'Added to your wallet from Visa •••• 4417', hasToken: false, rows: [{ k: 'Reference', v: 'PTR-CD5T20WA' }, { k: 'Date', v: '15 Nov 2026, 10:24' }] };
+    } else {
+      cf = { title: 'Confirm transfer', label: 'You are sending', amount: '₦45,000.00', rows: [{ k: 'To', v: 'Chinedu Emeka Nwosu' }, { k: 'Bank', v: 'Guaranty Trust Bank · 0234567891' }, { k: 'Note', v: 'November rent share' }, { k: 'Fee', v: '₦10.00' }], total: '₦45,010.00' };
+      sx = { status: 'Transfer sent', amount: '₦45,000.00', line: 'To Chinedu Emeka Nwosu · Guaranty Trust Bank', hasToken: false, rows: [{ k: 'Reference', v: 'PTR-7Q1M04LA' }, { k: 'Date', v: '15 Nov 2026, 10:24' }, { k: 'Fee', v: '₦10.00' }] };
+    }
+    const td = c.n ? { n: c.n, a: c.a, ac: c.ac, s: c.s, sb: c.sb, sc: c.sc, rows: [{ k: 'Category', v: c.cat }, { k: 'Date', v: c.d + ' 2026' }, { k: 'Reference', v: c.ref }, { k: 'Fee', v: c.cat === 'Transfer out' || c.cat === 'Withdrawal' ? '₦10.00' : '₦0.00' }] } : { rows: [] };
+    const dgDef = {
+      freeze: ['snowflake', '#FBE7E5', '#C0362C', 'Freeze your account?', 'All outgoing payments stop until you unfreeze. Money sent to you will still arrive.', 'Freeze', '#C0362C', () => { this.close(); this.showToast('Account frozen. Outgoing payments paused.'); }],
+      logout: ['log-out', '#F4F7F6', N, 'Log out of Paytrel?', 'You\u2019ll need your password to log back in.', 'Log out', N, () => { this.setState({ modal: null, locked: false }); this.setAuth(false, 'login'); }],
+      remove: ['trash-2', '#FBE7E5', '#C0362C', 'Remove ' + (c.name || '') + '?', 'They\u2019ll be removed from your saved beneficiaries. You can add them again any time.', 'Remove', '#C0362C', () => { this.setState(s2 => ({ removed: s2.removed.concat([c.name]), modal: null })); this.showToast('Beneficiary removed'); }],
+      report: ['flag', '#FDF1DC', '#9A5B00', 'Report a problem?', 'We\u2019ll open a support ticket with this transaction\u2019s reference attached and reply in Help.', 'Open ticket', N, () => { this.close(); this.showToast('Ticket opened. We\u2019ll update you in Help.'); }],
+      forgot: ['key-round', '#E3F7EE', G, 'Reset your PIN', 'We\u2019ll send a code to +234 803 *** 0142 to confirm it\u2019s you, then you can choose a new PIN.', 'Send code', N, () => { this.close(); this.showToast('Code sent to +234 803 *** 0142'); }]
+    };
+    const d = dgDef[c.kind] || dgDef.logout;
+    const tones = { ok: ['#E3F7EE', G], warn: ['#FDF1DC', '#9A5B00'], err: ['#FBE7E5', '#C0362C'], n: ['#F4F7F6', N] };
+    const notifs = [
+      ['arrow-down-left', 'Money received', 'Tunde Bakare sent you ₦25,000.00.', '08:12', 'ok'],
+      ['clock', 'Transfer pending', 'Your ₦45,000.00 transfer to Chinedu Nwosu is taking longer than usual. We\u2019ll update you.', '07:55', 'warn'],
+      ['zap', 'Token ready', 'Your Ikeja Electric token for ₦10,000 is in your receipts.', 'Yesterday', 'ok'],
+      ['rotate-ccw', 'Refund completed', 'Your DStv payment didn\u2019t go through. ₦19,000.00 has been returned to your wallet.', 'Yesterday', 'err'],
+      ['monitor-smartphone', 'New sign-in', 'You signed in on Chrome, Windows. Not you? Freeze your account in Settings.', '12 Nov', 'n'],
+      ['scan-face', 'Tier 2 verified', 'Your daily limit is now ₦500,000.', '10 Nov', 'ok']
+    ].map(([i, t, dd, time, tone], idx) => ({ ic: ic(i, 18), t, d: dd, time, ib: tones[tone][0], ic2: tones[tone][1], bg: !st.read && idx < 3 ? '#F4FBF8' : '#FFFFFF' }));
+    const band = (w, delay, col) => React.createElement('span', { key: delay, style: { display: 'block', height: 12, width: w, background: col, borderRadius: '0 6px 6px 0', transformOrigin: 'left', animation: 'ptband 1.1s ease-in-out ' + delay + 's infinite' } });
+    return {
+      modalOpen: !!M, m, cf, sx, td, locked: st.locked,
+      modalJustify: M === 'notifs' ? 'flex-end' : 'center', modalPad: M === 'notifs' ? '0' : '20px',
+      closeModal: () => this.close(),
+      toPin: () => this.setState({ modal: 'pin', pin: '', pinErr: '' }),
+      reviewTransfer: () => this.open('confirm', { kind: 'transfer' }), reviewBill: () => this.open('confirm', { kind: 'bill' }),
+      cardFund: () => this.open('confirm', { kind: 'card' }),
+      openAdd: () => this.open('add'), openAddBank: () => this.open('addBank', {}), openAddBen: () => this.open('addBank', { ben: true }),
+      openNotifs: () => this.open('notifs'), openChat: () => this.open('chat'),
+      seeAllNotifs: () => { this.close(); this.go('notifications'); },
+      markRead: () => { this.setState({ read: true }); this.showToast('All notifications marked as read'); },
+      lockNow: () => this.setState({ locked: true, modal: null, pin: '', pinErr: '' }),
+      doLogout: () => { this.setState({ locked: false, modal: null }); this.setAuth(false, 'login'); },
+      logout: () => this.open('dialog', { kind: 'logout' }),
+      shareReceipt: () => this.showToast('Receipt image ready to share'),
+      doneSuccess: () => this.close(),
+      reportIssue: () => this.open('dialog', { kind: 'report' }),
+      copyDetails: () => { try { navigator.clipboard.writeText('0123456789'); } catch (e) {} this.showToast('Account details copied'); },
+      saveBank: () => { const ben = c.ben; this.close(); this.showToast(ben ? 'Beneficiary saved' : 'Withdrawal account added'); },
+      joinWaitlist: () => { this.setState({ waitlist: true }); this.showToast('You\u2019re on the virtual cards waitlist'); },
+      waitlistLabel: st.waitlist ? 'You\u2019re on the waitlist ✓' : 'Join the waitlist',
+      forgotPin: () => st.locked ? this.showToast('Code sent to +234 803 *** 0142') : this.open('dialog', { kind: 'forgot' }),
+      pinTitle: c.kind === 'change' ? 'Enter current PIN' : 'Enter your PIN',
+      pinSub: c.kind === 'change' ? 'Confirm it\u2019s you before choosing a new PIN.' : 'Authorise ' + cf.total + '. Demo: any 4 digits except 0000.',
+      pinErr: st.pinErr,
+      pinDots: [0, 1, 2, 3].map(i => ({ f: i < st.pin.length ? N : 'transparent', f2: i < st.pin.length ? '#A7F3D0' : 'transparent' })),
+      keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map(k => ({ l: k === 'del' ? ic('delete', 22) : k, go: () => this.press(k) })),
+      loaderBands: [band(90, 0, N), band(130, 0.15, N), band(70, 0.3, G)],
+      addTabs: [['bank', 'Bank transfer'], ['card', 'Card'], ['ussd', 'USSD']].map(([k, t]) => ({ t, go: () => this.setState({ addTab: k }), bg: st.addTab === k ? '#FFFFFF' : 'transparent' })),
+      at: { bank: st.addTab === 'bank', card: st.addTab === 'card', ussd: st.addTab === 'ussd' },
+      addBankTitle: c.ben ? 'Add beneficiary' : 'Add withdrawal account',
+      addBankName: c.ben ? 'NGOZI ADEBAYO' : 'ADAEZE N. OKAFOR',
+      addBankNote: c.ben ? 'We confirm the account name before saving.' : 'Withdrawal accounts must be in your verified name.',
+      dg: { ic: ic(d[0], 22), ib: d[1], ic2: d[2], title: d[3], body: d[4], cta: d[5], bb: d[6], go: d[7] },
+      notifs, notifsShort: notifs.slice(0, 5), unreadLabel: st.read ? 'You\u2019re all caught up' : '3 unread',
+      articles: ['My transfer is pending — what should I do?', 'How to upgrade to Tier 3', 'My electricity token didn\u2019t arrive', 'How refunds work', 'Changing your transaction PIN'],
+      hasToast: !!st.toast, toast: st.toast,
+      icX: ic('x', 18), icCheckLg: ic('check', 30), icLockSm: ic('lock', 18), icRight: ic('chevron-right', 16), icChat: ic('message-circle', 22), icMail: ic('mail', 22)
+    };
+  }
+  setAuth(authed, step) { this.setState({ authed, step: step || 'login' }); try { localStorage.setItem('paytrel-app-authed', authed ? '1' : '0'); } catch (e) {} window.scrollTo(0, 0); }
+  naira(n) { return '₦' + Number(n).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  pay(p) { this.open('confirm', { kind: 'pay', pay: p }); }
+  svc(ic) {
+    const st = this.state, N = '#101D32', G = '#0E7A5A', nf = (n) => this.naira(n), g = (k) => () => this.go(k);
+    const sel = (on) => ({ bg: on ? N : '#F4F7F6', c: on ? '#FFFFFF' : N });
+    const sg = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', c: on ? N : '#3A4A63' });
+    const ref = () => 'PTR-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+    const CUR = ['NGN', 'USD'], NET = ['VISA', 'Mastercard'], usd = st.cardCur === 1;
+    const fc = (n) => usd ? '$' + (n / 1650).toFixed(2) : nf(n);
+    const FL = [['Air Peace', '07:00', '08:10', 98500], ['Ibom Air', '09:30', '10:40', 112000], ['United Nigeria', '13:15', '14:25', 89000], ['Arik Air', '17:45', '18:55', 105500]];
+    const codes = st.flSwap ? 'ABV → LOS' : 'LOS → ABV';
+    const ROUTES = [['Lagos', 'Enugu'], ['Lagos', 'Abuja'], ['Abuja', 'Kaduna'], ['Lagos', 'Port Harcourt']], rt = ROUTES[st.busRoute];
+    const TR = [['GIG Mobility', '06:30', 'Jibowu', '8h 30m', 24500, 14], ['ABC Transport', '07:00', 'Ojota', '9h', 22000, 4], ['Peace Mass Transit', '08:15', 'Ojota', '9h 15m', 19500, 21]], tr = TR[st.trip];
+    const taken = [2, 3, 7, 8, 12, 15, 16, 19], seats = []; let n = 1;
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { if (c === 2) { seats.push({ l: '', vis: 'hidden', bg: 'transparent', c: N, b: '0', go: () => {} }); continue; } const num = n++, tk = taken.includes(num), me = st.seat === num; seats.push({ l: String(num), vis: 'visible', bg: me ? N : tk ? '#C9D1DC' : '#FFFFFF', c: me || tk ? '#FFFFFF' : N, b: me || tk ? '0' : '1px solid #C9D1DC', go: () => tk ? this.showToast('Seat ' + num + ' is taken') : this.setState({ seat: num }) }); }
+    const PLAT = ['Instagram', 'TikTok', 'X', 'Facebook', 'YouTube'], SVC = ['Followers', 'Likes', 'Comments', 'Views'], RATE = [1200, 500, 1500, 200], QTY = [100, 500, 1000, 5000];
+    const smT = RATE[st.smS] * QTY[st.smQ] / 100, LINKS = ['instagram.com/adaeze.style', 'tiktok.com/@adaeze.style', 'x.com/adaeze_o', 'facebook.com/adaeze.okafor', 'youtube.com/@adaezecooks'];
+    const VC = [['United States', '+1', 1800], ['United Kingdom', '+44', 2500], ['Canada', '+1', 2000], ['Nigeria', '+234', 800]], VS = ['WhatsApp', 'Telegram', 'Google', 'Other'], VM = [1.2, 1, 0.8, 1];
+    const vnP = Math.round(VC[st.vnC][2] * VM[st.vnS] / 50) * 50;
+    const EX = [['WAEC', 'Result checker', 3900], ['NECO', 'Result token', 1300], ['NABTEB', 'Result checker', 1100], ['JAMB', 'UTME e-PIN', 7700]];
+    const GB = ['Amazon', 'Apple', 'Google Play', 'Steam'], GA = [10, 25, 50, 100], gcN = GA[st.gcA] * 1650;
+    return {
+      toServices: g('services'), goOverview: g('overview'), goHelp: g('help'), goError: g('errorPage'), goOffline: g('offline'),
+      icSnow: ic('snowflake', 22), icSwap: ic('arrow-up-down', 18), icWheel: ic('steering-wheel', 14), icWifiOff: ic('wifi-off', 30),
+      svcGroups: [
+        { t: 'TRAVEL', items: [['plane', 'Flights', 'Local & international', 'flights'], ['bus', 'Bus tickets', 'Intercity travel', 'bus']] },
+        { t: 'DIGITAL', items: [['phone', 'Virtual numbers', 'For SMS verification', 'vnumber'], ['heart', 'Social boost', 'Followers, likes, comments, views', 'social'], ['gift', 'Gift cards', 'Amazon, Apple & more', 'giftcards'], ['graduation-cap', 'Exam PINs', 'WAEC, NECO, NABTEB, JAMB', 'exams']] },
+        { t: 'CARDS', items: [['credit-card', 'Virtual card', st.cardMade ? 'Manage your card' : 'Create a card', 'vcard']] }
+      ].map(gr => ({ t: gr.t, items: gr.items.map(([i, t, d, k]) => ({ ic: ic(i, 20), t, d, go: g(k) })) })),
+      noCard: !st.cardMade, hasCard: st.cardMade,
+      cardPerks: [['shield-check', 'Keeps your bank card private'], ['snowflake', 'Freeze or unfreeze instantly'], ['repeat', 'Works for subscriptions']].map(([a, b]) => ({ ic: ic(a, 18), t: b })),
+      curSeg: CUR.map((x, k) => Object.assign({ t: x, go: () => this.setState({ cardCur: k }) }, sg(st.cardCur === k))),
+      netSeg: NET.map((x, k) => Object.assign({ t: x === 'VISA' ? 'Visa' : x, go: () => this.setState({ cardNet: k }) }, sg(st.cardNet === k))),
+      cardFee: usd ? '₦3,000.00' : '₦1,000.00', newCardBg: usd ? G : N, newCardCur: CUR[st.cardCur], newCardNet: NET[st.cardNet],
+      reviewCardCreate: () => { const fee = usd ? 3000 : 1000; this.pay({ title: 'Create virtual card', label: CUR[st.cardCur] + ' ' + NET[st.cardNet] + ' card', amount: fee, total: fee, rows: [{ k: 'Currency', v: CUR[st.cardCur] }, { k: 'Network', v: NET[st.cardNet] }, { k: 'Name', v: 'ADAEZE OKAFOR' }], status: 'Card created', line: 'Your ' + CUR[st.cardCur] + ' virtual card is ready. Fund it to start paying online.', ref: ref(), after: () => this.setState({ cardMade: true, cardBal: 0 }) }); },
+      card: { bg: usd ? G : N, cur: CUR[st.cardCur], net: NET[st.cardNet], num: st.cardReveal ? '5399 8312 4417 2093' : '•••• •••• •••• 2093', exp: st.cardReveal ? '11/29' : '••/••', cvv: st.cardReveal ? '718' : '•••', frozen: st.cardFrozen, bal: fc(st.cardBal) },
+      cardActions: [['eye', st.cardReveal ? 'Hide details' : 'Show details', () => this.setState({ cardReveal: !st.cardReveal })], ['snowflake', st.cardFrozen ? 'Unfreeze' : 'Freeze', () => { this.setState({ cardFrozen: !st.cardFrozen }); this.showToast(st.cardFrozen ? 'Card unfrozen' : 'Card frozen'); }], ['copy', 'Copy number', () => this.showToast('Card number copied')], ['trash-2', 'Delete', () => { this.setState({ cardMade: false, cardBal: 0, cardReveal: false, cardFrozen: false }); this.showToast('Card deleted. Balance returned to wallet.'); }]].map(([a, b, go], k) => ({ ic: ic(a, 20), t: b, go, bg: k === 3 ? '#FBE7E5' : '#FFFFFF', c: k === 3 ? '#C0362C' : N })),
+      cardTx: st.cardBal > 0 ? [['N', 'Netflix', 'Today · Subscription', 4400], ['S', 'Spotify', '12 Nov · Subscription', 1300], ['A', 'Apple iCloud', '8 Nov · Subscription', 1650]].map(([a, b, c, d]) => ({ i: a, n: b, d: c, a: '−' + fc(d) })) : [{ i: '—', n: 'No card payments yet', d: 'Fund your card to start', a: '' }],
+      fundCard: () => { if (st.cardFrozen) return this.showToast('Unfreeze the card to fund it'); this.pay({ title: 'Fund virtual card', label: 'Move from wallet to card', amount: 20000, total: 20000, rows: [{ k: 'Card', v: CUR[st.cardCur] + ' ' + NET[st.cardNet] + ' •••• 2093' }, { k: 'Card receives', v: fc(20000) }, { k: 'Fee', v: '₦0.00' }], status: 'Card funded', line: fc(20000) + ' added to your virtual card.', ref: ref(), after: () => this.setState(s2 => ({ cardBal: s2.cardBal + 20000 })) }); },
+      flTrip: ['One way', 'Round trip'].map((x, k) => Object.assign({ t: x, go: () => this.setState({ flTrip: k }) }, sg(st.flTrip === k))),
+      flClass: ['Economy', 'Business'].map((x, k) => Object.assign({ t: x, go: () => this.setState({ flClass: k }) }, sg(st.flClass === k))),
+      fl: { from: st.flSwap ? 'Abuja (ABV)' : 'Lagos (LOS)', to: st.flSwap ? 'Lagos (LOS)' : 'Abuja (ABV)', route: codes },
+      swapFl: () => this.setState({ flSwap: !st.flSwap }),
+      flights: FL.map(([air, dep, arr, p]) => { const price = p * (st.flClass ? 2.4 : 1) * (st.flTrip ? 1.9 : 1); return { air, dep, arr, dur: '1h 10m', p: nf(price).replace('.00', ''), go: () => this.pay({ title: 'Confirm booking', label: air + ' · ' + codes, amount: price, total: price + 500, rows: [{ k: 'Flight', v: air + ' · ' + dep + ' → ' + arr }, { k: 'Date', v: 'Fri, 21 Nov 2026' }, { k: 'Passenger', v: 'Adaeze Okafor' }, { k: 'Cabin', v: st.flClass ? 'Business' : 'Economy' }, { k: 'Service fee', v: '₦500.00' }], status: 'Flight booked', line: air + ' ' + codes + ', Fri 21 Nov at ' + dep + '. Your e-ticket is in your receipts and email.', ref: ref() }) }; }),
+      busRoutes: ROUTES.map((r, k) => Object.assign({ t: r[0] + ' → ' + r[1], sub: '', go: () => this.setState({ busRoute: k }) }, sel(st.busRoute === k))),
+      trips: TR.map(([op, dep, park, dur, p, left], k) => ({ op, dep, park, dur, p: nf(p).replace('.00', ''), seats: left < 6 ? left + ' left' : left + ' seats', sc: left < 6 ? '#9A5B00' : G, b: k === st.trip ? '2px solid #101D32' : '2px solid transparent', go: () => this.setState({ trip: k, seat: null }) })),
+      trip: { op: tr[0], dep: tr[1] }, seats, seatCta: st.seat ? 'Continue with seat ' + st.seat + ' · ' + nf(tr[4]).replace('.00', '') : 'Select a seat',
+      reviewBus: () => { if (!st.seat) return this.showToast('Pick a seat first'); this.pay({ title: 'Confirm bus ticket', label: tr[0] + ' · ' + rt[0] + ' → ' + rt[1], amount: tr[4], total: tr[4] + 200, rows: [{ k: 'Departs', v: 'Sat 22 Nov · ' + tr[1] + ' · ' + tr[2] }, { k: 'Seat', v: String(st.seat) }, { k: 'Passenger', v: 'Adaeze Okafor' }, { k: 'Service fee', v: '₦200.00' }], status: 'Ticket booked', line: tr[0] + ', ' + rt[0] + ' → ' + rt[1] + ', seat ' + st.seat + '. Show your receipt at the terminal.', ref: ref() }); },
+      smPlat: PLAT.map((x, k) => Object.assign({ t: x, sub: '', go: () => this.setState({ smP: k }) }, sel(st.smP === k))),
+      smSvc: SVC.map((x, k) => Object.assign({ t: x, sub: '', go: () => this.setState({ smS: k }) }, sel(st.smS === k))),
+      smQty: QTY.map((x, k) => Object.assign({ t: x >= 1000 ? (x / 1000) + 'k' : String(x), sub: '', go: () => this.setState({ smQ: k }) }, sel(st.smQ === k))),
+      smLink: LINKS[st.smP], smPlatName: PLAT[st.smP], smRate: nf(RATE[st.smS]).replace('.00', '') + ' per 100', smTotal: nf(smT), smCta: 'Order ' + QTY[st.smQ].toLocaleString() + ' ' + SVC[st.smS].toLowerCase(),
+      reviewSocial: () => this.pay({ title: 'Confirm order', label: PLAT[st.smP] + ' ' + SVC[st.smS].toLowerCase(), amount: smT, total: smT, rows: [{ k: 'Platform', v: PLAT[st.smP] }, { k: 'Service', v: QTY[st.smQ].toLocaleString() + ' ' + SVC[st.smS].toLowerCase() }, { k: 'Link', v: LINKS[st.smP] }, { k: 'Fee', v: '₦0.00' }], status: 'Order placed', line: 'Delivery starts within 24 hours. Track it in your receipts.', ref: ref() }),
+      vnCountry: VC.map((x, k) => Object.assign({ t: x[0], sub: x[1], go: () => this.setState({ vnC: k }) }, sel(st.vnC === k))),
+      vnSvc: VS.map((x, k) => Object.assign({ t: x, sub: '', go: () => this.setState({ vnS: k }) }, sel(st.vnS === k))),
+      vnPrice: nf(vnP), vnCta: 'Buy number · ' + nf(vnP).replace('.00', ''), vnums: st.vnums, noVnums: st.vnums.length === 0,
+      reviewVnum: () => { const c = VC[st.vnC], r3 = () => 100 + Math.floor(Math.random() * 899), num = c[1] + ' ' + (c[1] === '+1' ? '(415) 555-0' + r3() : c[1] === '+44' ? '7700 900' + r3() : '901 555 ' + (1000 + Math.floor(Math.random() * 8999))); this.pay({ title: 'Confirm number', label: VS[st.vnS] + ' · ' + c[0], amount: vnP, total: vnP, rows: [{ k: 'Country', v: c[0] }, { k: 'Use', v: VS[st.vnS] + ' verification' }, { k: 'Valid for', v: '20 minutes' }], status: 'Number ready', line: num + ' is active for 20 minutes. Codes appear under Active numbers.', ref: ref(), after: () => this.setState(s2 => ({ vnums: [{ svc: VS[st.vnS], country: c[0], num, left: '19:58 left', code: r3() + '-' + r3() }].concat(s2.vnums) })) }); },
+      gcBrand: GB.map((x, k) => Object.assign({ t: x, sub: '', go: () => this.setState({ gcB: k }) }, sel(st.gcB === k))),
+      gcAmt: GA.map((x, k) => Object.assign({ t: '$' + x, sub: '', go: () => this.setState({ gcA: k }) }, sel(st.gcA === k))),
+      gcName: GB[st.gcB] + ' · $' + GA[st.gcA], gcNaira: nf(gcN) + ' (sample)', gcCta: 'Buy $' + GA[st.gcA] + ' ' + GB[st.gcB] + ' card',
+      reviewGift: () => this.pay({ title: 'Confirm gift card', label: GB[st.gcB] + ' $' + GA[st.gcA], amount: gcN, total: gcN, rows: [{ k: 'Brand', v: GB[st.gcB] }, { k: 'Value', v: '$' + GA[st.gcA] + '.00' }, { k: 'Rate', v: '₦1,650 / $ (sample)' }], status: 'Gift card ready', line: 'Your $' + GA[st.gcA] + ' ' + GB[st.gcB] + ' code is in your receipts.', ref: ref() }),
+      exList: EX.map((x, k) => Object.assign({ t: x[0], sub: x[1] + ' · ' + nf(x[2]).replace('.00', ''), go: () => this.setState({ exE: k }) }, sel(st.exE === k))),
+      exQ: st.exQ, exMinus: () => this.setState({ exQ: Math.max(1, st.exQ - 1) }), exPlus: () => this.setState({ exQ: Math.min(5, st.exQ + 1) }),
+      exName: EX[st.exE][0] + ' · ' + EX[st.exE][1], exTotal: nf(EX[st.exE][2] * st.exQ), exCta: 'Buy ' + st.exQ + ' ' + EX[st.exE][0] + ' PIN' + (st.exQ > 1 ? 's' : ''),
+      reviewExam: () => { const e = EX[st.exE], tot = e[2] * st.exQ; this.pay({ title: 'Confirm purchase', label: e[0] + ' ' + e[1], amount: tot, total: tot, rows: [{ k: 'Exam', v: e[0] + ' · ' + e[1] }, { k: 'Quantity', v: String(st.exQ) }, { k: 'Send to', v: 'adaeze@example.com' }], status: 'PINs ready', line: st.exQ + ' ' + e[0] + ' PIN' + (st.exQ > 1 ? 's' : '') + ' saved to your receipts and sent by email.', ref: ref() }); },
+      offlineCta: st.offTry ? 'Still offline — try again' : 'Try again',
+      retryOffline: () => { this.setState({ offTry: st.offTry + 1 }); this.showToast('Checking connection…'); },
+      ussdHint: () => this.showToast('USSD funding codes to be confirmed')
+    };
+  }
+  go(v) { this.setState({ v }); try { localStorage.setItem('paytrel-app-view', v); } catch (e) {} window.scrollTo(0, 0); }
+  ic(name, size) {
+    const L = window.lucide; if (!L || !L.icons) return null;
+    const k = name.split('-').map(s => s[0].toUpperCase() + s.slice(1)).join('');
+    const n = L.icons[k]; if (!n) return null;
+    const kids = typeof n[0] === 'string' ? (n[2] || []) : n;
+    return React.createElement('svg', { width: size || 20, height: size || 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round', strokeLinejoin: 'round', style: { flex: 'none' } }, kids.map(([t, a], i) => React.createElement(t, Object.assign({ key: i }, a))));
+  }
+  renderVals() {
+    const ic = (n, s) => this.ic(n, s), g = (k) => () => this.go(k), V = this.state.v;
+    const titles = { overview: 'Good morning, Adaeze', transactions: 'Transactions', transfers: 'Transfers', bills: 'Pay bills', banks: 'Bank accounts', beneficiaries: 'Beneficiaries', cards: 'Cards', notifications: 'Notifications', help: 'Help & support', settings: 'Settings', services: 'Services', vcard: 'Virtual card', flights: 'Book a flight', bus: 'Bus tickets', social: 'Social boost', vnumber: 'Virtual numbers', giftcards: 'Gift cards', exams: 'Exam PINs', errorPage: 'Error', offline: 'Offline' };
+    const navDef = [['overview', 'house', 'Overview'], ['transactions', 'history', 'Transactions'], ['transfers', 'send', 'Transfers'], ['bills', 'layout-grid', 'Pay bills'], ['services', 'shopping-bag', 'Services'], ['vcard', 'credit-card', 'Virtual card'], ['banks', 'landmark', 'Bank accounts'], ['beneficiaries', 'users', 'Beneficiaries'], ['cards', 'wallet-cards', 'Cards'], ['notifications', 'bell', 'Notifications'], ['help', 'life-buoy', 'Help & support'], ['settings', 'settings', 'Settings']];
+    const G = '#0E7A5A', N = '#101D32', S = '#6B7A90';
+    const st = { ok: ['Successful', '#E3F7EE', G], pend: ['Pending', '#FDF1DC', '#9A5B00'], fail: ['Failed', '#FBE7E5', '#C0362C'] };
+    const all = [
+      ['arrow-down-left', 'From Tunde Bakare', 'Transfer in', '15 Nov, 08:12', 'PTR-9A1C55KD', 'ok', '+₦25,000.00', 1],
+      ['send', 'To Chinedu Nwosu', 'Transfer out', '15 Nov, 07:55', 'PTR-7Q1M04LA', 'pend', '−₦45,000.00', 0],
+      ['zap', 'Ikeja Electric', 'Electricity', '14 Nov, 19:40', 'PTR-8F2K91QX', 'ok', '−₦10,000.00', 0],
+      ['tv', 'DStv Compact', 'Cable TV', '14 Nov, 16:20', 'PTR-6C9X22ZD', 'fail', '₦19,000.00', 0],
+      ['smartphone', 'MTN Airtime', 'Airtime', '14 Nov, 11:03', 'PTR-5H3W10PB', 'ok', '−₦1,000.00', 0],
+      ['plus', 'Wallet funding', 'Bank transfer', '13 Nov, 09:00', 'PTR-4D8R77MC', 'ok', '+₦150,000.00', 1],
+      ['wifi', 'MTN Data 10GB', 'Data', '12 Nov, 09:41', 'PTR-3K2V61TS', 'ok', '−₦3,500.00', 0],
+      ['landmark', 'Withdrawal to GTBank', 'Withdrawal', '11 Nov, 17:15', 'PTR-2N6B49QE', 'ok', '−₦60,000.00', 0],
+      ['arrow-down-left', 'From Ngozi Adebayo', 'Transfer in', '10 Nov, 13:30', 'PTR-1P9L38UF', 'ok', '+₦12,500.00', 1]
+    ].map(([i, n, cat, d, ref, s, a, inc]) => ({ ic: ic(i, 16), n, cat, d, ref, s: st[s][0], sb: st[s][1], sc: st[s][2], a, inc, ac: inc ? G : s === 'fail' ? S : N }));
+    const F = this.state.f;
+    all.forEach(t => { t.open = () => this.open('tx', t); });
+    const txFiltered = all.filter(t => F === 'All' || (F === 'Money in' && t.inc) || (F === 'Money out' && !t.inc && t.s !== 'Failed') || (F === 'Bills' && ['Electricity', 'Cable TV', 'Airtime', 'Data'].includes(t.cat)) || (F === 'Failed' && t.s === 'Failed'));
+    const billDef = {
+      airtime: { t: 'Airtime', i: 'smartphone', d: 'All networks', title: 'Buy airtime', cta: 'Buy ₦1,000 airtime', fields: [['Network', 'MTN', ''], ['Phone number', '0803 555 0142', 'My number'], ['Amount', '₦1,000', '']] },
+      data: { t: 'Data', i: 'wifi', d: 'Daily to monthly', title: 'Buy data', cta: 'Buy 10GB for ₦3,500', fields: [['Network', 'Airtel', ''], ['Phone number', '0802 444 7810', 'Tunde (Brother)'], ['Plan', '10GB · 30 days · ₦3,500', '']] },
+      electricity: { t: 'Electricity', i: 'zap', d: 'Prepaid & postpaid', title: 'Pay electricity', cta: 'Pay ₦10,000', fields: [['Provider', 'Ikeja Electric · Prepaid', ''], ['Meter number', '4500 1234 567', 'ADAEZE N. OKAFOR · Lekki Phase 1'], ['Amount', '₦10,000', '']] },
+      cable: { t: 'Cable TV', i: 'tv', d: 'DStv, GOtv, StarTimes', title: 'Renew cable TV', cta: 'Renew Compact · ₦19,000', fields: [['Provider', 'DStv', ''], ['Smartcard number', '7023 4419 85', 'OKAFOR FAMILY · Current: Compact'], ['Package', 'Compact · 1 month · ₦19,000', '']] }
+    };
+    const B = billDef[this.state.bill];
+    const setDef = {
+      personal: { t: 'Personal details', i: 'user', sub: 'Details from your verified identity can\u2019t be edited here.', rows: [['Full name', 'From BVN', 'Adaeze Nkem Okafor'], ['Phone number', 'Used to log in', '+234 803 555 0142'], ['Email', 'For receipts and statements', 'adaeze@example.com'], ['Date of birth', 'From BVN', '14 Mar 1994'], ['Address', 'For your account records', 'Edit']] },
+      security: { t: 'Security', i: 'lock', sub: 'Protect your account and payments.', rows: [['Transaction PIN', 'Required for every payment', 'Change'], ['Password', 'Last changed 3 months ago', 'Change'], ['Biometric login', 'On your phone', 'On'], ['Trusted devices', '2 devices', 'Manage'], ['Freeze account', 'Stop all outgoing payments', 'Freeze']] },
+      verification: { t: 'Identity verification', i: 'scan-face', sub: 'Higher tiers raise your limits.', rows: [['Tier 1 · Phone and BVN', 'Daily limit ₦50,000', 'Complete'], ['Tier 2 · NIN and selfie', 'Daily limit ₦500,000', 'Complete'], ['Tier 3 · Proof of address', 'Daily limit ₦5,000,000', 'Start']] },
+      notifications: { t: 'Notifications', i: 'bell', sub: 'Choose how we keep you updated.', rows: [['Transaction alerts', 'Push and email', 'On'], ['Low balance', 'When below ₦5,000', 'On'], ['Bill reminders', 'Before due dates', 'On'], ['Product news', 'Occasional updates', 'Off']] },
+      appearance: { t: 'Appearance', i: 'moon', sub: 'Light, dark or follow your device.', rows: [['Theme', 'Applies to web and app', 'System'], ['Hide balance by default', 'Tap to reveal', 'Off']] }
+    };
+    const SD = setDef[this.state.set];
+    const okC = { Complete: G, On: G, Freeze: '#C0362C', Off: S, Start: G };
+    const step = this.state.step, sa = (s) => () => this.setState({ step: s });
+    return {
+      authed: this.state.authed, notAuthed: !this.state.authed,
+      a: { login: step === 'login', register: step === 'register', otp: step === 'otp', pin: step === 'pin', forgot: step === 'forgot', reset: step === 'reset' },
+      toLogin: sa('login'), toRegister: sa('register'), toForgot: sa('forgot'), toReset: sa('reset'), toOtp: sa('otp'), otpBack: sa('register'), otpNext: sa('pin'),
+      toApp: () => { this.setAuth(true); this.go('overview'); }, logout: () => this.setAuth(false, 'login'),
+      otpBar3: '#C9D1DC',
+      otpBoxes: ['4', '8', '2', '', '', ''].map((v, i) => ({ v, b: i === 3 ? '2px solid #101D32' : '1px solid #C9D1DC' })),
+      icLock: ic('lock', 18), icEye: ic('eye', 20), icBack: ic('arrow-left', 18),
+      ...this.extra(ic, B, this.state.bill),
+      v: Object.assign(Object.fromEntries(navDef.map(([k]) => [k, V === k])), Object.fromEntries(['flights', 'bus', 'social', 'vnumber', 'giftcards', 'exams', 'errorPage', 'offline'].map(k => [k, V === k]))),
+      ...this.svc(ic),
+      title: titles[V],
+      nav: navDef.map(([k, i, t]) => { const on2 = V === k || (k === 'services' && ['flights', 'bus', 'social', 'vnumber', 'giftcards', 'exams'].includes(V)) || (k === 'help' && ['errorPage', 'offline'].includes(V)); return { ic: ic(i, 18), t, go: g(k), bg: on2 ? '#1E2D47' : 'transparent', c: on2 ? '#FFFFFF' : '#A9B4C4' }; }),
+      goSettings: g('settings'), goTransfers: g('transfers'), goBills: g('bills'), goBanks: g('banks'), goTx: g('transactions'),
+      icLogout: ic('log-out', 18), icSearch: ic('search', 16), icBell: ic('bell', 18), icPlus: ic('plus', 16), icSend: ic('send', 16), icGrid: ic('layout-grid', 16), icCal: ic('calendar', 15), icDl: ic('download', 15), icDown: ic('chevron-down', 18), icCheck: ic('circle-check', 16), icCopy: ic('copy', 15), icShare: ic('share-2', 15),
+      quick: [['smartphone', 'Airtime'], ['wifi', 'Data'], ['zap', 'Power'], ['tv', 'Cable TV']].map(([i, t]) => ({ ic: ic(i, 22), t })),
+      people: [['TB', 'Tunde'], ['CN', 'Chinedu'], ['NA', 'Ngozi'], ['IM', 'Ibrahim']].map(([i, n]) => ({ i, n })),
+      recent: all.slice(0, 5).map(t => ({ ic: t.ic, n: t.n, d: t.d + ' · ' + t.s, a: t.a, ac: t.ac, open: t.open })),
+      filters: ['All', 'Money in', 'Money out', 'Bills', 'Failed'].map(t => ({ t, go: () => this.setState({ f: t }), bg: F === t ? N : '#FFFFFF', c: F === t ? '#FFFFFF' : N })),
+      txFiltered,
+      beneficiaries: [['CN', 'Chinedu Emeka Nwosu', 'Guaranty Trust Bank · 0234567891'], ['TB', 'Tunde Bakare', 'Access Bank · 0698123450'], ['NA', 'Ngozi Adebayo', 'Zenith Bank · 2087765431'], ['IM', 'Ibrahim Musa', 'First Bank · 3012245678'], ['FA', 'Funke Adeyemi', 'UBA · 2145567890']].map(([i, n, bank]) => ({ i, n, bank })).filter(b => !this.state.removed.includes(b.n)).map(b => Object.assign(b, { remove: () => this.open('dialog', { kind: 'remove', name: b.n }) })),
+      billTabs: Object.entries(billDef).map(([k, b]) => { const on = this.state.bill === k; return { t: b.t, d: b.d, ic: ic(b.i, 24), go: () => this.setState({ bill: k }), bg: on ? N : '#FFFFFF', c: on ? '#FFFFFF' : N, c2: on ? '#A9B4C4' : S }; }),
+      bill: { title: B.title, cta: B.cta, fields: B.fields.map(([l, v, hint]) => ({ l, v, hint })) },
+      billRecent: [['zap', 'Ikeja Electric', '14 Nov · Token saved', '₦10,000'], ['tv', 'DStv Compact', '14 Nov · Failed, refunded', '₦19,000'], ['smartphone', 'MTN Airtime', '14 Nov', '₦1,000'], ['wifi', 'MTN Data 10GB', '12 Nov', '₦3,500']].map(([i, n, d, a]) => ({ ic: ic(i, 16), n, d, a })),
+      banks: [['Guaranty Trust Bank', 'Adaeze Okafor · ****7712', 'Default', G], ['Access Bank', 'Adaeze Okafor · ****0431', '', S]].map(([n, d, tag, tc]) => ({ ic: ic('landmark', 18), n, d, tag, tc })),
+      setTabs: Object.entries(setDef).map(([k, s]) => { const on = this.state.set === k; return { t: s.t, ic: ic(s.i, 18), go: () => this.setState({ set: k }), bg: on ? '#F4F7F6' : 'transparent', w: on ? 600 : 400 }; }),
+      set: { title: SD.t, sub: SD.sub, rows: SD.rows.map(([k, d, v]) => ({ k, d, v, c: okC[v] || N, act: this.rowAct(k, v) })) }
+    };
+  }
+}
+</script>
+</body>
+</html>
